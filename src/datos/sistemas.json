@@ -1,0 +1,1013 @@
+{
+  "dentro": {
+    "nombre": "El motor por dentro",
+    "corto": "Por dentro",
+    "intro": "Cada cilindro repite cuatro pasos: entra aire, lo aprieta, prende el ACPM y saca los gases.",
+    "camara": {"pos": [0.02, 0.77, 0], "dir": [0.62, 0.28, 1], "radio": 1.15},
+    "familias": ["bloque"],
+    "ver": ["todo"],
+    "extra": ["fuego"],
+    "nota": "Va muy lento para que se vea: en mínima, un motor de estos da más de catorce vueltas por segundo. Detalles: verificar en manual de taller Isuzu 4JB1T.",
+    "etapas": [
+      {
+        "n": 1,
+        "nombre": "Admisión",
+        "texto": "El pistón baja y entra aire.",
+        "pos": [0.15, 0.925, -0.1],
+        "pieza": "pistones",
+        "dir": [0.55, 0.22, 1],
+        "radio": 0.5,
+        "explica": "Se abre la válvula de admisión y el pistón baja. Al bajar chupa aire, como una jeringa cuando jalas el émbolo. En un diésel entra solo aire: el ACPM llega después.",
+        "falla": "Si el filtro está tapado o una manguera del turbo está rajada, entra poco aire. El ACPM no se quema bien y sale humo negro.",
+        "ver": ["pistones", "balancines"],
+        "tiempo": "admision",
+        "centro": [0.186, 0.86, -0.02],
+        "fotos": ["admision", "valvula"]
+      },
+      {
+        "n": 2,
+        "nombre": "Compresión",
+        "texto": "El pistón sube y aprieta el aire.",
+        "pos": [0.21, 0.865, 0.0],
+        "pieza": "pistones",
+        "dir": [0.55, 0.22, 1],
+        "radio": 0.5,
+        "explica": "Las dos válvulas se cierran y el pistón sube. Aprieta el aire unas dieciocho veces, y así se calienta tanto que después prende el ACPM sin necesidad de chispa.",
+        "falla": "Si los anillos o las válvulas no cierran bien, el aire se escapa y cuesta prenderlo en frío. Se mide con un compresímetro: el manual del 4JB1 dice 31 kgf/cm² cuando está bien, y con menos de 22 hay que reparar.",
+        "ver": ["pistones", "balancines"],
+        "tiempo": "compresion",
+        "centro": [0.2, 0.85, 0],
+        "fotos": ["piston"]
+      },
+      {
+        "n": 3,
+        "nombre": "Fuerza",
+        "texto": "El ACPM prende y empuja el pistón.",
+        "pos": [0.21, 0.77, 0.0],
+        "pieza": "pistones",
+        "dir": [0.55, 0.22, 1],
+        "radio": 0.5,
+        "explica": "Con el pistón casi arriba, el inyector rocía el ACPM como una neblina. Prende al tocar el aire caliente, los gases crecen de golpe y empujan el pistón hacia abajo. Es el único tiempo que da fuerza: los otros tres viven de ese empujón.",
+        "falla": "Si el inyector gotea en vez de rociar, el ACPM no alcanza a quemarse: el motor golpea, bota humo y gasta más.",
+        "ver": ["pistones", "balancines", "inyector"],
+        "tiempo": "fuerza",
+        "centro": [0.2, 0.83, 0],
+        "fotos": ["piston", "biela"]
+      },
+      {
+        "n": 4,
+        "nombre": "Escape",
+        "texto": "El pistón sube y saca los gases.",
+        "pos": [0.255, 0.925, 0.12],
+        "pieza": "pistones",
+        "dir": [0.55, 0.22, 1],
+        "radio": 0.5,
+        "explica": "Se abre la válvula de escape y el pistón sube empujando los gases hacia afuera. De ahí van al turbo. Después todo vuelve a empezar: los cuatro tiempos toman dos vueltas del cigüeñal.",
+        "falla": "Si el escape está tapado los gases no salen y al aire nuevo no le queda espacio. El motor se siente ahogado.",
+        "ver": ["pistones", "balancines"],
+        "tiempo": "escape",
+        "centro": [0.22, 0.86, 0.01],
+        "fotos": ["valvula", "culata"]
+      },
+      {
+        "n": 5,
+        "nombre": "Bielas y cigüeñal",
+        "texto": "Vuelven giro el sube y baja.",
+        "pos": [0, 0.58, 0.06],
+        "pieza": "ciguenal",
+        "dir": [0.6, -0.05, 1],
+        "radio": 0.78,
+        "explica": "La biela une el pistón con el cigüeñal, como tu pierna con el pedal de la bicicleta. El pistón sube y baja, y el cigüeñal da vueltas. Los pedazos gruesos del lado contrario son contrapesos: evitan que el motor brinque.",
+        "falla": "Si falta aceite, los casquetes de las bielas se gastan y suena un golpe grave y seco. Apaga de una vez: una biela suelta puede romper el bloque.",
+        "ver": ["ciguenal", "pistones"],
+        "centro": [0, 0.62, 0],
+        "fotos": ["ciguenal", "biela"]
+      },
+      {
+        "n": 6,
+        "nombre": "Orden de encendido",
+        "texto": "Primero el 1, después el 3, el 4 y el 2.",
+        "pos": [-0.07, 0.86, 0],
+        "pieza": "pistones",
+        "dir": [0.25, 0.35, 1],
+        "radio": 0.82,
+        "explica": "Los cilindros se cuentan desde adelante. No empujan todos al tiempo: va el 1, luego el 3, el 4 y el 2. Así, cada media vuelta hay uno empujando y el giro sale parejo. Mira los colores: el amarillo es el que está empujando.",
+        "falla": "Si uno no trabaja, el motor tiembla y pierde fuerza, como una mesa coja. El mecánico lo encuentra revisando los inyectores uno por uno.",
+        "ver": ["pistones", "ciguenal"],
+        "centro": [0, 0.76, 0],
+        "fotos": ["bloque"]
+      },
+      {
+        "n": 7,
+        "nombre": "Levas y balancines",
+        "texto": "Abren y cierran las válvulas a tiempo.",
+        "pos": [0.1, 0.8, 0.09],
+        "pieza": "levas",
+        "dir": [0.35, 0.3, 1],
+        "radio": 0.68,
+        "explica": "El árbol de levas es un eje con barrigas. Cada barriga empuja una varilla, la varilla mueve un balancín y el balancín abre la válvula. El resorte la vuelve a cerrar. El árbol gira a la mitad de la velocidad del cigüeñal.",
+        "falla": "Entre el balancín y la válvula va una luz de 0.40 mm, medida en frío. Con más luz suena \"tic, tic, tic\". Con menos, la válvula no cierra bien y se quema.",
+        "ver": ["levas", "balancines"],
+        "centro": [0.05, 0.85, 0.05],
+        "fotos": ["levas", "balancines", "valvula"]
+      },
+      {
+        "n": 8,
+        "nombre": "Distribución",
+        "texto": "Los piñones mantienen todo a tiempo.",
+        "pos": [0.33, 0.72, -0.04],
+        "pieza": "pinones",
+        "dir": [1, 0.12, 0.2],
+        "radio": 0.56,
+        "explica": "El piñón del cigüeñal mueve a los demás: unos llevan el giro al árbol de levas y otros a la bomba de inyección. Esos dos tienen el doble de dientes, por eso dan una vuelta por cada dos del cigüeñal. Todos traen marcas que tienen que coincidir al armar.",
+        "falla": "El 4JB1 usa piñones y no correa de repartición, así que no hay que cambiarla cada tantos kilómetros. Si se arman corridos, los pistones pueden golpear las válvulas.",
+        "ver": ["pinones"],
+        "oculta": ["radiador", "ventilador", "polea-ventilador", "correa", "bomba-agua", "manguera-superior", "manguera-inferior", "tapa-radiador", "caja-termostato", "termostato"],
+        "centro": [0.31, 0.7, -0.04],
+        "fotos": ["pinones"]
+      }
+    ],
+    "rutas": [],
+    "leyenda": [
+      {"color": "#4fb0ff", "texto": "Aire que entra"},
+      {"color": "#d9a2ff", "texto": "Aire apretado y caliente"},
+      {"color": "#ffc22e", "texto": "ACPM ardiendo"},
+      {"color": "#8b7c76", "texto": "Gases quemados"}
+    ]
+  },
+  "aceite": {
+    "nombre": "Circuito de aceite",
+    "corto": "Aceite",
+    "camara": {"pos": [0, 0.7, 0], "dir": [0.5, 0.22, -1], "radio": 1.55},
+    "nota": "Recorrido simplificado para aprender. La ruta exacta de los conductos se verifica en el manual de taller Isuzu 4JB1T.",
+    "etapas": [
+      {
+        "n": 1,
+        "nombre": "Colador",
+        "texto": "La bomba chupa el aceite del fondo del cárter.",
+        "pos": [-0.12, 0.36, 0],
+        "pieza": "colador",
+        "dir": [0.6, -0.35, -1],
+        "radio": 0.42,
+        "explica": "Es una coladera metida en el fondo del cárter. La bomba chupa el aceite por ahí, como con un pitillo, y la malla no deja subir pedazos grandes.",
+        "falla": "Si falta aceite, el pitillo chupa aire. Si la malla se tapa con lodo, el aceite no sube. En los dos casos baja la presión y se prende la aceitera."
+      },
+      {
+        "n": 2,
+        "nombre": "Bomba",
+        "texto": "Le da presión y caudal.",
+        "pos": [0.17, 0.49, 0.0],
+        "pieza": "bomba-aceite",
+        "dir": [0.5, -0.75, -0.6],
+        "radio": 0.3,
+        "explica": "Por dentro tiene una estrella que gira dentro de otra. Los huecos entre las dos se agrandan y se encogen: así recogen aceite y lo empujan. La mueve el mismo motor, y mientras más rápido gira, más aceite manda.",
+        "falla": "Si se gasta, la presión baja aunque el nivel esté bien. Una válvula suelta lo que sobra para que la presión tampoco se pase.",
+        "oculta": ["carter", "empaque-carter", "pernos-carter", "colador"],
+        "fotos": ["bomba-aceite"]
+      },
+      {
+        "n": 3,
+        "nombre": "Filtro",
+        "texto": "Retiene carbón y virutas.",
+        "pos": [0.07, 0.64, -0.27],
+        "pieza": "filtro-aceite",
+        "dir": [0.35, 0.1, -1],
+        "radio": 0.42,
+        "explica": "Es un tarro con papel plegado por dentro. El aceite entra por los huequitos del borde, cruza el papel y sale limpio por el centro. El carbón y las virutas se quedan pegados afuera del papel.",
+        "falla": "Si no se cambia, el papel se tapa. Entonces se abre una válvula de seguridad y el aceite pasa sucio: es mejor sucio que nada, pero va gastando el motor."
+      },
+      {
+        "n": 4,
+        "nombre": "Galería principal",
+        "texto": "Reparte el aceite a todo el motor. Aquí mide el sensor de presión.",
+        "pos": [-0.2, 0.74, -0.15],
+        "pieza": "sensor-presion",
+        "dir": [-0.1, 0.15, -1],
+        "radio": 0.36,
+        "explica": "Es un túnel perforado a lo largo del bloque. De ahí salen ramales para cada parte, como el tubo de la calle del que se pegan todas las casas. Aquí va atornillado el sensor que le avisa al tablero.",
+        "falla": "Si la aceitera se prende con el motor andando, apaga de una vez. Sin presión, las piezas se dañan en muy poco tiempo.",
+        "ver": ["sensor-presion", "conector-sensor"]
+      },
+      {
+        "n": 5,
+        "nombre": "Cigüeñal y bielas",
+        "texto": "Giran sobre una película de aceite.",
+        "pos": [0, 0.58, 0],
+        "pieza": "ciguenal",
+        "dir": [0.5, -0.05, -1],
+        "radio": 0.7,
+        "explica": "El cigüeñal vuelve giro el sube y baja de los pistones, como los pedales de una bicicleta. No toca metal con metal: flota sobre una capa de aceite muy delgada, que entra a presión por huequitos.",
+        "falla": "Si esa capa se rompe, los metales rozan, se calientan y se pegan. Avisa con un golpeteo grave que sube con las revoluciones.",
+        "centro": [0, 0.62, 0],
+        "fotos": ["ciguenal"]
+      },
+      {
+        "n": 6,
+        "nombre": "Balancines",
+        "texto": "El aceite sube a lubricar las válvulas.",
+        "pos": [0.05, 1.05, 0],
+        "pieza": "balancines",
+        "dir": [0.5, 0.9, -0.9],
+        "radio": 0.5,
+        "explica": "Son palancas que abren las válvulas, como un sube y baja de parque. El aceite sube hasta aquí por dentro del motor, sale por el eje y las baña.",
+        "falla": "Si no llega aceite, suenan \"tic, tic, tic\" y se gastan rápido. También suenan si la luz de las válvulas quedó mal.",
+        "centro": [0.02, 0.99, 0]
+      },
+      {
+        "n": 7,
+        "nombre": "Turbo",
+        "texto": "Enfría y lubrica su eje.",
+        "pos": [0, 0.94, 0.31],
+        "pieza": "turbo",
+        "dir": [0.35, 0.45, 1],
+        "radio": 0.42,
+        "explica": "El eje del turbo gira muchísimo más rápido que el motor y también flota en aceite. Ese aceite, además, le saca el calor de los gases.",
+        "falla": "Si el aceite no llega, el eje se daña. Por eso, después de una subida larga, se deja el motor un momento en mínima antes de apagarlo."
+      },
+      {
+        "n": 8,
+        "nombre": "Retorno",
+        "texto": "Baja por gravedad al cárter y vuelve a empezar.",
+        "pos": [0.25, 0.72, 0.12],
+        "pieza": "carter",
+        "dir": [0.7, -0.2, 0.9],
+        "radio": 0.8,
+        "explica": "Ya sin presión, el aceite baja solo por los huecos del motor y cae al cárter. Ahí reposa, se enfría un poco y vuelve a empezar.",
+        "falla": "Por eso se espera unos minutos con el motor apagado antes de medir: si no, parte del aceite sigue arriba y la varilla marca de menos.",
+        "centro": [0.02, 0.62, 0.05],
+        "fotos": ["carter"]
+      }
+    ],
+    "rutas": [
+      {
+        "color": "#f5b01e",
+        "flechas": 6,
+        "puntos": [[-0.12, 0.362, 0], [-0.117, 0.405, 0], [-0.06, 0.432, 0], [0.05, 0.44, 0], [0.13, 0.45, 0], [0.17, 0.478, 0]]
+      },
+      {
+        "color": "#f5b01e",
+        "flechas": 10,
+        "puntos": [
+          [0.195, 0.485, -0.025],
+          [0.215, 0.486, -0.075],
+          [0.2, 0.54, -0.125],
+          [0.13, 0.66, -0.17],
+          [0.105, 0.67, -0.25],
+          [0.1, 0.6, -0.275],
+          [0.07, 0.585, -0.24],
+          [0.07, 0.67, -0.235],
+          [0.06, 0.72, -0.18],
+          [0.03, 0.73, -0.133]
+        ]
+      },
+      {"color": "#f5b01e", "flechas": 4, "puntos": [[0.03, 0.73, -0.133], [0.09, 0.73, -0.133], [0.15, 0.73, -0.133], [0.255, 0.73, -0.128]]},
+      {"color": "#f5b01e", "flechas": 7, "puntos": [[0.03, 0.73, -0.133], [-0.06, 0.73, -0.133], [-0.16, 0.73, -0.133], [-0.262, 0.73, -0.133]]},
+      {"color": "#f5b01e", "flechas": 3, "puntos": [[0.255, 0.73, -0.13], [0.255, 0.68, -0.085], [0.255, 0.62, -0.03], [0.255, 0.585, 0]]},
+      {"color": "#f5b01e", "flechas": 3, "puntos": [[0.14, 0.73, -0.13], [0.14, 0.68, -0.085], [0.14, 0.62, -0.03], [0.14, 0.585, 0]]},
+      {"color": "#f5b01e", "flechas": 3, "puntos": [[0, 0.73, -0.13], [0, 0.68, -0.085], [0, 0.62, -0.03], [0, 0.585, 0]]},
+      {"color": "#f5b01e", "flechas": 3, "puntos": [[-0.14, 0.73, -0.13], [-0.14, 0.68, -0.085], [-0.14, 0.62, -0.03], [-0.14, 0.585, 0]]},
+      {"color": "#f5b01e", "flechas": 3, "puntos": [[-0.262, 0.73, -0.13], [-0.262, 0.68, -0.085], [-0.262, 0.62, -0.03], [-0.262, 0.585, 0]]},
+      {
+        "color": "#f5b01e",
+        "flechas": 9,
+        "puntos": [
+          [-0.262, 0.73, -0.13],
+          [-0.268, 0.82, -0.09],
+          [-0.268, 0.93, -0.02],
+          [-0.25, 0.998, 0.026],
+          [-0.1, 0.998, 0.026],
+          [0.24, 0.998, 0.026]
+        ]
+      },
+      {"color": "#f5b01e", "flechas": 7, "puntos": [[-0.262, 0.74, -0.1], [-0.27, 0.8, 0.1], [-0.14, 0.94, 0.26], [0, 0.94, 0.3]]},
+      {
+        "color": "#d2581e",
+        "flechas": 7,
+        "puntos": [[0, 0.9, 0.3], [0, 0.75, 0.24], [0.01, 0.62, 0.17], [0, 0.55, 0.13], [-0.01, 0.48, 0.08], [-0.04, 0.4, 0.05]]
+      },
+      {
+        "color": "#d2581e",
+        "flechas": 9,
+        "puntos": [[0.2, 0.98, 0.07], [0.24, 0.92, 0.095], [0.245, 0.75, 0.105], [0.215, 0.55, 0.1], [0.1, 0.45, 0.07], [-0.05, 0.38, 0.04]]
+      }
+    ],
+    "leyenda": [{"color": "#f5b01e", "texto": "Aceite a presión"}, {"color": "#d2581e", "texto": "Aceite que regresa al cárter"}],
+    "familias": ["aceite"]
+  },
+  "refrigerante": {
+    "nombre": "Circuito de refrigerante",
+    "corto": "Refrigerante",
+    "camara": {"pos": [0.3, 0.8, 0], "dir": [0.45, 0.5, -1], "radio": 1.65},
+    "nota": "Recorrido simplificado para aprender. Detalles: verificar en manual de taller Isuzu 4JB1T.",
+    "etapas": [
+      {
+        "n": 1,
+        "nombre": "Bomba de agua",
+        "texto": "La mueve la correa y empuja el líquido.",
+        "pos": [0.37, 0.8, -0.02],
+        "pieza": "bomba-agua",
+        "dir": [1, 0.35, -0.55],
+        "radio": 0.42,
+        "explica": "Por dentro tiene una rueda con aletas, como la de un ventilador, que empuja el líquido. La mueve la correa: si el motor gira, la bomba gira.",
+        "falla": "Si se gasta el sello, gotea por un huequito que trae para avisar. Si se revienta la correa, el líquido se queda quieto y el motor se calienta en minutos.",
+        "oculta": ["ventilador", "polea-ventilador", "correa", "radiador"]
+      },
+      {
+        "n": 2,
+        "nombre": "Bloque",
+        "texto": "Pasa alrededor de los cilindros y recoge calor.",
+        "pos": [0, 0.7, 0.1],
+        "pieza": "bloque",
+        "dir": [0.35, 0.3, 1],
+        "radio": 0.75,
+        "explica": "Los cilindros están rodeados de pasadizos llenos de líquido. El líquido toca el metal caliente y se lleva el calor, como cuando pones la olla caliente debajo de la llave.",
+        "falla": "Con agua sola se forman óxido y sarro que tapan esos pasadizos. Por eso se usa refrigerante, que también evita que el agua hierva o se congele tan fácil.",
+        "ver": ["pistones"]
+      },
+      {
+        "n": 3,
+        "nombre": "Culata",
+        "texto": "La zona más caliente del motor.",
+        "pos": [-0.15, 0.92, 0.02],
+        "pieza": "culata",
+        "dir": [0.3, 0.5, 1],
+        "radio": 0.75,
+        "explica": "Es la tapa que cierra los cilindros por arriba. Ahí prende el ACPM, así que es lo más caliente del motor y necesita que el líquido pase todo el tiempo.",
+        "falla": "Si el motor se recalienta mucho, la culata se tuerce y se quema su empaque. El líquido se mezcla con el aceite, que se pone como café con leche."
+      },
+      {
+        "n": 4,
+        "nombre": "Termostato",
+        "texto": "Frío: cierra y el líquido da la vuelta corta. Caliente: abre hacia el radiador.",
+        "pos": [0.345, 0.945, 0.06],
+        "pieza": "termostato",
+        "dir": [1, 0.5, 0.75],
+        "radio": 0.36,
+        "explica": "Es una puerta que se abre sola con el calor. Tiene una cera que al calentarse se hincha y empuja. Con el motor frío está cerrada para que caliente rápido. En el 4JB1 empieza a abrir a los 82 °C y a los 95 °C ya está abierta del todo.",
+        "falla": "Si se pega cerrada, el líquido no llega al radiador y el motor se recalienta. Si se pega abierta, el motor trabaja frío y gasta más.",
+        "oculta": ["radiador", "ventilador"]
+      },
+      {
+        "n": 5,
+        "nombre": "Manguera superior",
+        "texto": "Lleva el líquido caliente.",
+        "pos": [0.56, 1.05, -0.05],
+        "pieza": "manguera-superior",
+        "dir": [0.35, 0.9, -0.75],
+        "radio": 0.5,
+        "explica": "Lleva el líquido caliente del motor al radiador. Es de caucho porque el motor se mueve y el radiador no.",
+        "falla": "Con el motor caliente tiene que estar caliente también: así sabes que el termostato abrió. Si está inflada, blanda o cuarteada, se cambia."
+      },
+      {
+        "n": 6,
+        "nombre": "Radiador",
+        "texto": "El aire del ventilador le quita el calor.",
+        "pos": [0.78, 0.8, 0],
+        "pieza": "radiador",
+        "dir": [-0.75, 0.5, -0.8],
+        "radio": 0.95,
+        "explica": "Son tubos delgados con laminitas. El líquido baja por dentro y el aire pasa por fuera quitándole el calor, igual que cuando soplas un tinto.",
+        "falla": "Si se tapa de barro e insectos por fuera, o de sarro por dentro, el motor se calienta en las subidas y en los trancones."
+      },
+      {
+        "n": 7,
+        "nombre": "Manguera inferior",
+        "texto": "Devuelve el líquido frío a la bomba.",
+        "pos": [0.55, 0.56, -0.18],
+        "pieza": "manguera-inferior",
+        "dir": [0.5, 0.3, -1],
+        "radio": 0.55,
+        "explica": "Devuelve a la bomba el líquido que ya se enfrió. Por eso está menos caliente que la de arriba.",
+        "falla": "Compararlas ayuda mucho: si la de arriba quema y la de abajo está fría, el líquido no está circulando."
+      },
+      {
+        "n": 8,
+        "nombre": "Tapa y depósito",
+        "texto": "La tapa guarda la presión. El depósito recibe lo que se expande.",
+        "pos": [0.78, 1.07, 0.1],
+        "pieza": "tapa-radiador",
+        "dir": [-0.2, 0.8, 0.9],
+        "radio": 0.46,
+        "explica": "La tapa aprieta el líquido para que aguante más calor sin hervir, como una olla a presión. Al calentarse el líquido crece, y lo que sobra pasa al depósito. Cuando se enfría, vuelve solo.",
+        "falla": "Con el motor caliente no se destapa nunca: el líquido sale hirviendo. Si el resorte de la tapa se vence, el líquido se bota y el nivel baja sin que veas una fuga.",
+        "ver": ["tapa-radiador", "deposito"]
+      }
+    ],
+    "rutas": [
+      {"color": "#3fa9f5", "flechas": 9, "puntos": [[0.37, 0.79, -0.02], [0.25, 0.72, 0.02], [0, 0.7, 0.06], [-0.22, 0.72, 0.04]]},
+      {
+        "color": "#ff6a3d",
+        "flechas": 9,
+        "puntos": [[-0.22, 0.72, 0.04], [-0.24, 0.88, 0.02], [0, 0.92, 0.02], [0.2, 0.93, 0.05], [0.345, 0.945, 0.06]]
+      },
+      {
+        "color": "#ff6a3d",
+        "flechas": 8,
+        "puntos": [
+          [0.38, 0.955, 0.06],
+          [0.432, 0.989, 0.028],
+          [0.53, 1.008, -0.03],
+          [0.6, 0.985, -0.085],
+          [0.66, 0.972, -0.125],
+          [0.755, 0.985, -0.14]
+        ]
+      },
+      {"color": "#ff6a3d", "flechas": 5, "puntos": [[0.78, 0.98, -0.13], [0.78, 0.88, -0.1], [0.78, 0.79, -0.1]]},
+      {"color": "#3fa9f5", "flechas": 5, "puntos": [[0.78, 0.79, -0.1], [0.78, 0.7, -0.15], [0.78, 0.6, -0.21]]},
+      {
+        "color": "#3fa9f5",
+        "flechas": 8,
+        "puntos": [[0.74, 0.575, -0.22], [0.6, 0.54, -0.21], [0.46, 0.57, -0.14], [0.372, 0.68, -0.08], [0.37, 0.77, -0.03]]
+      },
+      {"color": "#f5b01e", "flechas": 4, "puntos": [[0.33, 0.93, 0.04], [0.345, 0.88, 0.02], [0.365, 0.82, 0]]},
+      {
+        "color": "#3fae74",
+        "flechas": 14,
+        "puntos": [
+          [0.765, 1.03, 0.075],
+          [0.738, 1.036, 0.0],
+          [0.725, 1.02, -0.12],
+          [0.725, 0.97, -0.27],
+          [0.71, 0.93, -0.45],
+          [0.6, 0.965, -0.6],
+          [0.35, 0.975, -0.625],
+          [0.05, 0.95, -0.6],
+          [-0.12, 0.89, -0.585],
+          [-0.28, 0.87, -0.59]
+        ]
+      }
+    ],
+    "leyenda": [
+      {"color": "#ff6a3d", "texto": "Caliente"},
+      {"color": "#3fa9f5", "texto": "Frío"},
+      {"color": "#f5b01e", "texto": "Vuelta corta con motor frío"},
+      {"color": "#3fae74", "texto": "Al depósito"}
+    ],
+    "familias": ["refrigerante"],
+    "extra": ["agua"]
+  },
+  "combustible": {
+    "nombre": "Circuito de ACPM",
+    "corto": "Combustible",
+    "camara": {"pos": [0.02, 0.86, -0.3], "dir": [0.15, 0.6, -1], "radio": 1.25},
+    "nota": "Recorrido simplificado para aprender. El tanque está más atrás, debajo de la camioneta. Detalles: verificar en manual de taller Isuzu 4JB1T.",
+    "etapas": [
+      {
+        "n": 1,
+        "nombre": "Desde el tanque",
+        "texto": "La bomba chupa el ACPM. Si hay una grieta, entra aire.",
+        "pos": [-0.3, 0.58, -0.46],
+        "pieza": "manguera-acpm",
+        "dir": [-0.35, 0.35, -1],
+        "radio": 0.55,
+        "explica": "El ACPM viene desde el tanque, que está atrás, y lo chupa la bomba de inyección. Es como tomar jugo con un pitillo muy largo.",
+        "falla": "Si la manguera se raja, casi nunca gotea: chupa aire. El motor prende y se apaga, o toca darle mucho arranque por la mañana."
+      },
+      {
+        "n": 2,
+        "nombre": "Separador de agua",
+        "texto": "El agua pesa más y se queda abajo.",
+        "pos": [-0.045, 0.87, -0.57],
+        "pieza": "separador",
+        "dir": [-0.3, 0.25, -1],
+        "radio": 0.34,
+        "explica": "El agua pesa más que el ACPM, así que se va al fondo del vaso y el ACPM sigue limpio por arriba. Adentro hay un flotador que sube con el agua: cuando llega a la marca, toca drenar.",
+        "falla": "Si el agua sigue de largo, oxida la bomba y los inyectores, que son lo más caro del sistema."
+      },
+      {
+        "n": 3,
+        "nombre": "Bomba de cebado",
+        "texto": "Con la mano, saca el aire del sistema.",
+        "pos": [0.08, 1.06, -0.5],
+        "pieza": "bomba-cebado",
+        "dir": [0.35, 0.7, -1],
+        "radio": 0.34,
+        "explica": "Es una bombita de mano. Sirve para empujar ACPM cuando el filtro quedó vacío: después de cambiarlo, o de quedarte sin combustible.",
+        "falla": "El aire se aplasta como una esponja y el ACPM no. Si queda aire adentro, la bomba no logra hacer presión y el motor no prende. Por eso se purga."
+      },
+      {
+        "n": 4,
+        "nombre": "Filtro",
+        "texto": "Atrapa la mugre más fina.",
+        "pos": [0.08, 0.87, -0.55],
+        "pieza": "filtro-combustible",
+        "dir": [0.4, 0.25, -1],
+        "radio": 0.4,
+        "explica": "Igual que el de aceite, tiene un papel plegado que atrapa lo más fino. Un mugre que casi no se ve basta para rayar un inyector.",
+        "falla": "Cuando se va tapando, el motor pierde fuerza en las subidas, porque ahí es donde más ACPM necesita."
+      },
+      {
+        "n": 5,
+        "nombre": "Bomba de inyección",
+        "texto": "Sube la presión y manda a cada cilindro en su momento.",
+        "pos": [0.2, 0.84, -0.25],
+        "pieza": "bomba-inyeccion",
+        "dir": [0.55, 0.45, -1],
+        "radio": 0.44,
+        "explica": "Es el corazón del diésel. Le sube muchísimo la presión al ACPM y le manda a cada cilindro su parte en el momento exacto. En este motor el orden es 1, 3, 4 y 2. Cuando aceleras, manda más.",
+        "falla": "Se daña con el agua y con la mugre. No se abre en la casa: se repara y se ajusta en un laboratorio de inyección diésel."
+      },
+      {
+        "n": 6,
+        "nombre": "Tubos de alta",
+        "texto": "Uno por cilindro.",
+        "pos": [0.03, 0.95, -0.19],
+        "pieza": "tubo-alta",
+        "dir": [0.5, 0.7, -0.9],
+        "radio": 0.5,
+        "explica": "Son tubos de acero grueso, uno por cilindro. Tienen el mismo largo aunque vayan a sitios distintos: así el ACPM se demora lo mismo en llegar a todos.",
+        "falla": "Si hay una fuga, no acerques la mano: el chorro sale tan fuerte que atraviesa la piel. Se busca pasando un cartón."
+      },
+      {
+        "n": 7,
+        "nombre": "Inyectores",
+        "texto": "Rocían el ACPM. Prende por el calor del aire comprimido.",
+        "pos": [0.21, 1.02, -0.12],
+        "pieza": "inyector",
+        "dir": [0.6, 0.8, -0.75],
+        "radio": 0.42,
+        "explica": "Es como la boquilla de un atomizador. Cuando la presión es suficiente se levanta una aguja y el ACPM sale vuelto neblina. En el 4JB1 abre a 185 kgf/cm², unas 2.630 psi: como ochenta veces la presión de una llanta.",
+        "falla": "Si gotea en vez de rociar, el ACPM no se quema bien. El motor cascabelea, bota humo negro o le trabaja mal un cilindro.",
+        "ver": ["inyector", "inyectores"],
+        "extra": ["fuego"]
+      },
+      {
+        "n": 8,
+        "nombre": "Retorno",
+        "texto": "Lo que sobra vuelve al tanque.",
+        "pos": [-0.27, 1.03, -0.12],
+        "pieza": "retorno",
+        "dir": [-0.3, 0.8, -0.9],
+        "radio": 0.5,
+        "explica": "A la bomba y a los inyectores siempre les sobra un poquito de ACPM. Ese sobrante los enfría y los lubrica, y después vuelve al tanque por una manguera delgada.",
+        "falla": "Si la manguerita se raja, huele a ACPM y se ve húmedo encima del motor."
+      }
+    ],
+    "rutas": [
+      {
+        "color": "#f5b01e",
+        "flechas": 8,
+        "puntos": [
+          [-0.4, 0.53, -0.45],
+          [-0.32, 0.55, -0.45],
+          [-0.2, 0.62, -0.46],
+          [-0.13, 0.76, -0.48],
+          [-0.115, 0.88, -0.505],
+          [-0.095, 0.94, -0.522],
+          [-0.045, 0.95, -0.53]
+        ]
+      },
+      {"color": "#f5b01e", "flechas": 3, "puntos": [[-0.045, 0.95, -0.53], [-0.006, 0.97, -0.523], [0.05, 0.978, -0.505]]},
+      {"color": "#f5b01e", "flechas": 5, "puntos": [[0.06, 0.975, -0.5], [0.05, 0.86, -0.5], [0.08, 0.845, -0.5], [0.1, 0.975, -0.49]]},
+      {
+        "color": "#f5b01e",
+        "flechas": 9,
+        "puntos": [[0.1, 0.978, -0.49], [0.15, 0.978, -0.47], [0.185, 0.972, -0.42], [0.2, 0.93, -0.33], [0.165, 0.885, -0.245], [0.15, 0.85, -0.21]]
+      },
+      {
+        "color": "#ff4a2e",
+        "flechas": 6,
+        "puntos": [
+          [0.088, 0.805, -0.2],
+          [0.055, 0.83, -0.19],
+          [-0.175, 0.945, -0.186],
+          [-0.202, 1.0, -0.17],
+          [-0.21, 1.028, -0.146],
+          [-0.21, 1.018, -0.123],
+          [-0.21, 0.93, -0.11]
+        ]
+      },
+      {
+        "color": "#ff4a2e",
+        "flechas": 6,
+        "puntos": [
+          [0.088, 0.817, -0.2],
+          [0.055, 0.842, -0.19],
+          [-0.035, 0.945, -0.186],
+          [-0.062, 1.0, -0.17],
+          [-0.07, 1.028, -0.146],
+          [-0.07, 1.018, -0.123],
+          [-0.07, 0.93, -0.11]
+        ]
+      },
+      {
+        "color": "#ff4a2e",
+        "flechas": 6,
+        "puntos": [
+          [0.088, 0.829, -0.2],
+          [0.055, 0.854, -0.19],
+          [0.105, 0.945, -0.186],
+          [0.078, 1.0, -0.17],
+          [0.07, 1.028, -0.146],
+          [0.07, 1.018, -0.123],
+          [0.07, 0.93, -0.11]
+        ]
+      },
+      {
+        "color": "#ff4a2e",
+        "flechas": 6,
+        "puntos": [
+          [0.088, 0.841, -0.2],
+          [0.055, 0.866, -0.19],
+          [0.245, 0.945, -0.186],
+          [0.218, 1.0, -0.17],
+          [0.21, 1.028, -0.146],
+          [0.21, 1.018, -0.123],
+          [0.21, 0.93, -0.11]
+        ]
+      },
+      {
+        "color": "#8fd16a",
+        "flechas": 9,
+        "puntos": [
+          [0.235, 1.024, -0.11],
+          [0.14, 1.03, -0.104],
+          [0, 1.03, -0.104],
+          [-0.14, 1.03, -0.104],
+          [-0.262, 1.01, -0.12],
+          [-0.31, 0.95, -0.15],
+          [-0.45, 0.78, -0.25]
+        ]
+      }
+    ],
+    "leyenda": [
+      {"color": "#f5b01e", "texto": "ACPM a baja presión"},
+      {"color": "#ff4a2e", "texto": "Alta presión"},
+      {"color": "#8fd16a", "texto": "Retorno"}
+    ],
+    "familias": ["combustible"]
+  },
+  "aire": {
+    "nombre": "Circuito de aire y escape",
+    "corto": "Aire y turbo",
+    "camara": {"pos": [0.16, 0.9, -0.04], "dir": [1, 1.0, 0.12], "radio": 1.35},
+    "nota": "Recorrido simplificado para aprender. Algunas versiones llevan enfriador de aire entre el turbo y el motor. Detalles: verificar en manual de taller Isuzu 4JB1T.",
+    "etapas": [
+      {
+        "n": 1,
+        "nombre": "Filtro de aire",
+        "texto": "Quita el polvo.",
+        "pos": [0.52, 1.06, -0.44],
+        "pieza": "filtro-aire",
+        "dir": [0.55, 0.75, -0.75],
+        "radio": 0.7,
+        "explica": "El motor respira muchísimo aire. Aquí se queda el polvo, que por dentro trabajaría como una lija.",
+        "falla": "Tapado ahoga el motor: le falta aire, bota humo negro y pierde fuerza. Roto es peor, porque el polvo le entra al turbo y a los cilindros."
+      },
+      {
+        "n": 2,
+        "nombre": "Compresor del turbo",
+        "texto": "Aspira el aire y lo empuja con presión.",
+        "pos": [0.1, 0.95, 0.35],
+        "pieza": "turbo",
+        "dir": [0.9, 0.55, 0.75],
+        "radio": 0.4,
+        "explica": "Es la mitad fría del turbo. Una rueda con aletas aspira el aire del filtro y lo empuja apretado hacia el motor. Con más aire se puede quemar más ACPM, y eso es más fuerza.",
+        "falla": "Si la rueda roza o el eje tiene juego, silba duro y puede botar aceite hacia la admisión."
+      },
+      {
+        "n": 3,
+        "nombre": "Manguera de presión",
+        "texto": "Si se raja, se pierde la fuerza.",
+        "pos": [0.04, 1.12, 0.06],
+        "pieza": "manguera-presion",
+        "dir": [0.5, 0.9, 0.4],
+        "radio": 0.5,
+        "explica": "Lleva hasta el motor el aire que sopla el turbo. Va con abrazaderas firmes, porque adentro hay presión.",
+        "falla": "Si se raja o se suelta, el aire se escapa con un \"fsss\". Al motor le falta aire: pierde fuerza y bota humo negro al acelerar."
+      },
+      {
+        "n": 4,
+        "nombre": "Admisión",
+        "texto": "Reparte el aire a los cuatro cilindros.",
+        "pos": [-0.08, 1.08, -0.27],
+        "pieza": "admision",
+        "dir": [-0.2, 0.85, -0.9],
+        "radio": 0.6,
+        "explica": "Reparte el aire en cuatro caminos, uno por cilindro, para que a todos les llegue lo mismo.",
+        "falla": "Si queda mal sellado se pierde aire a presión y se oye un soplido al acelerar."
+      },
+      {
+        "n": 5,
+        "nombre": "Compensador",
+        "texto": "Le avisa a la bomba cuánto aire hay.",
+        "pos": [0.2, 1.0, -0.28],
+        "pieza": "manguera-compensador",
+        "dir": [0.55, 0.55, -1],
+        "radio": 0.42,
+        "explica": "Es un chismoso: por esta manguerita la bomba de inyección siente cuánto está soplando el turbo. Si hay más aire, manda más ACPM.",
+        "falla": "Si se raja, la bomba no se entera de que el turbo está soplando y manda poco ACPM. El carro anda, pero sin fuerza.",
+        "ver": ["manguera-compensador", "bomba-inyeccion"]
+      },
+      {
+        "n": 6,
+        "nombre": "Cilindros",
+        "texto": "El aire comprimido se calienta y enciende el ACPM.",
+        "pos": [0, 0.8, 0],
+        "pieza": "pistones",
+        "dir": [0.3, 0.3, 1],
+        "radio": 0.7,
+        "explica": "Un diésel no lleva bujías de chispa. El pistón aprieta el aire unas dieciocho veces, y al apretarlo tanto se calienta muchísimo. Cuando entra el ACPM rociado, prende solo.",
+        "falla": "Si los anillos están gastados se escapa el aire y no calienta lo suficiente. Cuesta prenderlo en frío y bota humo azul.",
+        "fotos": ["piston", "culata"]
+      },
+      {
+        "n": 7,
+        "nombre": "Múltiple de escape",
+        "texto": "Junta los gases calientes.",
+        "pos": [-0.17, 0.93, 0.21],
+        "pieza": "multiple-escape",
+        "dir": [-0.55, 0.35, 1],
+        "radio": 0.5,
+        "explica": "Recibe los gases que salen de los cuatro cilindros y los junta en un solo chorro para el turbo. Es de hierro grueso porque se pone muy caliente.",
+        "falla": "Si se raja o se quema su empaque, sopla fuerte, huele a humo dentro de la cabina y al turbo le llega menos fuerza."
+      },
+      {
+        "n": 8,
+        "nombre": "Turbina",
+        "texto": "Los gases la giran y ella mueve el compresor.",
+        "pos": [-0.06, 0.98, 0.33],
+        "pieza": "turbo",
+        "dir": [-0.75, 0.45, 0.9],
+        "radio": 0.4,
+        "explica": "Es la mitad caliente del turbo. Los gases del escape la hacen girar como a un molino. Va en el mismo eje del compresor, así que mueve la otra rueda sin gastar fuerza del motor.",
+        "falla": "Si se llena de carbón o el eje se daña, deja de soplar bien. Los gases queman: se revisa siempre en frío."
+      },
+      {
+        "n": 9,
+        "nombre": "Escape",
+        "texto": "Salen los gases ya sin fuerza.",
+        "pos": [-0.2, 0.7, 0.31],
+        "pieza": "bajante",
+        "dir": [-0.6, 0.15, 1],
+        "radio": 0.7,
+        "explica": "Los gases ya soltaron su fuerza en el turbo y salen por el tubo hacia atrás. El color del humo cuenta cómo está el motor.",
+        "falla": "Negro: le falta aire o le sobra ACPM. Azul: está quemando aceite. Blanco que no se quita: ACPM sin quemar, o refrigerante metido en los cilindros."
+      }
+    ],
+    "rutas": [
+      {
+        "color": "#7fd0ff",
+        "flechas": 18,
+        "puntos": [
+          [0.7, 0.88, -0.62],
+          [0.72, 0.8, -0.52],
+          [0.6, 0.8, -0.47],
+          [0.52, 0.85, -0.44],
+          [0.52, 0.96, -0.44],
+          [0.47, 0.99, -0.38],
+          [0.424, 0.997, -0.324],
+          [0.345, 1.012, -0.2],
+          [0.309, 1.032, 0.0],
+          [0.3, 1.043, 0.09],
+          [0.226, 1.025, 0.242],
+          [0.165, 0.938, 0.302],
+          [0.09, 0.93, 0.302]
+        ]
+      },
+      {
+        "color": "#2f7bff",
+        "flechas": 11,
+        "puntos": [
+          [0.055, 0.95, 0.342],
+          [0.053, 1.015, 0.338],
+          [0.045, 1.058, 0.302],
+          [0.037, 1.073, 0.24],
+          [0.03, 1.074, 0.05],
+          [0.02, 1.068, -0.13],
+          [0.0, 1.045, -0.22],
+          [-0.02, 1.0, -0.265]
+        ]
+      },
+      {"color": "#2f7bff", "flechas": 2, "puntos": [[-0.02, 1.0, -0.265], [0.04, 0.995, -0.265], [0.1, 0.985, -0.265]]},
+      {"color": "#2f7bff", "flechas": 4, "puntos": [[-0.02, 1.0, -0.265], [-0.12, 1.0, -0.267], [-0.24, 1.0, -0.268]]},
+      {
+        "color": "#2f7bff",
+        "flechas": 3,
+        "puntos": [[-0.21, 0.975, -0.262], [-0.21, 0.925, -0.21], [-0.21, 0.915, -0.13], [-0.21, 0.9, -0.06], [-0.21, 0.84, 0]]
+      },
+      {
+        "color": "#2f7bff",
+        "flechas": 3,
+        "puntos": [[-0.07, 0.975, -0.262], [-0.07, 0.925, -0.21], [-0.07, 0.915, -0.13], [-0.07, 0.9, -0.06], [-0.07, 0.84, 0]]
+      },
+      {
+        "color": "#2f7bff",
+        "flechas": 3,
+        "puntos": [[0.07, 0.975, -0.262], [0.07, 0.925, -0.21], [0.07, 0.915, -0.13], [0.07, 0.9, -0.06], [0.07, 0.84, 0]]
+      },
+      {
+        "color": "#2f7bff",
+        "flechas": 3,
+        "puntos": [[0.09, 0.975, -0.262], [0.21, 0.925, -0.21], [0.21, 0.915, -0.13], [0.21, 0.9, -0.06], [0.21, 0.84, 0]]
+      },
+      {"color": "#ff7a45", "flechas": 3, "puntos": [[-0.21, 0.84, 0.02], [-0.21, 0.92, 0.1], [-0.17, 0.92, 0.195]]},
+      {"color": "#ff7a45", "flechas": 3, "puntos": [[-0.07, 0.84, 0.02], [-0.07, 0.92, 0.1], [-0.065, 0.92, 0.195]]},
+      {"color": "#ff7a45", "flechas": 3, "puntos": [[0.07, 0.84, 0.02], [0.07, 0.92, 0.1], [0.04, 0.92, 0.195]]},
+      {"color": "#ff7a45", "flechas": 3, "puntos": [[0.21, 0.84, 0.02], [0.21, 0.92, 0.1], [0.145, 0.92, 0.195]]},
+      {"color": "#ff7a45", "flechas": 5, "puntos": [[0.18, 0.918, 0.2], [0, 0.918, 0.2], [-0.05, 0.92, 0.24], [-0.05, 0.93, 0.3]]},
+      {
+        "color": "#9aa3ab",
+        "flechas": 9,
+        "puntos": [[-0.085, 0.925, 0.302], [-0.13, 0.905, 0.306], [-0.18, 0.8, 0.312], [-0.23, 0.64, 0.31], [-0.34, 0.5, 0.29]]
+      },
+      {
+        "color": "#b48cff",
+        "flechas": 4,
+        "puntos": [[0.105, 0.985, -0.268], [0.15, 0.992, -0.28], [0.195, 0.98, -0.275], [0.212, 0.945, -0.24], [0.21, 0.918, -0.222]]
+      }
+    ],
+    "leyenda": [
+      {"color": "#7fd0ff", "texto": "Aire limpio"},
+      {"color": "#2f7bff", "texto": "Aire a presión"},
+      {"color": "#ff7a45", "texto": "Gases calientes"},
+      {"color": "#b48cff", "texto": "Señal del compensador"}
+    ],
+    "familias": ["aire", "escape"],
+    "extra": ["fuego"]
+  },
+  "correa": {
+    "nombre": "Correa de accesorios",
+    "corto": "Correa",
+    "camara": {"pos": [0.42, 0.7, 0.08], "dir": [1, 0.2, 0.3], "radio": 1.05},
+    "nota": "Recorrido simplificado para aprender. Esta correa no es la distribución, que va detrás de su tapa. Detalles: verificar en manual de taller Isuzu 4JB1T.",
+    "etapas": [
+      {
+        "n": 1,
+        "nombre": "Polea del cigüeñal",
+        "texto": "El motor gira esta polea.",
+        "pos": [0.43, 0.58, 0],
+        "pieza": "polea",
+        "dir": [1, 0.3, -0.5],
+        "radio": 0.45,
+        "explica": "Es la que manda. Va atornillada a la punta del cigüeñal, así que gira siempre que el motor gira, y arrastra la correa.",
+        "falla": "Si la polea se ladea o tiene los canales gastados, la correa se come de un solo lado.",
+        "ver": ["polea", "correa"]
+      },
+      {
+        "n": 2,
+        "nombre": "Alternador",
+        "texto": "Carga la batería. Al moverlo, se templa la correa.",
+        "pos": [0.43, 0.8, 0.24],
+        "pieza": "alternador",
+        "dir": [1, 0.35, 0.7],
+        "radio": 0.46,
+        "explica": "La correa lo hace girar y él produce corriente. Está puesto sobre una platina con ranura: al correrlo hacia afuera, la correa se templa.",
+        "falla": "Si la correa patina, chilla y la batería no carga. Si la templas de más, se dañan los rodamientos.",
+        "ver": ["alternador", "correa"]
+      },
+      {
+        "n": 3,
+        "nombre": "Bomba de agua y ventilador",
+        "texto": "Comparten polea: mueven el líquido y el aire.",
+        "pos": [0.5, 0.8, 0],
+        "pieza": "ventilador",
+        "dir": [1, 0.45, -0.35],
+        "radio": 0.6,
+        "explica": "El ventilador y la bomba de agua van en la misma polea. Una empuja el líquido y el otro jala aire a través del radiador.",
+        "falla": "Si la correa se revienta, se pierden las dos cosas y también la carga. Se prende la batería en el tablero y el motor se calienta: toca parar.",
+        "ver": ["bomba-agua", "ventilador", "polea-ventilador", "correa"]
+      }
+    ],
+    "rutas": [
+      {"color": "#f5b01e", "flechas": 7, "puntos": [[0.41, 0.53, 0.058], [0.41, 0.66, 0.165], [0.41, 0.785, 0.272]]},
+      {"color": "#f5b01e", "flechas": 6, "puntos": [[0.41, 0.833, 0.255], [0.41, 0.847, 0.13], [0.41, 0.857, 0.01]]},
+      {"color": "#f5b01e", "flechas": 7, "puntos": [[0.41, 0.8, -0.06], [0.41, 0.69, -0.068], [0.41, 0.57, -0.08]]}
+    ],
+    "leyenda": [{"color": "#f5b01e", "texto": "Sentido de la correa (esquemático)"}],
+    "familias": ["giro"],
+    "oculta": ["radiador", "tapa-radiador", "manguera-superior", "manguera-inferior"]
+  },
+  "electrico": {
+    "nombre": "Circuito de carga y arranque",
+    "corto": "Eléctrico",
+    "camara": {"pos": [0.17, 0.78, 0.12], "dir": [0.65, 0.8, 1], "radio": 1.45},
+    "nota": "Recorrido simplificado para aprender. Sin fusibles ni relés, para que se vea lo principal. Detalles: verificar en manual de taller Isuzu 4JB1T.",
+    "etapas": [
+      {
+        "n": 1,
+        "nombre": "Batería",
+        "texto": "Guarda la energía para arrancar.",
+        "pos": [0.5, 0.92, 0.52],
+        "pieza": "bateria",
+        "dir": [0.5, 0.8, 1],
+        "radio": 0.62,
+        "explica": "Guarda energía, como la pila de un celular. Lo más duro que hace es mover el arranque, así que un diésel necesita una batería fuerte.",
+        "falla": "En reposo debe marcar cerca de 12,6 voltios. Si marca 12,2 está a medias, y con el frío de la mañana puede que no alcance.",
+        "ver": ["bateria", "borne-negativo", "borne-positivo"]
+      },
+      {
+        "n": 2,
+        "nombre": "Calentadores",
+        "texto": "Calientan los cilindros antes de arrancar en frío.",
+        "pos": [0.02, 0.98, -0.17],
+        "pieza": "calentadores",
+        "dir": [0.4, 0.7, -0.9],
+        "radio": 0.45,
+        "explica": "Son como resistencias de estufa, una en cada cilindro. Calientan el aire antes de arrancar en frío: por eso esperas a que se apague el bombillo del resorte.",
+        "falla": "Si alguno se quema, el motor tiembla y bota humo blanco mientras calienta. Al medir continuidad, el dañado no marca.",
+        "ver": ["calentadores", "barra-calentadores"]
+      },
+      {
+        "n": 3,
+        "nombre": "Motor de arranque",
+        "texto": "Pide muchísima corriente por pocos segundos.",
+        "pos": [-0.18, 0.655, 0.2],
+        "pieza": "arranque",
+        "dir": [-0.35, 0.15, 1],
+        "radio": 0.46,
+        "explica": "Es un motor eléctrico pequeño y muy fuerte. Al girar la llave saca un piñón, lo mete en los dientes del volante y hace girar el motor hasta que prende.",
+        "falla": "Si solo suena \"clac\", o la batería está baja o el arranque tiene los contactos gastados. Se da arranque por pocos segundos: si insistes, se recalienta.",
+        "ver": ["arranque", "volante"],
+        "centro": [-0.24, 0.62, 0.17],
+        "oculta": ["caja", "bajante", "turbo", "tubo-aceite-turbo", "multiple-escape"]
+      },
+      {
+        "n": 4,
+        "nombre": "Alternador",
+        "texto": "Con el motor prendido, alimenta todo y recarga la batería.",
+        "pos": [0.29, 0.82, 0.28],
+        "pieza": "alternador",
+        "dir": [0.9, 0.5, 0.8],
+        "radio": 0.46,
+        "explica": "Es una planta eléctrica pequeña. Con el motor prendido alimenta todo el carro y le devuelve a la batería lo que gastó en el arranque.",
+        "falla": "Con el motor prendido la batería debe marcar entre 13,8 y 14,4 voltios. Si se queda en 12 no está cargando: el carro anda hasta que la batería se acaba.",
+        "oculta": ["bateria", "borne-negativo", "borne-positivo", "radiador"]
+      },
+      {
+        "n": 5,
+        "nombre": "Tierra",
+        "texto": "La corriente vuelve por el metal del motor al borne negativo.",
+        "pos": [0.19, 0.7, 0.17],
+        "pieza": "borne-negativo",
+        "dir": [1, 0.35, 0.15],
+        "radio": 0.62,
+        "explica": "La corriente siempre necesita camino de ida y de vuelta. Va por los cables y vuelve por el metal del motor y del chasís hasta el borne negativo.",
+        "falla": "Una tierra floja o con sulfato hace que todo falle a ratos: luces que parpadean o un arranque flojo. Por eso se limpia el metal antes de atornillar.",
+        "ver": ["borne-negativo"],
+        "centro": [0.27, 0.8, 0.28]
+      }
+    ],
+    "rutas": [
+      {
+        "color": "#ff4a2e",
+        "flechas": 12,
+        "puntos": [
+          [0.6, 0.972, 0.5],
+          [0.585, 0.99, 0.44],
+          [0.47, 0.96, 0.385],
+          [0.3, 0.72, 0.37],
+          [0.02, 0.62, 0.34],
+          [-0.07, 0.645, 0.25],
+          [-0.114, 0.668, 0.213]
+        ]
+      },
+      {
+        "color": "#ff9d2e",
+        "flechas": 12,
+        "puntos": [
+          [0.6, 0.985, 0.53],
+          [0.55, 1.03, 0.35],
+          [0.42, 1.09, 0.1],
+          [0.31, 1.08, -0.08],
+          [0.255, 0.97, -0.18],
+          [0.1, 0.963, -0.178],
+          [-0.165, 0.963, -0.178]
+        ]
+      },
+      {
+        "color": "#6fe08a",
+        "flechas": 10,
+        "puntos": [
+          [0.195, 0.84, 0.255],
+          [0.16, 0.88, 0.27],
+          [0.17, 0.88, 0.35],
+          [0.27, 0.84, 0.42],
+          [0.42, 0.95, 0.4],
+          [0.56, 1.0, 0.43],
+          [0.6, 0.985, 0.5]
+        ]
+      },
+      {
+        "color": "#5fb4ff",
+        "flechas": 9,
+        "puntos": [
+          [-0.1, 0.62, 0.14],
+          [0.05, 0.64, 0.15],
+          [0.19, 0.7, 0.17],
+          [0.21, 0.78, 0.36],
+          [0.28, 0.93, 0.4],
+          [0.37, 0.985, 0.45],
+          [0.4, 0.97, 0.5]
+        ]
+      }
+    ],
+    "leyenda": [
+      {"color": "#ff4a2e", "texto": "Al arranque"},
+      {"color": "#ff9d2e", "texto": "A los calentadores"},
+      {"color": "#6fe08a", "texto": "Carga del alternador"},
+      {"color": "#5fb4ff", "texto": "Regreso por tierra"}
+    ],
+    "familias": ["electrico"]
+  }
+}

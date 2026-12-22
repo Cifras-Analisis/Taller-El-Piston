@@ -1,0 +1,505 @@
+{
+  "id": "ruidos",
+  "orden": 7,
+  "titulo": "Correas y ruidos",
+  "subtitulo": "Chilla, golpea o vibra",
+  "sistema": "correa",
+  "vehiculo": "Chevrolet Luv 2002 4x2 · Isuzu 4JB1T diésel turbo 2.8 L",
+  "pregunta": "¿De dónde viene el ruido?",
+  "objetivo": "Encuentra de dónde viene el ruido",
+  "hipotesis": {
+    "floja": {"nombre": "Correa floja", "pista": "Chilla al prender o con las luces encendidas."},
+    "cuarteada": {"nombre": "Correa cuarteada", "pista": "Grietas por dentro e hilos sueltos. Está por reventarse."},
+    "ventilador": {"nombre": "Ventilador dañado", "pista": "Vibra más entre más aceleras."},
+    "valvulas": {"nombre": "Válvulas descalibradas", "pista": "Un tic-tic parejo que viene de arriba."}
+  },
+  "inspeccion": {
+    "obligatorias": ["encender"],
+    "minimo": 4,
+    "puntos": [
+      {
+        "id": "encender",
+        "pieza": "tablero",
+        "accion": "Prender y escuchar",
+        "elevador": "abajo",
+        "anim": "encender",
+        "texto": "Se oye el ruido. Falta ubicarlo. Con el motor prendido no se mete la mano.",
+        "significa": "Si el ruido se acelera con el motor, viene de algo que gira o se mueve con él."
+      },
+      {
+        "id": "ver-correa",
+        "pieza": "correa",
+        "accion": "Hundir la correa con el dedo",
+        "gesto": {"tipo": "hundir", "titulo": "Hunde la correa con el dedo", "en": [0.4, 0.8465, 0.12], "eje": [0, 1, 0]},
+        "elevador": "abajo",
+        "requiere": ["encender"],
+        "sinRequisito": "Prende y escucha primero. Después apaga y revisa.",
+        "texto": "La tensión está bien: cede un poco y se siente firme.",
+        "medida": "correa",
+        "lee": 10,
+        "es": "bien",
+        "significa": "La correa agarra bien las poleas. No es la que chilla."
+      },
+      {
+        "id": "ver-grietas",
+        "pieza": "polea-ventilador",
+        "accion": "Voltear la correa y buscar grietas",
+        "gesto": {"tipo": "buscar", "pieza": "correa", "cuantos": 4, "titulo": "Pasa la luz por la correa y busca grietas"},
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "texto": "La correa no tiene grietas ni hilos sueltos.",
+        "significa": "El caucho está sano y todavía le queda vida."
+      },
+      {
+        "id": "ver-ventilador",
+        "pieza": "ventilador",
+        "accion": "Revisar las aspas una por una",
+        "gesto": [
+          {
+            "tipo": "girar",
+            "mano": true,
+            "titulo": "Gira el ventilador con la mano",
+            "eje": [1, 0, 0],
+            "en": [0.47, 0.8, 0],
+            "brazo": 0.14,
+            "vueltas": 0.7,
+            "con": ["polea-ventilador"],
+            "verbo": "para que ruede suave"
+          },
+          {"tipo": "buscar", "cuantos": 4, "titulo": "Mira las aspas una por una"}
+        ],
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "requiere": ["encender"],
+        "sinRequisito": "Prende y escucha primero. Después apaga y revisa.",
+        "texto": "Las aspas están enteras y firmes.",
+        "significa": "El ventilador gira parejo. No hay riesgo de que se suelte un aspa."
+      },
+      {
+        "id": "ver-balancines",
+        "pieza": "tapa-valvulas",
+        "accion": "Escuchar con el mango del destornillador",
+        "gesto": {"tipo": "tocar", "titulo": "Apoya la punta y escucha por el mango", "cuantos": 4, "sonido": "toc"},
+        "elevador": "abajo",
+        "herramienta": "destornillador",
+        "requiere": ["encender"],
+        "sinRequisito": "Prende primero el motor.",
+        "texto": "Arriba se oye parejo y suave. El ruido no viene de las válvulas.",
+        "significa": "Los balancines trabajan con la luz que deben tener. Quedan descartados."
+      },
+      {
+        "id": "ver-alternador",
+        "pieza": "alternador",
+        "accion": "Girar la polea a mano",
+        "gesto": {
+          "tipo": "girar",
+          "trozo": "polea",
+          "eje": [1, 0, 0],
+          "en": [0.41, 0.8, 0.24],
+          "brazo": 0.02,
+          "vueltas": 1,
+          "verbo": "para que ruede suave"
+        },
+        "elevador": "abajo",
+        "texto": "Gira suave, sin ruido ni juego.",
+        "significa": "El rodamiento del alternador está bueno. El ruido no viene de ahí."
+      }
+    ]
+  },
+  "prueba": {
+    "titulo": "Prueba final",
+    "pasos": [
+      {
+        "id": "prueba-encender",
+        "pieza": "tablero",
+        "accion": "Prender y escuchar",
+        "elevador": "abajo",
+        "anim": "encender-flujo",
+        "texto": "Solo se oye el motor. Mira todo lo que mueve una sola correa.",
+        "significa": "Un motor sano suena parejo. Si vuelve a aparecer un ruido, se busca de una vez."
+      },
+      {
+        "id": "prueba-revisar",
+        "pieza": "*",
+        "accion": "Revisar que quedó firme",
+        "gesto": {"tipo": "mover", "titulo": "Muévela con la mano: no debe aflojarse", "cuanto": 0.008},
+        "requiere": ["prueba-encender"],
+        "sinRequisito": "Primero prende el motor.",
+        "texto": "Todo firme y sin ruido.",
+        "significa": "Nada baila, nada roza y nada quedó suelto."
+      }
+    ]
+  },
+  "trabajos": [
+    {
+      "id": "correa-floja",
+      "titulo": "El chillido de las seis",
+      "dificultad": 1,
+      "xp": 100,
+      "causa": "floja",
+      "piezaFinal": "correa",
+      "elevadorFinal": "abajo",
+      "falla": {"luces": {"bateria": "titila"}, "sonido": "chillido", "texto": "¡Iiiiii! Chilla y el bombillo de batería titila."},
+      "viaje": {"texto": "Chilla al acelerar y titila el bombillo de la batería."},
+      "cliente": {
+        "nombre": "Don Jairo",
+        "figura": "don",
+        "texto": "La prendo a las seis de la mañana y despierta a toda la cuadra: ¡iiiiii! Con las luces prendidas chilla más.",
+        "gracias": "¡Silencio total! La cuadra se lo agradece."
+      },
+      "sintomas": ["Chillido al prender", "Peor con las luces encendidas", "El bombillo de batería titila"],
+      "hallazgos": {"ver-correa": "¡Aquí está! Se hunde muchísimo con el dedo. Está floja y patina en la polea."},
+      "explicaHipotesis": {
+        "cuarteada": "La correa no tiene grietas. Sirve, solo está floja.",
+        "ventilador": "Las aspas están enteras y no hay vibración.",
+        "valvulas": "Es un chillido, no un tic-tic, y viene de adelante."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "titulo": "Se mueve",
+        "resumen": "El motor no se saca.",
+        "detalle": "Se templa corriendo el alternador hacia afuera.",
+        "seRetira": ["Nada: solo se afloja el alternador"]
+      },
+      "seguridad": ["Motor apagado y llave en tu bolsillo.", "Borne negativo suelto antes de tocar el alternador.", "Sin mangas sueltas ni cadenas."],
+      "pasos": [
+        "epp",
+        "borne-fuera",
+        "aflojar-alternador",
+        {
+          "id": "limpiar-poleas",
+          "titulo": "Limpia las poleas",
+          "objetivo": "polea-ventilador",
+          "tipo": "accion",
+          "accion": "Limpiar los canales",
+          "gesto": {"tipo": "frotar", "mugre": "caucho", "ancho": 84, "alto": 70, "lejos": 0.12, "radio": 0.7},
+          "herramienta": "trapo",
+          "elevador": "abajo",
+          "requiere": ["aflojar-alternador"],
+          "errorOrden": "Afloja primero el alternador.",
+          "porque": "Con aceite o refrigerante, la correa patina aunque esté templada. No le eches jabón ni grasa."
+        },
+        {"usar": "tensar", "requiere": ["limpiar-poleas"]},
+        {"usar": "borne-puesto", "requiere": ["tensar"]}
+      ],
+      "quiz": [
+        {
+          "p": "¿Por qué chilla más con las luces prendidas?",
+          "o": ["El alternador se pone más duro de girar y la correa patina", "Las luces hacen ruido", "Se calienta el tablero"],
+          "c": 0,
+          "e": "Más consumo eléctrico, más fuerza en la polea del alternador."
+        },
+        {
+          "p": "¿Qué pasa si la templas demasiado?",
+          "o": ["Dura más", "Se dañan los rodamientos del alternador y la bomba de agua", "Enfría mejor"],
+          "c": 1,
+          "e": "La tensión correcta está en el manual de taller."
+        },
+        {
+          "p": "¿Sirve echarle jabón a la correa?",
+          "o": ["Sí, es lo correcto", "Solo si llueve", "No: esconde el ruido y la daña"],
+          "c": 2,
+          "e": "Se busca la causa: tensión, mugre, polea o correa vieja."
+        }
+      ],
+      "lecturas": {"ver-correa": {"lee": 26, "es": "alto"}},
+      "significados": {
+        "encender": "El chillido es caucho patinando sobre metal. Como la correa también mueve el alternador, titila el aviso de la batería.",
+        "ver-correa": "Al patinar, el caucho roza y chilla. También mueve menos la bomba de agua y el alternador. Si está sana, basta con templarla."
+      }
+    },
+    {
+      "id": "correa-cuarteada",
+      "titulo": "Cuelga de un hilo",
+      "dificultad": 1,
+      "xp": 130,
+      "causa": "cuarteada",
+      "fuga": "correa-cuarteada",
+      "piezaFinal": "correa",
+      "elevadorFinal": "abajo",
+      "falla": {"sonido": "chillido", "texto": "Chilla a ratos y se oye un golpecito de caucho."},
+      "viaje": {"texto": "A ratos chilla y se oye un golpecito de caucho."},
+      "cliente": {
+        "nombre": "Doña Esther",
+        "figura": "dona",
+        "texto": "Me voy el viernes para Santa Marta con los nietos. ¿Le echa una miradita? A ratos chilla y sentí olor a caucho.",
+        "gracias": "¡Gracias! Me guardo la vieja de recuerdo y una nueva de repuesto."
+      },
+      "sintomas": ["Chilla a ratos", "Olor a caucho", "Revisión antes de un viaje"],
+      "hallazgos": {
+        "ver-grietas": "¡Aquí está! Por dentro está llena de grietas y se le ven los hilos. No aguanta el viaje.",
+        "ver-correa": "Se hunde 12 mm: está en el límite. Pero el borde está deshilachado."
+      },
+      "explicaHipotesis": {
+        "floja": "Templarla más solo la revienta antes: está cuarteada.",
+        "ventilador": "Las aspas están enteras.",
+        "valvulas": "Arriba suena parejo."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "La correa sale por delante. Ojo: esta no es la distribución. La del 4JB1 puede ser de piñones o de correa dentada según la versión: verificar por el número del motor.",
+        "seRetira": ["Correa vieja"]
+      },
+      "seguridad": ["Motor apagado y llave en tu bolsillo.", "Borne negativo suelto.", "Cuidado con los dedos entre correa y polea."],
+      "pasos": [
+        "epp",
+        "borne-fuera",
+        "aflojar-alternador",
+        {"usar": "correa-fuera", "titulo": "Saca la correa cuarteada", "desecha": true},
+        {
+          "id": "revisar-poleas",
+          "titulo": "Gira las poleas a mano",
+          "objetivo": "polea-ventilador",
+          "tipo": "accion",
+          "accion": "Girar y limpiar las poleas",
+          "gesto": {"tipo": "frotar", "mugre": "caucho", "ancho": 84, "alto": 70, "lejos": 0.12, "radio": 0.7},
+          "herramienta": "trapo",
+          "elevador": "abajo",
+          "requiere": ["correa-fuera"],
+          "errorOrden": "Primero saca la correa.",
+          "porque": "Sin correa se siente si un rodamiento raspa. Es el mejor momento para descubrirlo."
+        },
+        {
+          "usar": "correa-puesta",
+          "titulo": "Monta la correa nueva",
+          "repuesto": "correa",
+          "requiere": ["revisar-poleas"],
+          "errorOrden": "Revisa primero las poleas."
+        },
+        "tensar",
+        {"usar": "borne-puesto", "requiere": ["tensar"]}
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué deja de funcionar si se revienta esta correa?",
+          "o": ["Bomba de agua, ventilador y alternador", "Los frenos", "La caja"],
+          "c": 0,
+          "e": "Por eso se recalienta y se prende la batería al mismo tiempo."
+        },
+        {
+          "p": "¿Esta correa es la de distribución?",
+          "o": ["Sí", "No, esta mueve los accesorios", "Son la misma"],
+          "c": 1,
+          "e": "La distribución sincroniza las válvulas con los pistones y va detrás de una tapa."
+        },
+        {
+          "p": "Pusiste correa nueva. ¿Qué haces a los pocos días?",
+          "o": ["Cambiarla otra vez", "Aceitarla", "Revisar la tensión, porque se estira"],
+          "c": 2,
+          "e": "Una correa nueva cede un poco al principio."
+        }
+      ],
+      "lecturas": {"ver-correa": {"lee": 12, "es": "bien"}},
+      "significados": {
+        "encender": "Chilla cuando resbala. El golpecito suena una vez por cada vuelta de la correa: algo está levantado en ella.",
+        "ver-grietas": "El calor secó el caucho. Los hilos son los que hacen la fuerza: si ya se ven, se va a reventar pronto.",
+        "ver-correa": "La tensión todavía sirve, pero la correa no. Una medida buena no salva una pieza gastada: también hay que mirarla."
+      }
+    },
+    {
+      "id": "ventilador",
+      "titulo": "Vibra como licuadora",
+      "dificultad": 2,
+      "xp": 160,
+      "causa": "ventilador",
+      "inicio": {"sucias": ["ventilador"]},
+      "piezaFinal": "ventilador",
+      "elevadorFinal": "abajo",
+      "falla": {"sonido": "roce", "texto": "Vibra y ronca. Entre más aceleras, más vibra."},
+      "viaje": {"texto": "Entre más aceleras, más vibra la trompa.", "vibra": true},
+      "cliente": {
+        "nombre": "Don Aurelio",
+        "figura": "don",
+        "texto": "Se me atravesó una rama y desde ahí vibra toda la trompa. Entre más acelero, peor. Parece una licuadora.",
+        "gracias": "¡Suavecita! Ya no me tiembla ni el retrovisor."
+      },
+      "sintomas": ["Vibra al acelerar", "Ronca adelante", "Empezó después de un golpe"],
+      "hallazgos": {
+        "ver-ventilador": "¡Aquí está! Un aspa tiene una rajadura en la base y otra está doblada. Si se suelta, atraviesa el radiador o el capó."
+      },
+      "explicaHipotesis": {
+        "floja": "La tensión está bien.",
+        "cuarteada": "La correa no tiene grietas.",
+        "valvulas": "El ruido viene de adelante y es una vibración."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "El ventilador sale por delante, con la correa afuera.",
+        "seRetira": ["Correa", "Ventilador"]
+      },
+      "seguridad": ["Nunca te pares en línea con un ventilador girando.", "Borne negativo suelto y llave en tu bolsillo.", "No enderezar ni soldar aspas: se cambia completo."],
+      "pasos": [
+        "epp",
+        "borne-fuera",
+        "aflojar-alternador",
+        "correa-fuera",
+        {"usar": "ventilador-fuera", "desecha": true},
+        "polea-fuera",
+        {
+          "id": "revisar-bomba",
+          "titulo": "Revisa el eje de la bomba",
+          "objetivo": "bomba-agua",
+          "tipo": "accion",
+          "accion": "Mover el eje a mano",
+          "gesto": {"tipo": "mover", "titulo": "Mueve el eje: no debe tener juego", "cuanto": 0.01, "eje": [0, 1, 0]},
+          "elevador": "abajo",
+          "requiere": ["polea-fuera"],
+          "errorOrden": "Primero quita la polea.",
+          "porque": "Tanta vibración puede dañar su rodamiento. Este gira bien."
+        },
+        {"usar": "polea-puesta", "requiere": ["revisar-bomba"], "errorOrden": "Revisa primero el eje de la bomba."},
+        {"usar": "ventilador-puesto", "titulo": "Monta el ventilador nuevo", "repuesto": "ventilador", "requiere": ["polea-puesta"]},
+        {"usar": "correa-puesta", "requiere": ["ventilador-puesto"]},
+        "tensar",
+        {"usar": "borne-puesto", "requiere": ["tensar"]}
+      ],
+      "quiz": [
+        {
+          "p": "¿Se puede soldar un aspa rajada?",
+          "o": ["No: se desbalancea y puede salir volando", "Sí, con buena soldadura", "Sí, pero solo una"],
+          "c": 0,
+          "e": "Gira muy rápido. Un aspa suelta corta lo que encuentre."
+        },
+        {
+          "p": "Una vibración que crece al acelerar parado indica algo que…",
+          "o": ["está en las llantas", "gira con el motor", "está en la caja de herramientas"],
+          "c": 1,
+          "e": "Si el carro está quieto, las llantas y el cardán no giran."
+        },
+        {
+          "p": "¿Qué pasa si montas el ventilador al revés?",
+          "o": ["Nada", "Gasta menos ACPM", "Mueve menos aire y se recalienta"],
+          "c": 2,
+          "e": "La curva de las aspas tiene un lado correcto."
+        }
+      ],
+      "significados": {
+        "encender": "Si vibra más al acelerar, algo que gira está desbalanceado.",
+        "ver-ventilador": "Con un aspa torcida el ventilador pesa más de un lado. Vibra y daña el rodamiento de la bomba de agua. No se endereza ni se suelda: se cambia."
+      }
+    },
+    {
+      "id": "valvulas",
+      "titulo": "Tic, tic, tic",
+      "dificultad": 3,
+      "xp": 220,
+      "causa": "valvulas",
+      "piezaFinal": "tapa-valvulas",
+      "elevadorFinal": "abajo",
+      "sistema": "aceite",
+      "falla": {"sonido": "golpeteo", "texto": "Tic, tic, tic… un golpecito parejo que se acelera con el motor."},
+      "viaje": {"texto": "Tic, tic, tic… se acelera igual que el motor."},
+      "cliente": {
+        "nombre": "Don Octavio",
+        "figura": "don",
+        "texto": "Hace un tic-tic como máquina de coser. Con el motor caliente también suena. El aceite está nuevo y en su nivel.",
+        "gracias": "¡Ya no cose! Ahora sí se oye el radio."
+      },
+      "sintomas": ["Tic-tic parejo", "Suena arriba del motor", "Aceite nuevo y en su nivel"],
+      "hallazgos": {
+        "ver-balancines": "¡Aquí está! Con el destornillador en la tapa y el oído en el mango, el tic-tic se oye clarito arriba. Hay válvulas con demasiada luz."
+      },
+      "explicaHipotesis": {
+        "floja": "La correa está bien templada.",
+        "cuarteada": "La correa no tiene grietas.",
+        "ventilador": "Las aspas están enteras. El ruido viene de arriba."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "Se quita la tapa de válvulas y se ajusta cada balancín con la galga.",
+        "seRetira": ["Manguera de presión", "Tapa de válvulas"]
+      },
+      "seguridad": ["Borne negativo suelto: vas a girar el motor a mano.", "Verifica en el manual si se calibra en frío o en caliente.", "Que no caiga nada adentro: cuenta las tuercas."],
+      "pasos": [
+        "epp",
+        "borne-fuera",
+        "presion-fuera",
+        "tapa-valv-fuera",
+        {
+          "id": "punto-muerto",
+          "titulo": "Pon el cilindro 1 en compresión",
+          "objetivo": "bloque",
+          "vista": "ventilador",
+          "tipo": "accion",
+          "accion": "Girar el cigüeñal a mano",
+          "gesto": {
+            "tipo": "girar",
+            "titulo": "Gira el cigüeñal con la llave",
+            "trozo": "ciguenal",
+            "en": [0.412, 0.58, 0],
+            "eje": [1, 0, 0],
+            "aprieta": true,
+            "vueltas": 1,
+            "con": ["polea-ventilador", "ventilador"],
+            "verbo": "en su sentido normal",
+            "radio": 0.8
+          },
+          "herramienta": "ratchet",
+          "elevador": "abajo",
+          "requiere": ["tapa-valv-fuera", "borne-fuera"],
+          "errorOrden": "Primero la tapa afuera y el borne suelto.",
+          "porque": "Se gira en su sentido normal hasta alinear la marca. Las dos válvulas del cilindro 1 deben quedar sueltas."
+        },
+        {
+          "id": "calibrar",
+          "titulo": "Calibra las válvulas",
+          "objetivo": "balancines",
+          "tipo": "calibrar",
+          "accion": "Calibrar con la galga",
+          "herramienta": "galga",
+          "elevador": "abajo",
+          "requiere": ["punto-muerto"],
+          "errorOrden": "Primero pon el cilindro en compresión.",
+          "porque": "La galga debe pasar rozando suave. Después se aprieta la tuerca sin mover el tornillo."
+        },
+        {"usar": "tapa-valv-limpia", "requiere": ["calibrar"], "errorOrden": "Calibra primero."},
+        "empaque-tapa-nuevo",
+        "tapa-valv-puesta",
+        {"usar": "presion-puesta", "requiere": ["tapa-valv-puesta"]},
+        {"usar": "borne-puesto", "requiere": ["presion-puesta"]}
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué pasa con una válvula demasiado apretada?",
+          "o": ["No cierra bien y se quema", "Suena más", "Nada"],
+          "c": 0,
+          "e": "Es peor que una floja: no avisa con ruido y pierde compresión."
+        },
+        {
+          "p": "¿Cómo debe pasar la galga?",
+          "o": ["Sin tocar", "Rozando suave", "A golpes"],
+          "c": 1,
+          "e": "Si no entra, está apretada. Si baila, está floja."
+        },
+        {
+          "p": "¿Cuál es la medida de la galga?",
+          "o": ["Cualquiera", "La que use el vecino", "La del manual de taller de ese motor"],
+          "c": 2,
+          "e": "Cambia según el motor y si se mide en frío o en caliente."
+        }
+      ],
+      "significados": {
+        "encender": "Un golpecito parejo que se acelera con el motor es de metal contra metal. Casi siempre viene de arriba, de las válvulas.",
+        "ver-balancines": "Luz de más es demasiado espacio entre el balancín y la válvula. En cada vuelta se golpean: eso es el tic, tic. Se arregla calibrando, sin cambiar piezas."
+      },
+      "fotos": {"ver-balancines": ["balancines"]}
+    }
+  ],
+  "quizGeneral": [
+    {
+      "p": "¿Cómo ubicas un ruido sin meter las manos?",
+      "o": ["Con el oído pegado al ventilador", "Con el mango del destornillador o un estetoscopio", "Acelerando a fondo"],
+      "c": 1,
+      "e": "La punta se apoya en una parte quieta, lejos de correas y aspas."
+    },
+    {
+      "p": "Un ruido que solo aparece con el carro andando viene de…",
+      "o": ["las válvulas", "el alternador", "ruedas, frenos, cardán o suspensión"],
+      "c": 2,
+      "e": "Si parado no suena, lo que suena es lo que rueda."
+    }
+  ]
+}

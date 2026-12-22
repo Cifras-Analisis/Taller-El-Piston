@@ -1,0 +1,60 @@
+{
+  "titulo": "¿Cómo se saca el motor?",
+  "cuandoSi": ["Reparación general: anillos, pistones o cigüeñal", "Bloque rajado o cilindros rayados", "Cambio completo del motor"],
+  "cuandoNo": ["Tapón, sensor, filtro o empaque del cárter", "Retén trasero: se baja la caja", "Embrague, turbo, bomba de agua, correas, alternador o arranque"],
+  "nota": "Secuencia general para una Luv 4x2. Puntos de izaje, torques y capacidades: verificar en manual de taller Isuzu 4JB1T.",
+  "montaje": "Para montarlo se repite todo al revés. Al final: aceite, refrigerante, purga del ACPM, y girar el motor hasta ver presión de aceite antes de acelerar.",
+  "pasos": [
+    {
+      "titulo": "Desconecta y retira la batería",
+      "texto": "Borne negativo primero. Así no hay corto al soltar el arranque.",
+      "quita": ["borne-negativo", "borne-positivo", "bateria"]
+    },
+    {
+      "titulo": "Marca y retira el capó",
+      "texto": "Marca la posición de las bisagras para que cierre igual. Se levanta entre dos personas.",
+      "quita": ["capo"]
+    },
+    {
+      "titulo": "Drena aceite y refrigerante",
+      "texto": "Con el motor frío y en recipientes separados. Luego retira las mangueras.",
+      "quita": ["tapa-radiador", "deposito", "manguera-superior", "manguera-inferior"]
+    },
+    {"titulo": "Retira el radiador", "texto": "Deja espacio adelante y evita romper el panal con la grúa.", "quita": ["radiador"]},
+    {
+      "titulo": "Suelta el filtro de aire",
+      "texto": "Tapa la entrada del turbo con un trapo limpio: una tuerca adentro lo destruye.",
+      "quita": ["manguera-admision", "tapa-filtro-aire", "elemento-aire", "filtro-aire", "manguera-presion"]
+    },
+    {
+      "titulo": "Suelta cables, ACPM y escape",
+      "texto": "Rotula cada conector. Tapa las mangueras de ACPM para que no entre mugre. Suelta el tubo de escape del turbo.",
+      "quita": ["conector-sensor", "cable-alternador", "barra-calentadores", "bajante", "manguera-acpm", "separador", "filtro-combustible", "bomba-cebado"]
+    },
+    {
+      "titulo": "Retira motor de arranque y cilindro esclavo",
+      "texto": "Van atornillados a la campana. El esclavo se cuelga sin abrir la manguera.",
+      "quita": ["arranque", "esclavo"]
+    },
+    {
+      "titulo": "Baja el cardán y la caja",
+      "texto": "La caja sale por debajo con gato de transmisión. También se puede sacar unida al motor, pero pesa más y hay que inclinarla.",
+      "quita": ["palanca", "cardan", "soporte-caja", "caja"]
+    },
+    {
+      "titulo": "Engancha la grúa",
+      "texto": "Cadena en los ganchos de izaje del motor, nunca en el múltiple ni en la tapa de válvulas. Tensiona apenas.",
+      "grua": "enganchar"
+    },
+    {
+      "titulo": "Suelta los soportes del motor",
+      "texto": "Cuando la grúa ya carga el peso, se quitan los pernos de los dos soportes.",
+      "grua": "tensar"
+    },
+    {
+      "titulo": "Levanta y retira",
+      "texto": "Sube despacio y mira que nada quede enganchado. Nadie mete las manos ni se para debajo. Luego va a un soporte de motor.",
+      "grua": "sacar"
+    }
+  ]
+}

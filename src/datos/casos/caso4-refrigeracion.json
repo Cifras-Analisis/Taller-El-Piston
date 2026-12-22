@@ -1,0 +1,661 @@
+{
+  "id": "refrigeracion",
+  "orden": 4,
+  "titulo": "Refrigeración",
+  "subtitulo": "Se recalienta o bota agua",
+  "sistema": "refrigerante",
+  "vehiculo": "Chevrolet Luv 2002 4x2 · Isuzu 4JB1T diésel turbo 2.8 L",
+  "pregunta": "¿Por qué se recalienta?",
+  "objetivo": "Averigua por qué se recalienta",
+  "hipotesis": {
+    "tapa": {"nombre": "Tapa del radiador", "pista": "Bota líquido por arriba y no aguanta presión."},
+    "manguera": {"nombre": "Manguera del radiador", "pista": "Mojada, inflada o cuarteada."},
+    "termostato": {"nombre": "Termostato pegado", "pista": "Una manguera quema y la otra sigue fría."},
+    "bomba": {"nombre": "Bomba de agua", "pista": "Gotea por delante, detrás de la polea, y a veces suena."}
+  },
+  "inspeccion": {
+    "obligatorias": ["ver-nivel", "encender"],
+    "minimo": 5,
+    "puntos": [
+      {
+        "id": "ver-nivel",
+        "pieza": "deposito",
+        "accion": "Mirar el nivel en el depósito",
+        "elevador": "abajo",
+        "texto": "El nivel está por debajo de MIN. Está perdiendo líquido.",
+        "medida": "refrigerante",
+        "lee": -0.5,
+        "es": "bajo",
+        "significa": "El sistema es cerrado: el líquido no se gasta. Si falta, hay una fuga."
+      },
+      {
+        "id": "encender",
+        "pieza": "tablero",
+        "accion": "Prender y mirar la temperatura",
+        "elevador": "abajo",
+        "requiere": ["ver-nivel"],
+        "sinRequisito": "Mira primero si tiene líquido. Prenderlo seco lo daña.",
+        "anim": "encender",
+        "texto": "La aguja sube más de la cuenta. Ya lo apagaste. No se destapa nada en caliente.",
+        "significa": "El motor produce más calor del que alcanza a botar. Le falta líquido, no circula o no se enfría."
+      },
+      {
+        "id": "ver-manguera",
+        "pieza": "manguera-superior",
+        "accion": "Revisar la manguera de arriba",
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "texto": "La manguera está seca, sin grietas ni bultos.",
+        "significa": "El caucho aguanta la presión. Por aquí no se escapa el líquido."
+      },
+      {
+        "id": "ver-inferior",
+        "pieza": "manguera-inferior",
+        "accion": "Comparar el calor de las mangueras",
+        "gesto": {
+          "tipo": "tocar",
+          "titulo": "Toca las dos mangueras por fuera",
+          "puntos": [[0.6, 1.0, -0.085, "La de arriba"], [0.63, 0.575, -0.2, "La de abajo"]],
+          "sonido": "toc",
+          "radio": 1.05
+        },
+        "elevador": "abajo",
+        "requiere": ["encender"],
+        "sinRequisito": "Prende primero el motor para que se caliente.",
+        "texto": "Las dos mangueras se sienten calientes por fuera: el líquido sí está circulando.",
+        "significa": "El termostato abrió y la bomba empuja el líquido hasta el radiador. Los dos quedan descartados."
+      },
+      {
+        "id": "ver-tapa",
+        "pieza": "tapa-radiador",
+        "accion": "Revisar la tapa en frío",
+        "gesto": {"tipo": "destapar", "titulo": "Gira la tapa despacio"},
+        "elevador": "abajo",
+        "herramienta": "trapo",
+        "texto": "El caucho y el resorte de la tapa están buenos.",
+        "significa": "La tapa guarda la presión que necesita el sistema. Queda descartada."
+      },
+      {
+        "id": "ver-bomba",
+        "pieza": "bomba-agua",
+        "accion": "Buscar goteo en la bomba",
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "texto": "La bomba está seca y su eje no tiene juego.",
+        "significa": "El sello y el rodamiento están buenos. La bomba queda descartada."
+      },
+      {
+        "id": "ver-correa",
+        "pieza": "correa",
+        "accion": "Revisar la correa",
+        "gesto": {"tipo": "hundir", "titulo": "Hunde la correa con el dedo", "en": [0.4, 0.8465, 0.12], "eje": [0, 1, 0]},
+        "elevador": "abajo",
+        "texto": "La correa está templada y sin grietas.",
+        "medida": "correa",
+        "lee": 10,
+        "es": "bien",
+        "significa": "La correa sí está moviendo la bomba de agua. Queda descartada."
+      }
+    ]
+  },
+  "prueba": {
+    "titulo": "Prueba final",
+    "pasos": [
+      {
+        "id": "prueba-encender",
+        "pieza": "tablero",
+        "accion": "Prender y esperar que caliente",
+        "elevador": "abajo",
+        "anim": "encender-flujo",
+        "texto": "La aguja subió a la mitad y ahí se quedó. Así circula el refrigerante.",
+        "significa": "La aguja quieta en la mitad quiere decir que el termostato abre, la bomba empuja y el radiador enfría."
+      },
+      {
+        "id": "prueba-revisar",
+        "pieza": "*",
+        "accion": "Revisar que no gotee",
+        "herramienta": "linterna",
+        "requiere": ["prueba-encender"],
+        "sinRequisito": "Primero prende el motor: la fuga sale con presión.",
+        "texto": "Seco. En frío se vuelve a mirar el nivel.",
+        "significa": "Con el motor caliente hay presión, y aun así no salió nada. Quedó sellado."
+      }
+    ]
+  },
+  "trabajos": [
+    {
+      "id": "tapa-radiador",
+      "titulo": "La pieza más barata",
+      "dificultad": 1,
+      "xp": 110,
+      "causa": "tapa",
+      "fuga": "tapa-radiador",
+      "piezaFinal": "tapa-radiador",
+      "elevadorFinal": "abajo",
+      "falla": {"luces": {"temperatura": "titila"}, "humo": "vapor", "texto": "La aguja sube y sale un poco de vapor por la tapa."},
+      "viaje": {"texto": "La aguja de temperatura va subiendo. Maneja suave y llega pronto."},
+      "ruta": {"siente": "Exígela en la subida y vigila la aguja de temperatura.", "texto": "La aguja se quedó quieta, hasta en la subida."},
+      "cliente": {
+        "nombre": "Don Gustavo",
+        "figura": "don",
+        "texto": "Cada dos días le falta agua y no le veo fuga por ningún lado. Eso sí, alrededor de la tapa del radiador queda como una costra verde.",
+        "gracias": "¡Una tapa! Y ya me habían cotizado la culata."
+      },
+      "sintomas": ["Le falta líquido cada dos días", "Costra verde en la tapa", "Se calienta en subida"],
+      "hallazgos": {"ver-tapa": "¡Aquí está! El caucho está tieso y rajado, y el resorte no hace fuerza. El líquido se escapa por ahí."},
+      "explicaHipotesis": {
+        "manguera": "La manguera está seca y firme.",
+        "termostato": "Las dos mangueras se calientan: el termostato sí abre.",
+        "bomba": "La bomba está seca."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "Se cambia la tapa en frío y se completa el nivel.",
+        "seRetira": ["Tapa del radiador"]
+      },
+      "seguridad": ["Solo con el motor frío.", "Usa una tapa de la misma presión que la original: verificar en manual de taller.", "Guantes y gafas."],
+      "pasos": [
+        "epp",
+        {
+          "usar": "tapa-fuera",
+          "titulo": "Quita la tapa dañada en frío",
+          "requiere": ["epp"],
+          "desecha": true,
+          "errorOrden": "Primero gafas y guantes."
+        },
+        {
+          "id": "limpiar-boca",
+          "titulo": "Limpia la boca del radiador",
+          "objetivo": "radiador",
+          "tipo": "accion",
+          "accion": "Limpiar donde asienta la tapa",
+          "gesto": {"tipo": "frotar", "mugre": "oxido", "en": [0.78, 1.036, 0.1], "ancho": 66, "alto": 42, "lejos": 0.1, "radio": 0.55},
+          "herramienta": "trapo",
+          "elevador": "abajo",
+          "requiere": ["tapa-fuera"],
+          "anim": "lavar",
+          "errorOrden": "Primero quita la tapa.",
+          "porque": "La costra no deja sellar. Mira también que el borde no esté doblado."
+        },
+        {
+          "usar": "llenar-refri",
+          "titulo": "Completa el refrigerante",
+          "requiere": ["limpiar-boca"],
+          "desde": -0.5,
+          "errorOrden": "Primero destapa y limpia la boca."
+        },
+        {"usar": "tapa-puesta", "titulo": "Pon la tapa nueva", "repuesto": "tapa-radiador"}
+      ],
+      "quiz": [
+        {
+          "p": "¿Para qué sirve la presión que guarda la tapa?",
+          "o": ["Para que el líquido tarde más en hervir", "Para mover el ventilador", "Para inflar las mangueras"],
+          "c": 0,
+          "e": "A más presión, más alto el punto de hervor. Una tapa mala hace hervir el motor."
+        },
+        {
+          "p": "¿Sirve cualquier tapa que enrosque?",
+          "o": ["Sí", "No, debe tener la presión indicada", "Solo si es de color rojo"],
+          "c": 1,
+          "e": "Muy baja: hierve. Muy alta: revienta mangueras o radiador."
+        },
+        {
+          "p": "¿Por qué no se usa agua sola?",
+          "o": ["Porque pesa más", "Porque se evapora el aceite", "Porque oxida por dentro y hierve antes"],
+          "c": 2,
+          "e": "El refrigerante lleva anticorrosivo y sube el punto de hervor."
+        }
+      ],
+      "significados": {
+        "ver-tapa": "Sin presión, el agua hierve más fácil y se va en vapor por el borde. Por eso falta líquido y no hay manchas en el piso. Se cambia por una de la misma presión."
+      }
+    },
+    {
+      "id": "manguera",
+      "titulo": "El charquito verde",
+      "dificultad": 1,
+      "xp": 140,
+      "causa": "manguera",
+      "fuga": "manguera",
+      "piezaFinal": "manguera-superior",
+      "elevadorFinal": "abajo",
+      "falla": {"luces": {"temperatura": "prendida"}, "humo": "vapor", "texto": "Sale vapor cerca del radiador y la aguja sube."},
+      "cliente": {
+        "nombre": "Doña Nubia",
+        "figura": "dona",
+        "texto": "Veo un charquito verde debajo de la trompa cada mañana. El perro quiso lamerlo y lo regañé. ¿Eso es malo?",
+        "gracias": "¡Seco! Y gracias por el consejo del perro."
+      },
+      "sintomas": ["Charco verde adelante", "Vapor al llegar", "Hay que completar agua"],
+      "hallazgos": {"ver-manguera": "¡Aquí está! Tiene una rajadura cerca de la mitad. Al apretarla cruje: está cristalizada."},
+      "explicaHipotesis": {
+        "tapa": "La tapa está buena.",
+        "termostato": "Las dos mangueras se calientan.",
+        "bomba": "La bomba está seca. El líquido cae desde la manguera."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "La manguera queda a la vista. Si una está tostada, se cambian las dos.",
+        "seRetira": ["Refrigerante", "Manguera superior"]
+      },
+      "seguridad": ["Motor frío.", "El refrigerante es venenoso para mascotas y niños: límpialo del piso.", "No lo botes al sifón."],
+      "pasos": [
+        "epp",
+        "bandeja-radiador",
+        "tapa-fuera",
+        "drenar-refri",
+        {
+          "id": "manguera-fuera",
+          "titulo": "Quita la manguera rajada",
+          "objetivo": "manguera-superior",
+          "tipo": "quitar",
+          "accion": "Aflojar abrazaderas y sacar",
+          "herramienta": "alicate",
+          "elevador": "abajo",
+          "requiere": ["drenar-refri"],
+          "desecha": true,
+          "errorOrden": "Todavía tiene líquido: drénalo primero.",
+          "porque": "Si está pegada, se corta a lo largo. Si jalas duro, rompes el tubo del radiador."
+        },
+        {
+          "id": "limpiar-bocas",
+          "titulo": "Limpia las dos bocas",
+          "objetivo": "caja-termostato",
+          "tipo": "accion",
+          "accion": "Limpiar óxido de las bocas",
+          "herramienta": "cepillo",
+          "elevador": "abajo",
+          "requiere": ["manguera-fuera"],
+          "anim": "lavar",
+          "errorOrden": "La manguera las tapa.",
+          "porque": "El óxido deja caminos por donde vuelve a gotear."
+        },
+        {
+          "id": "manguera-nueva",
+          "titulo": "Pon la manguera nueva",
+          "objetivo": "manguera-superior",
+          "tipo": "poner",
+          "accion": "Montar con abrazaderas nuevas",
+          "herramienta": "alicate",
+          "repuesto": "manguera",
+          "elevador": "abajo",
+          "requiere": ["limpiar-bocas"],
+          "errorOrden": "Limpia primero las bocas.",
+          "porque": "La abrazadera va detrás del borde del tubo, no en la punta."
+        },
+        {"usar": "disponer-refri", "requiere": ["manguera-nueva"]},
+        "llenar-refri",
+        "tapa-puesta"
+      ],
+      "quiz": [
+        {
+          "p": "¿Cómo sabes que una manguera está para cambio?",
+          "o": ["Está tostada, inflada o cruje al apretarla", "Está negra", "Está fría"],
+          "c": 0,
+          "e": "Se revisa en frío, apretándola con los dedos cerca de las abrazaderas."
+        },
+        {
+          "p": "¿Por qué no se deja refrigerante en el piso?",
+          "o": ["Mancha la baldosa", "Es dulce y venenoso para animales y niños", "Se evapora y explota"],
+          "c": 1,
+          "e": "Pequeñas cantidades pueden matar a una mascota."
+        },
+        {
+          "p": "¿Dónde va la abrazadera?",
+          "o": ["En la pura punta", "En el centro de la manguera", "Detrás del borde levantado del tubo"],
+          "c": 2,
+          "e": "Ese borde evita que la presión saque la manguera."
+        }
+      ],
+      "significados": {
+        "ver-manguera": "El calor le quitó lo flexible al caucho. Al calentar sube la presión, y el líquido sale por la rajadura. Una cinta sirve para llegar; aquí se cambia."
+      }
+    },
+    {
+      "id": "termostato",
+      "titulo": "Una manguera quema y la otra no",
+      "dificultad": 2,
+      "xp": 180,
+      "causa": "termostato",
+      "piezaFinal": "caja-termostato",
+      "elevadorFinal": "abajo",
+      "falla": {"luces": {"temperatura": "prendida"}, "texto": "La aguja sube derecho a rojo en pocos minutos. Apagas."},
+      "ruta": {"siente": "Sube la loma y vigila la aguja de temperatura.", "texto": "La aguja llegó a la mitad y ahí se quedó."},
+      "cliente": {
+        "nombre": "Don Rigoberto",
+        "figura": "don",
+        "texto": "Tiene agua, no gotea y el ventilador sopla. Pero a los diez minutos se sube la aguja. Un vecino me dijo que le quitara el termostato y ya.",
+        "gracias": "¡La aguja se queda quietica en la mitad! El vecino me debe una."
+      },
+      "sintomas": ["Se recalienta en pocos minutos", "No pierde líquido", "El ventilador funciona"],
+      "hallazgos": {
+        "ver-nivel": "El nivel está bien. No está perdiendo líquido.",
+        "ver-inferior": "¡Aquí está! La de arriba quema y la de abajo sigue fría. El líquido no está pasando al radiador: el termostato no abre."
+      },
+      "explicaHipotesis": {
+        "tapa": "La tapa está buena y no falta líquido.",
+        "manguera": "No hay fugas.",
+        "bomba": "La bomba está seca y la correa la mueve bien. La pista está en el calor de las mangueras."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "El termostato va en la salida de agua de la culata, debajo de una tapa pequeña.",
+        "seRetira": ["Refrigerante, solo una parte", "Manguera superior", "Tapa del termostato", "Termostato"]
+      },
+      "seguridad": ["Motor frío.", "La olla con agua caliente también quema.", "Refrigerante usado a su bidón."],
+      "pasos": [
+        "epp",
+        "bandeja-radiador",
+        "tapa-fuera",
+        "drenar-refri",
+        {
+          "id": "manguera-suelta",
+          "titulo": "Suelta la manguera superior",
+          "objetivo": "manguera-superior",
+          "tipo": "quitar",
+          "accion": "Aflojar y sacar",
+          "herramienta": "alicate",
+          "elevador": "abajo",
+          "requiere": ["drenar-refri"],
+          "errorOrden": "Drena primero o te bañas.",
+          "porque": "No la botes: si está buena, se vuelve a usar."
+        },
+        {
+          "id": "caja-term-fuera",
+          "titulo": "Quita la tapa del termostato",
+          "objetivo": "caja-termostato",
+          "tipo": "quitar",
+          "accion": "Soltar los dos pernos",
+          "herramienta": "ratchet",
+          "elevador": "abajo",
+          "requiere": ["manguera-suelta"],
+          "errorOrden": "La manguera todavía la sujeta.",
+          "porque": "Son pernos pequeños en aluminio: con calma, que se parten."
+        },
+        {
+          "id": "termostato-fuera",
+          "titulo": "Saca el termostato",
+          "objetivo": "termostato",
+          "tipo": "quitar",
+          "accion": "Sacarlo de su asiento",
+          "elevador": "abajo",
+          "requiere": ["caja-term-fuera"],
+          "errorOrden": "Está debajo de la tapa.",
+          "porque": "Mira cómo iba puesto: el resorte hacia el motor. El nuevo va igual."
+        },
+        {
+          "id": "probar-termostato",
+          "titulo": "Prueba el termostato en agua caliente",
+          "objetivo": "termostato",
+          "estado": "suelta",
+          "tipo": "probar",
+          "accion": "Probar el viejo y el nuevo",
+          "repuesto": "termostato",
+          "conserva": true,
+          "elevador": "abajo",
+          "requiere": ["termostato-fuera"],
+          "errorOrden": "Primero saca el termostato.",
+          "porque": "El agua se calienta despacio y revolviendo. Así se sabe si el termostato está malo, y si el nuevo sí sirve, antes de cerrar el motor."
+        },
+        {
+          "id": "limpiar-asiento",
+          "titulo": "Limpia el asiento",
+          "objetivo": "bloque",
+          "vista": "termostato",
+          "tipo": "accion",
+          "accion": "Raspar el empaque viejo",
+          "gesto": {
+            "tipo": "frotar",
+            "mugre": "empaque",
+            "en": [0.344, 0.945, 0.06],
+            "cara": [1, 0.35, 0.2],
+            "ancho": 58,
+            "alto": 58,
+            "lejos": 0.05,
+            "radio": 0.5
+          },
+          "herramienta": "espatula",
+          "elevador": "abajo",
+          "requiere": ["termostato-fuera"],
+          "anim": "limpiar",
+          "errorOrden": "Primero saca el termostato.",
+          "porque": "Que no caigan pedazos adentro: tapan el radiador."
+        },
+        {
+          "id": "termostato-nuevo",
+          "titulo": "Pon el termostato nuevo",
+          "objetivo": "termostato",
+          "tipo": "poner",
+          "accion": "Colocarlo con la válvula arriba",
+          "repuesto": "termostato",
+          "elevador": "abajo",
+          "requiere": ["limpiar-asiento", "probar-termostato"],
+          "errorOrden": "Falta probar el termostato nuevo o limpiar el asiento.",
+          "porque": "La bolita de purga va hacia arriba para que salga el aire. El resorte mira hacia el motor."
+        },
+        {
+          "id": "caja-term-puesta",
+          "titulo": "Monta la tapa del termostato",
+          "objetivo": "caja-termostato",
+          "tipo": "poner",
+          "accion": "Empaque nuevo y torque",
+          "herramienta": "torquimetro",
+          "elevador": "abajo",
+          "requiere": ["termostato-nuevo"],
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Falta el termostato nuevo.",
+          "porque": "Empaque nuevo y apriete parejo entre los dos pernos."
+        },
+        {
+          "id": "manguera-otra-vez",
+          "titulo": "Conecta la manguera",
+          "objetivo": "manguera-superior",
+          "tipo": "poner",
+          "accion": "Montar y asegurar",
+          "herramienta": "alicate",
+          "elevador": "abajo",
+          "requiere": ["caja-term-puesta"],
+          "errorOrden": "Primero la tapa del termostato.",
+          "porque": "La abrazadera detrás del borde del tubo."
+        },
+        {"usar": "disponer-refri", "requiere": ["manguera-otra-vez"]},
+        "llenar-refri",
+        "tapa-puesta"
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué hace el termostato?",
+          "o": ["Deja pasar líquido al radiador cuando el motor calienta", "Mueve el ventilador", "Mide la temperatura del tablero"],
+          "c": 0,
+          "e": "En frío mantiene el líquido dando vueltas en el motor para que caliente rápido."
+        },
+        {
+          "p": "¿Es buena idea dejar el motor sin termostato?",
+          "o": ["Sí, enfría mejor", "No: trabaja frío, gasta más y se desgasta", "Solo en tierra caliente"],
+          "c": 1,
+          "e": "El motor necesita llegar a su temperatura. En algunos motores, sin termostato incluso se recalienta."
+        },
+        {
+          "p": "¿Cómo se prueba un termostato?",
+          "o": ["Soplándolo", "Con multímetro", "En agua caliente, mirando a qué temperatura abre"],
+          "c": 2,
+          "e": "Debe abrir cerca de la temperatura marcada en su cuerpo."
+        }
+      ],
+      "lecturas": {"ver-nivel": {"lee": 0.6, "es": "bien"}},
+      "significados": {
+        "ver-nivel": "Hay líquido suficiente. El problema no es una fuga: algo no lo deja circular o enfriarse.",
+        "ver-inferior": "El líquido caliente da vueltas en el motor y no llega al radiador. La puerta del termostato se quedó pegada, cerrada."
+      }
+    },
+    {
+      "id": "bomba-agua",
+      "titulo": "Gotea detrás del ventilador",
+      "dificultad": 3,
+      "xp": 230,
+      "causa": "bomba",
+      "fuga": "bomba-agua",
+      "piezaFinal": "bomba-agua",
+      "elevadorFinal": "abajo",
+      "falla": {"luces": {"temperatura": "prendida"}, "sonido": "roce", "texto": "La aguja sube y se oye un ronquido adelante."},
+      "cliente": {
+        "nombre": "Don Hernán",
+        "figura": "don",
+        "texto": "Ronca por delante, como piedras en un tarro. Y gotea verde justo detrás del ventilador. Yo le echo agua y sigo, pero ya cada vez dura menos.",
+        "gracias": "¡Ni ronca ni gotea! Esta vez sí llego hasta la costa."
+      },
+      "sintomas": ["Ronquido adelante", "Gotea detrás del ventilador", "Se recalienta"],
+      "hallazgos": {
+        "ver-bomba": "¡Aquí está! Sale refrigerante por el huequito testigo de la bomba y el eje baila. El sello y el rodamiento se acabaron.",
+        "ver-correa": "La correa está mojada de refrigerante. Viene de la bomba."
+      },
+      "explicaHipotesis": {
+        "tapa": "La tapa está buena.",
+        "manguera": "La manguera está seca.",
+        "termostato": "Las dos mangueras se calientan. Además, el termostato no ronca."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "La bomba sale por delante, después de correa, ventilador y polea. Con poco espacio, ayuda quitar también el radiador.",
+        "seRetira": ["Refrigerante", "Correa", "Ventilador y polea", "Manguera inferior", "Bomba de agua"]
+      },
+      "seguridad": ["Borne negativo suelto: así nadie da arranque con tus manos adentro.", "Motor frío.", "Cartón contra el radiador para no romperlo."],
+      "pasos": [
+        "epp",
+        "borne-fuera",
+        "bandeja-radiador",
+        "tapa-fuera",
+        "drenar-refri",
+        "aflojar-alternador",
+        "correa-fuera",
+        "ventilador-fuera",
+        "polea-fuera",
+        {
+          "id": "inferior-fuera",
+          "titulo": "Suelta la manguera inferior",
+          "objetivo": "manguera-inferior",
+          "tipo": "quitar",
+          "accion": "Aflojar y sacar",
+          "herramienta": "alicate",
+          "elevador": "abajo",
+          "requiere": ["drenar-refri"],
+          "errorOrden": "Drena primero el refrigerante.",
+          "porque": "Por aquí entra a la bomba el líquido ya frío del radiador."
+        },
+        {
+          "id": "bomba-fuera",
+          "titulo": "Quita la bomba dañada",
+          "objetivo": "bomba-agua",
+          "tipo": "quitar",
+          "accion": "Soltar sus pernos",
+          "herramienta": "ratchet",
+          "elevador": "abajo",
+          "requiere": ["polea-fuera", "inferior-fuera"],
+          "desecha": true,
+          "errorOrden": "Todavía la tapan la polea o la manguera inferior.",
+          "porque": "Los pernos pueden ser de distinto largo: anota de dónde sale cada uno."
+        },
+        {
+          "id": "limpiar-bomba",
+          "titulo": "Limpia la cara del bloque",
+          "objetivo": "bloque",
+          "vista": "bomba-agua",
+          "tipo": "accion",
+          "accion": "Raspar el empaque viejo",
+          "gesto": {
+            "tipo": "frotar",
+            "mugre": "empaque",
+            "en": [0.343, 0.8, 0.0],
+            "cara": [1, 0.5, 0],
+            "ancho": 86,
+            "alto": 86,
+            "lejos": 0.09,
+            "radio": 0.55
+          },
+          "herramienta": "espatula",
+          "elevador": "abajo",
+          "requiere": ["bomba-fuera"],
+          "anim": "lavar",
+          "errorOrden": "Primero saca la bomba.",
+          "porque": "Sin rayar. Un pedazo de empaque viejo es fuga segura."
+        },
+        {
+          "id": "bomba-nueva",
+          "titulo": "Monta la bomba nueva",
+          "objetivo": "bomba-agua",
+          "tipo": "poner",
+          "accion": "Empaque nuevo y torque en cruz",
+          "herramienta": "torquimetro",
+          "repuesto": "bomba-agua",
+          "elevador": "abajo",
+          "requiere": ["limpiar-bomba"],
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Limpia primero la cara del bloque.",
+          "porque": "Gírala a mano antes de montarla: debe ir suave y sin ruido."
+        },
+        {
+          "id": "inferior-puesta",
+          "titulo": "Conecta la manguera inferior",
+          "objetivo": "manguera-inferior",
+          "tipo": "poner",
+          "accion": "Montar y asegurar",
+          "herramienta": "alicate",
+          "elevador": "abajo",
+          "requiere": ["bomba-nueva"],
+          "errorOrden": "Primero la bomba nueva.",
+          "porque": "Si está tostada, se cambia de una vez."
+        },
+        {"usar": "polea-puesta", "requiere": ["bomba-nueva"]},
+        {"usar": "ventilador-puesto", "requiere": ["polea-puesta"]},
+        {"usar": "correa-puesta", "requiere": ["ventilador-puesto"]},
+        "tensar",
+        {"usar": "disponer-refri", "requiere": ["inferior-puesta"]},
+        "llenar-refri",
+        "tapa-puesta",
+        {"usar": "borne-puesto", "requiere": ["tensar", "tapa-puesta"]}
+      ],
+      "quiz": [
+        {
+          "p": "¿Para qué es el huequito debajo de la bomba de agua?",
+          "o": ["Avisa que el sello interno se dañó", "Para echarle grasa", "Para sacar aire"],
+          "c": 0,
+          "e": "Si gotea por ahí, la bomba está para cambio. Taparlo daña el rodamiento."
+        },
+        {
+          "p": "¿Por qué se suelta la batería si vas a cambiar la bomba?",
+          "o": ["Para que no se descargue", "Para que nadie dé arranque con tus manos en las poleas", "Porque estorba"],
+          "c": 1,
+          "e": "Un arranque por accidente te lleva los dedos."
+        },
+        {
+          "p": "¿Cómo debe girar una bomba nueva en la mano?",
+          "o": ["Muy dura", "Con ruido", "Suave y sin juego"],
+          "c": 2,
+          "e": "Se compara con la vieja antes de montarla."
+        }
+      ],
+      "significados": {
+        "ver-bomba": "Ese huequito existe para avisar: si gotea, el sello de adentro se gastó. Si sigue así, el eje se traba, revienta la correa y el motor se recalienta.",
+        "ver-correa": "La correa se mojó con lo que bota la bomba. No es la causa: es otra víctima."
+      }
+    }
+  ],
+  "quizGeneral": [
+    {
+      "p": "El motor se recalentó. ¿Le echas agua fría de una?",
+      "o": ["Sí, para enfriarlo rápido", "No: el choque puede rajar la culata", "Solo por encima"],
+      "c": 1,
+      "e": "Se apaga, se espera a que esté frío y después se completa."
+    },
+    {
+      "p": "¿Qué mueve la bomba de agua en este motor?",
+      "o": ["La batería", "El turbo", "La correa del cigüeñal"],
+      "c": 2,
+      "e": "Por eso una correa rota recalienta el motor."
+    }
+  ]
+}

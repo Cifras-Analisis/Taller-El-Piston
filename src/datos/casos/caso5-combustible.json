@@ -1,0 +1,579 @@
+{
+  "id": "combustible",
+  "orden": 5,
+  "titulo": "Combustible diésel",
+  "subtitulo": "No prende, tiembla o se apaga",
+  "sistema": "combustible",
+  "vehiculo": "Chevrolet Luv 2002 4x2 · Isuzu 4JB1T diésel turbo 2.8 L",
+  "pregunta": "¿Qué pasa con el ACPM?",
+  "objetivo": "Averigua por qué falla el ACPM",
+  "hipotesis": {
+    "filtro": {"nombre": "Filtro de ACPM tapado", "pista": "En plano anda bien, en subida se ahoga."},
+    "aire": {"nombre": "Entrada de aire en el sistema", "pista": "Prende, tiembla y se apaga. En la mañana cuesta más."},
+    "agua": {"nombre": "Agua en el ACPM", "pista": "Humo blanco y falla después de tanquear."},
+    "inyector": {"nombre": "Inyector malo", "pista": "Golpetea y tiembla, pero siempre en el mismo cilindro."}
+  },
+  "inspeccion": {
+    "obligatorias": ["encender", "ver-separador"],
+    "minimo": 5,
+    "puntos": [
+      {
+        "id": "encender",
+        "pieza": "tablero",
+        "accion": "Dar arranque y escuchar",
+        "elevador": "abajo",
+        "anim": "encender",
+        "texto": "Prende, pero no trabaja parejo.",
+        "significa": "Si prende, aprieta bien el aire y le llega algo de ACPM. Falta saber si le llega limpio, suficiente y sin aire."
+      },
+      {
+        "id": "ver-tanque",
+        "pieza": "boca-tanque",
+        "accion": "Revisar que tenga ACPM",
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "texto": "Hay ACPM suficiente y la tapa respira bien.",
+        "medida": "acpm",
+        "lee": 0.6,
+        "es": "bien",
+        "significa": "Hay ACPM y al tanque le entra aire. El problema está más adelante."
+      },
+      {
+        "id": "ver-separador",
+        "pieza": "separador",
+        "accion": "Mirar el vaso del separador",
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "texto": "El ACPM se ve limpio y el flotador está abajo: no hay agua.",
+        "medida": "agua",
+        "lee": 0.05,
+        "es": "bien",
+        "significa": "No hay agua en el ACPM. El agua queda descartada."
+      },
+      {
+        "id": "ver-manguera",
+        "pieza": "manguera-acpm",
+        "accion": "Revisar la manguera de entrada",
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "texto": "La manguera está seca y con la abrazadera firme.",
+        "significa": "Por aquí no entra aire. La manguera queda descartada."
+      },
+      {
+        "id": "ver-filtro",
+        "pieza": "bomba-cebado",
+        "accion": "Bombear la bomba de cebado",
+        "gesto": {"tipo": "bombear", "titulo": "Bombea la perilla de cebado", "trozo": "perilla", "en": [0.08, 1.04, -0.5], "baja": 0.012},
+        "elevador": "abajo",
+        "texto": "Bombea suave y se pone dura: el ACPM pasa bien por el filtro.",
+        "significa": "El ACPM pasa bien y no hay aire atrapado. El filtro queda descartado."
+      },
+      {
+        "id": "ver-inyectores",
+        "pieza": "inyectores",
+        "accion": "Aflojar un tubo a la vez y escuchar",
+        "gesto": {"tipo": "tornillos", "hasta": 0.3, "vuelve": true},
+        "elevador": "abajo",
+        "herramienta": "llave-mixta",
+        "requiere": ["encender"],
+        "sinRequisito": "Primero escucha cómo trabaja el motor.",
+        "texto": "Con cada tubo que se afloja, el motor cojea. Los cuatro cilindros trabajan.",
+        "significa": "Si al quitarle el ACPM a un cilindro el motor cojea, ese cilindro estaba trabajando. Los cuatro lo hacen."
+      }
+    ]
+  },
+  "prueba": {
+    "titulo": "Prueba final",
+    "pasos": [
+      {
+        "id": "prueba-encender",
+        "pieza": "tablero",
+        "accion": "Prender el motor",
+        "elevador": "abajo",
+        "anim": "encender-flujo",
+        "texto": "Prendió y trabaja parejo. Así viaja el ACPM.",
+        "significa": "Parejo quiere decir que los cuatro cilindros reciben la misma cantidad de ACPM, limpio y sin aire."
+      },
+      {
+        "id": "prueba-revisar",
+        "pieza": "*",
+        "accion": "Revisar que no sude ACPM",
+        "herramienta": "linterna",
+        "requiere": ["prueba-encender"],
+        "sinRequisito": "Primero prende el motor.",
+        "texto": "Seco. No hay goteo ni burbujas.",
+        "significa": "Si no sale ACPM, tampoco entra aire. Todas las uniones quedaron sellando."
+      }
+    ]
+  },
+  "trabajos": [
+    {
+      "id": "agua-acpm",
+      "titulo": "Tanqueó y empezó a toser",
+      "dificultad": 1,
+      "xp": 120,
+      "causa": "agua",
+      "piezaFinal": "separador",
+      "elevadorFinal": "abajo",
+      "falla": {"humo": "blanco", "sonido": "golpeteo", "texto": "Prende, tose y bota humo blanco."},
+      "viaje": {"texto": "Tose, da tirones y bota humo blanco.", "fuerza": 0.8, "tirones": true},
+      "ruta": {"siente": "Acelera parejo: ya no tose.", "texto": "Anda parejo, sin tirones y sin humo blanco."},
+      "cliente": {
+        "nombre": "Yesid",
+        "figura": "joven",
+        "texto": "Tanqueé en una bomba de vereda después de un aguacero. A los dos kilómetros empezó a toser y a botar humo blanco.",
+        "gracias": "¡Trabaja parejita! No vuelvo a tanquear allá."
+      },
+      "sintomas": ["Falla después de tanquear", "Humo blanco", "Tose y cojea"],
+      "hallazgos": {
+        "ver-separador": "¡Aquí está! El flotador rojo subió hasta la marca y abajo se ve agua. El agua pesa más que el ACPM y se queda en el fondo.",
+        "encender": "Tose y bota humo blanco. Apágalo: el agua daña la bomba y los inyectores."
+      },
+      "explicaHipotesis": {
+        "filtro": "La bomba de cebado trabaja bien: el filtro deja pasar.",
+        "aire": "La manguera está seca y firme. No hay burbujas.",
+        "inyector": "Los cuatro cilindros responden igual."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "El agua se saca por el tapón de abajo del separador. Si hay mucha, también se drena el tanque.",
+        "seRetira": ["Agua del separador", "Aire, con la purga"]
+      },
+      "seguridad": ["Recoge el ACPM con agua en un frasco: no va al sifón.", "Lejos de llamas y chispas.", "Limpia lo que caiga sobre el motor."],
+      "pasos": [
+        "epp",
+        "trapo-acpm",
+        {
+          "id": "drenar-agua",
+          "titulo": "Drena el agua del separador",
+          "objetivo": "separador",
+          "tipo": "accion",
+          "accion": "Aflojar el tapón de abajo",
+          "gesto": {
+            "tipo": "girar",
+            "titulo": "Afloja el tapón de abajo",
+            "trozo": "tapon",
+            "en": [-0.045, 0.846, -0.53],
+            "eje": [0, -1, 0],
+            "vueltas": 0.8,
+            "sale": 0.006
+          },
+          "herramienta": "alicate",
+          "elevador": "abajo",
+          "requiere": ["trapo-acpm"],
+          "errorOrden": "Pon primero los trapos y el frasco.",
+          "porque": "Se deja salir hasta que caiga ACPM limpio. Después se cierra con la mano y un toque de alicate.",
+          "anim": "drenar-separador"
+        },
+        {
+          "id": "muestra-tanque",
+          "titulo": "Toma una muestra del tanque",
+          "objetivo": "boca-tanque",
+          "tipo": "accion",
+          "accion": "Sacar muestra del fondo",
+          "herramienta": "linterna",
+          "elevador": "abajo",
+          "requiere": ["drenar-agua"],
+          "errorOrden": "Primero saca el agua del separador.",
+          "porque": "Se deja reposar en un frasco. Si se separa agua, toca drenar todo el tanque."
+        },
+        {"usar": "purgar", "requiere": ["muestra-tanque"], "errorOrden": "Primero saca el agua y revisa el tanque."}
+      ],
+      "quiz": [
+        {
+          "p": "¿Dónde se junta el agua dentro del separador?",
+          "o": ["Abajo, porque pesa más que el ACPM", "Arriba", "Se mezcla y no se ve"],
+          "c": 0,
+          "e": "Por eso el tapón de drenaje está en el fondo."
+        },
+        {
+          "p": "¿Qué daña primero el agua en un diésel?",
+          "o": ["La batería", "La bomba de inyección y los inyectores", "El radiador"],
+          "c": 1,
+          "e": "Se lubrican con el mismo ACPM. Con agua se rayan y se oxidan."
+        },
+        {
+          "p": "¿Cómo se evita que el tanque críe agua?",
+          "o": ["Andando siempre en reserva", "Echándole aceite", "Manteniéndolo lleno, sobre todo de noche"],
+          "c": 2,
+          "e": "En un tanque vacío el aire húmedo se condensa y gotea."
+        }
+      ],
+      "lecturas": {"ver-separador": {"lee": 1, "es": "alto"}},
+      "significados": {
+        "ver-separador": "El agua no se quema: por eso tose. Y no engrasa: por eso raya la bomba y los inyectores. Hay que sacarla ya.",
+        "encender": "Ese humo blanco es ACPM que no alcanzó a quemarse por culpa del agua."
+      }
+    },
+    {
+      "id": "filtro-acpm",
+      "titulo": "En plano corre, en subida se ahoga",
+      "dificultad": 1,
+      "xp": 140,
+      "causa": "filtro",
+      "inicio": {"sucias": ["filtro-combustible"]},
+      "piezaFinal": "filtro-combustible",
+      "elevadorFinal": "abajo",
+      "falla": {"texto": "Prende, pero al acelerar se queda sin fuerza."},
+      "viaje": {"texto": "En la subida se ahoga, aunque aceleres a fondo.", "fuerza": 0.55},
+      "ruta": {"siente": "Pisa a fondo en la subida: ahora sí le llega ACPM.", "texto": "Sube la loma sin ahogarse."},
+      "cliente": {
+        "nombre": "Don Ernesto",
+        "figura": "don",
+        "texto": "Por la sabana anda bien. Pero cojo la subida cargado y se ahoga, como si le cerraran la llave. El filtro de ACPM es el que traía cuando la compré.",
+        "gracias": "¡Subió en tercera! Le voy a cambiar ese filtro cuando toca."
+      },
+      "sintomas": ["Se ahoga en subida", "En plano anda bien", "Nunca se cambió el filtro"],
+      "hallazgos": {
+        "ver-filtro": "¡Aquí está! La bomba de cebado se chupa y no vuelve a subir. El filtro está tapado y no deja pasar ACPM.",
+        "encender": "En mínima suena bien. Al acelerar se queda sin fuerza: pide más ACPM del que le llega."
+      },
+      "explicaHipotesis": {
+        "aire": "La manguera está firme y no hay burbujas.",
+        "agua": "El flotador está abajo.",
+        "inyector": "Los cuatro cilindros responden."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "El filtro va a un lado, a la vista.",
+        "seRetira": ["Filtro de ACPM"]
+      },
+      "seguridad": ["Trapos debajo: ACPM sobre el escape caliente prende.", "Sin llamas ni cigarrillo.", "El filtro usado se entrega con los residuos de aceite."],
+      "pasos": [
+        "epp",
+        "trapo-acpm",
+        {
+          "id": "filtro-acpm-fuera",
+          "titulo": "Quita el filtro tapado",
+          "objetivo": "filtro-combustible",
+          "tipo": "quitar",
+          "accion": "Aflojar el filtro",
+          "herramienta": "llave-filtro",
+          "elevador": "abajo",
+          "requiere": ["trapo-acpm"],
+          "desecha": true,
+          "errorOrden": "Primero los trapos: está lleno de ACPM.",
+          "porque": "Verifica que el caucho viejo salió con él."
+        },
+        {
+          "id": "limpiar-base-acpm",
+          "titulo": "Limpia la base",
+          "objetivo": "bomba-cebado",
+          "tipo": "accion",
+          "accion": "Limpiar la cara de la base",
+          "gesto": {
+            "tipo": "frotar",
+            "mugre": "acpm",
+            "en": [0.08, 0.955, -0.5],
+            "cara": [0, -1, 0],
+            "ancho": 90,
+            "alto": 54,
+            "lejos": 0.09,
+            "radio": 0.6
+          },
+          "herramienta": "trapo",
+          "elevador": "abajo",
+          "requiere": ["filtro-acpm-fuera"],
+          "errorOrden": "El filtro viejo la tapa.",
+          "porque": "Trapo que no suelte pelusa: un hilo tapa un inyector."
+        },
+        {
+          "id": "filtro-acpm-nuevo",
+          "titulo": "Pon el filtro nuevo",
+          "objetivo": "filtro-combustible",
+          "tipo": "poner",
+          "accion": "Llenarlo y enroscarlo a mano",
+          "repuesto": "filtro-combustible",
+          "elevador": "abajo",
+          "requiere": ["limpiar-base-acpm"],
+          "errorOrden": "Limpia primero la base.",
+          "porque": "Se unta el caucho con ACPM y se llena el filtro con ACPM limpio: así entra menos aire. Se enrosca hasta tocar y un poco más."
+        },
+        {"usar": "purgar", "requiere": ["filtro-acpm-nuevo"]}
+      ],
+      "quiz": [
+        {
+          "p": "¿Por qué se llena el filtro nuevo antes de ponerlo?",
+          "o": ["Para que entre menos aire y sea fácil purgar", "Para que pese más", "Para lavarlo"],
+          "c": 0,
+          "e": "Todo el aire que no metas es aire que no toca sacar."
+        },
+        {
+          "p": "¿Por qué falla solo en subida?",
+          "o": ["Porque el tanque se inclina", "Porque ahí el motor pide más ACPM", "Por la altura"],
+          "c": 1,
+          "e": "El filtro tapado deja pasar poco. En plano alcanza; con carga, no."
+        },
+        {
+          "p": "¿Qué se hace siempre después de abrir el sistema de ACPM?",
+          "o": ["Cambiar el aceite", "Desconectar la batería", "Purgar el aire"],
+          "c": 2,
+          "e": "Sin purga, no prende o se apaga a los pocos minutos."
+        }
+      ],
+      "significados": {
+        "ver-filtro": "La bombita chupa y no le llega nada: el papel del filtro está lleno de mugre. En mínima alcanza. Al acelerar, no.",
+        "encender": "Al acelerar, el motor pide mucho más ACPM. Si solo se ahoga cuando lo exiges, algo le está cortando el paso."
+      },
+      "fotos": {"ver-filtro": ["filtro-acpm-corte"]}
+    },
+    {
+      "id": "aire-acpm",
+      "titulo": "Prende, tiembla y se apaga",
+      "dificultad": 2,
+      "xp": 160,
+      "causa": "aire",
+      "fuga": "manguera-acpm",
+      "piezaFinal": "manguera-acpm",
+      "elevadorFinal": "abajo",
+      "falla": {"arranque": "gira", "texto": "Gira mucho rato, prende un momento, tiembla y se apaga."},
+      "cliente": {
+        "nombre": "Doña Carmenza",
+        "figura": "dona",
+        "texto": "En la mañana me toca darle y darle. Prende, tiembla y se apaga. Si le bombeo esa cosita de arriba del filtro, arranca. Pero al otro día es lo mismo.",
+        "gracias": "¡Media vuelta de llave y prendió! Se acabó la bombeadera."
+      },
+      "sintomas": ["Difícil de prender en la mañana", "Tiembla y se apaga", "Mejora si se bombea a mano"],
+      "hallazgos": {
+        "ver-manguera": "¡Aquí está! La manguera está cuarteada en la punta y suda ACPM. Parada bota gotas; andando chupa aire.",
+        "ver-filtro": "La bomba está blanda, como con aire. Al bombear bastante se pone dura."
+      },
+      "explicaHipotesis": {
+        "filtro": "La bomba de cebado sube bien: el filtro deja pasar.",
+        "agua": "El flotador está abajo.",
+        "inyector": "Cuando prende, los cuatro cilindros trabajan."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "Se cambia la manguera y se purga.",
+        "seRetira": ["Manguera de entrada de ACPM"]
+      },
+      "seguridad": ["Trapos debajo del filtro.", "Usa manguera para ACPM: la de agua se deshace.", "Nada de éter para arrancar: con calentadores puede explotar."],
+      "pasos": [
+        "epp",
+        "trapo-acpm",
+        {
+          "id": "manguera-acpm-fuera",
+          "titulo": "Quita la manguera cuarteada",
+          "objetivo": "manguera-acpm",
+          "tipo": "quitar",
+          "accion": "Aflojar y tapar la punta",
+          "herramienta": "destornillador",
+          "elevador": "abajo",
+          "requiere": ["trapo-acpm"],
+          "desecha": true,
+          "errorOrden": "Primero los trapos.",
+          "porque": "Tapa la punta que viene del tanque para que no se siga saliendo."
+        },
+        {
+          "id": "manguera-acpm-nueva",
+          "titulo": "Pon la manguera nueva",
+          "objetivo": "manguera-acpm",
+          "tipo": "poner",
+          "accion": "Montar con abrazadera nueva",
+          "herramienta": "destornillador",
+          "repuesto": "manguera-acpm",
+          "elevador": "abajo",
+          "requiere": ["manguera-acpm-fuera"],
+          "errorOrden": "Primero saca la vieja.",
+          "porque": "Del mismo diámetro por dentro y sin dobleces."
+        },
+        {"usar": "purgar", "requiere": ["manguera-acpm-nueva"]}
+      ],
+      "quiz": [
+        {
+          "p": "¿Por qué una manguera puede chupar aire sin gotear mucho?",
+          "o": ["Porque la bomba jala ACPM y crea succión", "Porque el tanque sopla", "Porque el aire pesa más"],
+          "c": 0,
+          "e": "Entre el tanque y la bomba hay succión: por la grieta entra aire en vez de salir ACPM."
+        },
+        {
+          "p": "¿Cómo se ve el aire en el sistema?",
+          "o": ["Humo azul", "Burbujas al purgar", "Aceite en el piso"],
+          "c": 1,
+          "e": "Se bombea hasta que el ACPM salga sin burbujas."
+        },
+        {
+          "p": "¿Se puede usar éter en un diésel con calentadores?",
+          "o": ["Sí, siempre", "Solo un poquito", "No: puede explotar en la admisión"],
+          "c": 2,
+          "e": "Los calentadores están al rojo y encienden el éter antes de tiempo."
+        }
+      ],
+      "significados": {
+        "encender": "Prende con el ACPM que quedaba en los tubos y se apaga cuando le llega aire. Hay que buscar por dónde entra.",
+        "ver-manguera": "La bomba chupa por esta manguera. Por la rajadura chupa aire, y el aire se aplasta: la presión no sube y el motor se apaga.",
+        "ver-filtro": "Blanda quiere decir que hay aire. No es el filtro: el aire está entrando antes, por una manguera o una abrazadera."
+      },
+      "textos": {"encender": "Gira mucho rato, prende un momento, tiembla y se apaga."}
+    },
+    {
+      "id": "inyector",
+      "titulo": "Tiembla y golpea",
+      "dificultad": 3,
+      "xp": 220,
+      "causa": "inyector",
+      "inicio": {"sucias": ["inyector"]},
+      "piezaFinal": "tubo-alta",
+      "elevadorFinal": "abajo",
+      "falla": {"humo": "negro", "sonido": "golpeteo", "texto": "Tiembla, golpea y bota humo negro."},
+      "viaje": {"texto": "Tiembla y golpea. Mira hacia atrás (tecla C): bota humo negro.", "fuerza": 0.85, "tirones": true, "vibra": true},
+      "ruta": {"siente": "Acelera y escucha: suena parejo.", "texto": "Ya no tiembla ni bota humo negro."},
+      "cliente": {
+        "nombre": "Don Saúl",
+        "figura": "don",
+        "texto": "La Luv tiembla parada en el semáforo y suena como si tuviera una piedra adentro. Le cambié el filtro y nada.",
+        "gracias": "¡Quedó como un reloj! Ya no se me riega el tinto."
+      },
+      "sintomas": ["Tiembla en mínima", "Golpeteo parejo", "Humo negro"],
+      "hallazgos": {
+        "ver-inyectores": "¡Aquí está! Al aflojar tres de los tubos el motor cojea. Con el primero no cambia nada: ese cilindro no trabaja.",
+        "encender": "Tiembla con un golpe repetido y bota humo negro."
+      },
+      "explicaHipotesis": {
+        "filtro": "La bomba de cebado trabaja bien. Un filtro tapado afecta a todos los cilindros.",
+        "aire": "No hay burbujas ni mangueras sudadas.",
+        "agua": "El flotador está abajo."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "El inyector sale por arriba. Se prueba y calibra en un laboratorio diésel, no en el taller.",
+        "seRetira": ["Tubo de alta del cilindro 1", "Manguera de retorno", "Inyector 1"]
+      },
+      "seguridad": ["Nunca pongas la mano frente a un inyector que está rociando: el ACPM atraviesa la piel. Es una emergencia médica.", "Gafas siempre.", "Todo muy limpio: una mugre daña el inyector nuevo."],
+      "pasos": [
+        "epp",
+        {
+          "id": "limpiar-inyector",
+          "titulo": "Limpia alrededor del inyector",
+          "objetivo": "inyector",
+          "tipo": "accion",
+          "accion": "Limpiar antes de abrir",
+          "gesto": {"tipo": "frotar", "mugre": "polvo", "ancho": 84, "alto": 74, "lejos": 0.12, "radio": 0.6},
+          "herramienta": "trapo",
+          "elevador": "abajo",
+          "requiere": ["epp"],
+          "errorOrden": "Primero gafas y guantes.",
+          "porque": "La mugre que esté alrededor cae al cilindro cuando saques el inyector."
+        },
+        {
+          "id": "tubo-fuera",
+          "titulo": "Quita el tubo de alta",
+          "objetivo": "tubo-alta",
+          "tipo": "quitar",
+          "accion": "Aflojar las dos puntas",
+          "herramienta": "llave-mixta",
+          "elevador": "abajo",
+          "requiere": ["limpiar-inyector"],
+          "errorOrden": "Limpia primero alrededor.",
+          "porque": "No lo dobles: su forma y su largo son exactos. Tapa las puntas."
+        },
+        {
+          "id": "retorno-fuera",
+          "titulo": "Suelta la manguera de retorno",
+          "objetivo": "retorno",
+          "tipo": "quitar",
+          "accion": "Soltar el retorno",
+          "elevador": "abajo",
+          "requiere": ["limpiar-inyector"],
+          "errorOrden": "Limpia primero alrededor.",
+          "porque": "Por aquí vuelve al tanque el ACPM que le sobra al inyector."
+        },
+        {
+          "id": "inyector-fuera",
+          "titulo": "Saca el inyector",
+          "objetivo": "inyector",
+          "tipo": "quitar",
+          "accion": "Aflojar con copa larga",
+          "herramienta": "copa-larga",
+          "elevador": "abajo",
+          "requiere": ["tubo-fuera", "retorno-fuera"],
+          "desecha": true,
+          "errorOrden": "Todavía tiene conectado el tubo o el retorno.",
+          "porque": "La arandela de abajo tiene que salir con él. Si se queda, el nuevo no sella."
+        },
+        {
+          "id": "inyector-nuevo",
+          "titulo": "Instala el inyector calibrado",
+          "objetivo": "inyector",
+          "tipo": "poner",
+          "accion": "Arandela nueva y torque",
+          "herramienta": "torquimetro",
+          "repuesto": "inyector",
+          "elevador": "abajo",
+          "requiere": ["inyector-fuera"],
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Primero saca el dañado.",
+          "porque": "Debe venir probado del laboratorio y a la misma presión que los otros tres."
+        },
+        {
+          "id": "tubo-puesto",
+          "titulo": "Conecta el tubo de alta",
+          "objetivo": "tubo-alta",
+          "tipo": "poner",
+          "accion": "Apretar con las manos y luego llave",
+          "herramienta": "llave-mixta",
+          "elevador": "abajo",
+          "requiere": ["inyector-nuevo"],
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Primero el inyector.",
+          "porque": "Si no entra con la mano, está torcido: no lo fuerces."
+        },
+        {
+          "id": "retorno-puesto",
+          "titulo": "Conecta el retorno",
+          "objetivo": "retorno",
+          "tipo": "poner",
+          "accion": "Conectar el retorno",
+          "elevador": "abajo",
+          "requiere": ["inyector-nuevo"],
+          "errorOrden": "Primero el inyector.",
+          "porque": "Una manguera de retorno rajada también deja entrar aire."
+        },
+        {"usar": "purgar", "requiere": ["tubo-puesto", "retorno-puesto"]}
+      ],
+      "quiz": [
+        {
+          "p": "Aflojas el tubo de un inyector y el motor no cambia. ¿Qué indica?",
+          "o": ["Ese cilindro no estaba trabajando", "El filtro está tapado", "Todo está bien"],
+          "c": 0,
+          "e": "Si trabajara, al aflojarlo el motor cojearía."
+        },
+        {
+          "p": "¿Cuál es el peligro de un inyector rociando?",
+          "o": ["Mancha la ropa", "El chorro atraviesa la piel", "Hace mucho ruido"],
+          "c": 1,
+          "e": "Va a muchísima presión. Si te pasa, ve a urgencias aunque la herida parezca pequeña."
+        },
+        {
+          "p": "¿Dónde se calibra un inyector?",
+          "o": ["En la casa", "En el montallantas", "En un laboratorio diésel"],
+          "c": 2,
+          "e": "Se necesita un banco que mida presión y forma del chorro."
+        }
+      ],
+      "significados": {
+        "ver-inyectores": "Si le quitas el ACPM a un cilindro y todo sigue igual, ese cilindro ya no estaba ayudando. El culpable es el inyector 1.",
+        "encender": "El ACPM está cayendo en gotas y no en neblina. Se quema tarde y mal: por eso golpea y sale humo negro."
+      }
+    }
+  ],
+  "quizGeneral": [
+    {
+      "p": "¿Cómo enciende el ACPM un motor diésel?",
+      "o": ["Con una chispa", "Con el calor del aire muy comprimido", "Con un fósforo"],
+      "c": 1,
+      "e": "Por eso no tiene bujías de chispa. Los calentadores solo ayudan en frío."
+    },
+    {
+      "p": "¿Cuál es el camino del ACPM?",
+      "o": ["Bomba, tanque, filtro", "Inyector, bomba, tanque", "Tanque, separador y filtro, bomba, inyectores"],
+      "c": 2,
+      "e": "Lo que sobra regresa al tanque."
+    }
+  ]
+}

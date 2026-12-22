@@ -1,0 +1,430 @@
+{
+  "id": "aire",
+  "orden": 6,
+  "titulo": "Aire y turbo",
+  "subtitulo": "Humo negro y falta de fuerza",
+  "sistema": "aire",
+  "vehiculo": "Chevrolet Luv 2002 4x2 · Isuzu 4JB1T diésel turbo 2.8 L",
+  "pregunta": "¿Por qué le falta fuerza?",
+  "objetivo": "Averigua por qué le falta fuerza",
+  "hipotesis": {
+    "filtro": {"nombre": "Filtro de aire tapado", "pista": "Humo negro y mucho polvo en la caja del filtro."},
+    "presion": {"nombre": "Manguera de presión rota o zafada", "pista": "Se perdió la fuerza de un momento a otro y sopla al acelerar."},
+    "compensador": {"nombre": "Manguera del compensador dañada", "pista": "El turbo sopla, pero no hay fuerza ni humo."}
+  },
+  "inspeccion": {
+    "obligatorias": ["encender"],
+    "minimo": 4,
+    "puntos": [
+      {
+        "id": "encender",
+        "pieza": "tablero",
+        "accion": "Prender y acelerar",
+        "elevador": "abajo",
+        "anim": "encender",
+        "texto": "Trabaja parejo, pero no responde al acelerar.",
+        "significa": "En mínima el motor está sano. Al acelerar pide mucho más aire o más ACPM, y ahí se queda corto."
+      },
+      {
+        "id": "ver-humo",
+        "pieza": "escape",
+        "accion": "Mirar el color del humo",
+        "gesto": {"tipo": "buscar", "titulo": "Mira la punta del escape", "cuantos": 1},
+        "elevador": "abajo",
+        "requiere": ["encender"],
+        "sinRequisito": "Primero prende el motor.",
+        "texto": "El humo es muy poco y claro.",
+        "significa": "No sobra ACPM: el poco que llega se quema bien. Entonces no le falta aire, le falta ACPM."
+      },
+      {
+        "id": "ver-filtro",
+        "pieza": "tapa-filtro-aire",
+        "accion": "Abrir y mirar el filtro de aire",
+        "gesto": {"tipo": "destapar", "titulo": "Levanta la tapa del filtro", "adentro": "elemento-aire"},
+        "elevador": "abajo",
+        "texto": "El filtro está limpio: se ve pasar la luz.",
+        "significa": "El aire entra sin estorbo. El filtro queda descartado."
+      },
+      {
+        "id": "ver-presion",
+        "pieza": "manguera-presion",
+        "accion": "Palpar la manguera de presión",
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "texto": "La manguera está entera y con sus abrazaderas firmes.",
+        "significa": "El aire del turbo llega completo al motor. La manguera queda descartada."
+      },
+      {
+        "id": "ver-compensador",
+        "pieza": "manguera-compensador",
+        "accion": "Revisar la manguerita del compensador",
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "texto": "La manguerita está entera y firme en sus dos puntas.",
+        "significa": "La bomba de inyección sí recibe el aviso del turbo. La manguerita queda descartada."
+      },
+      {
+        "id": "ver-turbo",
+        "pieza": "turbo",
+        "accion": "Mover el eje del turbo",
+        "gesto": {
+          "tipo": "mover",
+          "titulo": "Mueve el eje: así se siente si tiene juego",
+          "trozo": "eje",
+          "en": [0.108, 0.93, 0.302],
+          "eje": [1, 0, 0],
+          "cuanto": 1.3,
+          "corre": 0.0008,
+          "radio": 0.55
+        },
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "texto": "El eje gira libre, sin juego y sin tocar las paredes. El turbo está sano.",
+        "significa": "Si el eje no baila ni roza, el turbo está bueno. Es la pieza cara: antes de cambiarla se revisa todo lo demás."
+      }
+    ]
+  },
+  "prueba": {
+    "titulo": "Prueba final",
+    "pasos": [
+      {
+        "id": "prueba-encender",
+        "pieza": "tablero",
+        "accion": "Prender y acelerar",
+        "elevador": "abajo",
+        "anim": "encender-flujo",
+        "texto": "Responde de una y casi no humea. Así entra y sale el aire.",
+        "significa": "El aire que entra y el ACPM que llega ya van a la par. Por eso responde y casi no humea."
+      },
+      {
+        "id": "prueba-revisar",
+        "pieza": "*",
+        "accion": "Revisar que quedó firme",
+        "gesto": {"tipo": "mover", "titulo": "Muévela con la mano: no debe aflojarse", "cuanto": 0.008},
+        "requiere": ["prueba-encender"],
+        "sinRequisito": "Primero prende el motor.",
+        "texto": "Firme y sin soplidos.",
+        "significa": "Todo el aire que sopla el turbo llega al motor."
+      }
+    ]
+  },
+  "trabajos": [
+    {
+      "id": "filtro-aire",
+      "titulo": "La chimenea",
+      "dificultad": 1,
+      "xp": 110,
+      "causa": "filtro",
+      "inicio": {"sucias": ["elemento-aire"]},
+      "piezaFinal": "tapa-filtro-aire",
+      "elevadorFinal": "abajo",
+      "falla": {"humo": "negro", "texto": "Al acelerar bota una nube negra y no coge fuerza."},
+      "viaje": {"texto": "No coge fuerza y bota humo negro (míralo con la tecla C).", "fuerza": 0.6},
+      "ruta": {"siente": "Pisa a fondo en la subida: ahora sí respira.", "texto": "Sube con fuerza y sin humo negro."},
+      "cliente": {
+        "nombre": "Don Fabio",
+        "figura": "don",
+        "texto": "Trabajo en una trocha con mucho polvo. La Luv bota humo negro como chimenea y no sube ni la loma de mi casa.",
+        "gracias": "¡Se acabó la chimenea! Hasta el vecino me saludó."
+      },
+      "sintomas": ["Humo negro al acelerar", "Poca fuerza", "Trabaja en trocha con polvo"],
+      "hallazgos": {
+        "ver-filtro": "¡Aquí está! El filtro está café y tapado de polvo. No pasa ni la luz de la linterna.",
+        "ver-humo": "Humo negro espeso: hay más ACPM del que alcanza a quemar con tan poco aire."
+      },
+      "explicaHipotesis": {"presion": "La manguera está entera.", "compensador": "La manguerita está bien. Además, si fallara, no habría tanto humo."},
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "Se abre la tapa de la caja y se cambia el elemento.",
+        "seRetira": ["Tapa de la caja", "Elemento del filtro"]
+      },
+      "seguridad": ["Motor apagado: sin filtro, el turbo chupa cualquier cosa.", "Gafas si vas a soplar polvo.", "Nunca andes sin filtro."],
+      "pasos": [
+        "epp",
+        {
+          "id": "tapa-aire-fuera",
+          "titulo": "Abre la caja del filtro",
+          "objetivo": "tapa-filtro-aire",
+          "tipo": "quitar",
+          "accion": "Aflojar abrazadera y soltar ganchos",
+          "herramienta": "destornillador",
+          "elevador": "abajo",
+          "requiere": ["epp"],
+          "errorOrden": "Primero gafas y guantes.",
+          "porque": "Sacude el polvo de afuera antes de abrir, para que no caiga adentro."
+        },
+        {
+          "id": "elemento-fuera",
+          "titulo": "Saca el filtro tapado",
+          "objetivo": "elemento-aire",
+          "tipo": "quitar",
+          "accion": "Sacar el elemento",
+          "elevador": "abajo",
+          "requiere": ["tapa-aire-fuera"],
+          "desecha": true,
+          "errorOrden": "Está debajo de la tapa.",
+          "porque": "Soplarlo solo lo arregla un rato y puede romper el papel. Tan tapado, se cambia."
+        },
+        {
+          "id": "limpiar-caja",
+          "titulo": "Limpia la caja",
+          "objetivo": "filtro-aire",
+          "tipo": "accion",
+          "accion": "Limpiar por dentro",
+          "gesto": {"tipo": "frotar", "mugre": "polvo", "ancho": 130, "alto": 70},
+          "herramienta": "trapo",
+          "elevador": "abajo",
+          "requiere": ["elemento-fuera"],
+          "errorOrden": "Primero saca el filtro.",
+          "porque": "Con trapo húmedo. Si soplas, el polvo se va para el turbo."
+        },
+        {
+          "id": "elemento-nuevo",
+          "titulo": "Pon el filtro nuevo",
+          "objetivo": "elemento-aire",
+          "tipo": "poner",
+          "accion": "Colocar el elemento nuevo",
+          "repuesto": "filtro-aire",
+          "elevador": "abajo",
+          "requiere": ["limpiar-caja"],
+          "errorOrden": "Limpia primero la caja.",
+          "porque": "Los cauchos de arriba y de abajo tienen que asentar por todo el borde."
+        },
+        {
+          "id": "tapa-aire-puesta",
+          "titulo": "Cierra la caja",
+          "objetivo": "tapa-filtro-aire",
+          "tipo": "poner",
+          "accion": "Cerrar ganchos y apretar abrazadera",
+          "herramienta": "destornillador",
+          "elevador": "abajo",
+          "requiere": ["elemento-nuevo"],
+          "errorOrden": "Falta el filtro nuevo.",
+          "porque": "Una tapa mal cerrada deja entrar polvo que raya los cilindros."
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué indica el humo negro en un diésel?",
+          "o": ["ACPM que no alcanzó a quemarse por falta de aire", "Aceite quemado", "Agua en el radiador"],
+          "c": 0,
+          "e": "Lo primero y más barato es mirar el filtro de aire."
+        },
+        {
+          "p": "¿Se puede andar un rato sin filtro de aire?",
+          "o": ["Sí, coge más fuerza", "No: el polvo daña turbo y cilindros", "Solo en pavimento"],
+          "c": 1,
+          "e": "El polvo es arena fina: lija el motor por dentro."
+        },
+        {
+          "p": "Trabajas en trocha con polvo. ¿Cada cuánto miras el filtro?",
+          "o": ["Nunca", "Igual que en ciudad", "Más seguido que lo normal"],
+          "c": 2,
+          "e": "El manual da el intervalo para uso normal. El polvo lo acorta mucho."
+        }
+      ],
+      "significados": {
+        "ver-filtro": "Es como respirar con un trapo en la boca. Al motor le falta aire y no alcanza a quemar el ACPM. Soplarlo puede romper el papel: se cambia.",
+        "ver-humo": "El humo negro es ACPM a medio quemar. Casi siempre quiere decir que falta aire."
+      },
+      "fotos": {"ver-filtro": ["elemento-aire"]}
+    },
+    {
+      "id": "manguera-presion",
+      "titulo": "¡Fuuush! y se murió la fuerza",
+      "dificultad": 1,
+      "xp": 140,
+      "causa": "presion",
+      "piezaFinal": "manguera-presion",
+      "elevadorFinal": "abajo",
+      "falla": {"humo": "negro", "sonido": "silbido", "texto": "Al acelerar sopla durísimo bajo el capó y bota humo negro."},
+      "viaje": {"texto": "Cada vez que aceleras sopla duro debajo del capó y no coge fuerza.", "fuerza": 0.5},
+      "ruta": {"siente": "Acelera en la subida: ya no sopla debajo del capó.", "texto": "El turbo volvió a empujar y no se oyen fugas."},
+      "cliente": {
+        "nombre": "Marcela",
+        "figura": "mujer",
+        "texto": "Iba adelantando un camión, sonó un ¡fuuush! y quedé sin fuerza. Ahora sopla cada vez que acelero y echa humo negro.",
+        "gracias": "¡Volvió la fuerza! Casi no adelanto ese camión."
+      },
+      "sintomas": ["Perdió la fuerza de repente", "Sopla al acelerar", "Humo negro"],
+      "hallazgos": {
+        "ver-presion": "¡Aquí está! La manguera está rajada por debajo, junto a la abrazadera. El aire del turbo se escapa por ahí.",
+        "ver-humo": "Humo negro: la bomba manda ACPM, pero el aire se escapa antes de llegar."
+      },
+      "explicaHipotesis": {"filtro": "El filtro está limpio.", "compensador": "La manguerita está entera. El soplido viene de la manguera grande."},
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "La manguera pasa por encima del motor. Se cambia en pocos minutos.",
+        "seRetira": ["Manguera de presión"]
+      },
+      "seguridad": ["Motor frío: el turbo queda a un lado.", "Tapa las bocas abiertas con trapo.", "Manos lejos de la entrada del turbo con el motor prendido."],
+      "pasos": [
+        "epp",
+        {"usar": "presion-fuera", "titulo": "Quita la manguera rajada", "desecha": true},
+        {
+          "id": "limpiar-bocas-aire",
+          "titulo": "Limpia las bocas",
+          "objetivo": "admision",
+          "tipo": "accion",
+          "accion": "Quitar aceite y mugre",
+          "gesto": {"tipo": "frotar", "mugre": "grasa", "en": [0.008, 1.05, -0.2], "ancho": 74, "alto": 62, "lejos": 0.12, "radio": 0.6},
+          "herramienta": "trapo",
+          "elevador": "abajo",
+          "requiere": ["presion-fuera"],
+          "errorOrden": "La manguera las tapa.",
+          "porque": "Con aceite la manguera se zafa. Un poquito de aceite es normal; un charco no."
+        },
+        {
+          "id": "presion-nueva",
+          "titulo": "Pon la manguera nueva",
+          "objetivo": "manguera-presion",
+          "tipo": "poner",
+          "accion": "Montar y apretar abrazaderas",
+          "herramienta": "destornillador",
+          "repuesto": "manguera-presion",
+          "elevador": "abajo",
+          "requiere": ["limpiar-bocas-aire"],
+          "errorOrden": "Limpia primero las bocas.",
+          "porque": "Que no quede rozando metal: así se rompió la otra."
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué hace el turbo?",
+          "o": ["Mete más aire al motor usando los gases de escape", "Enfría el aceite", "Carga la batería"],
+          "c": 0,
+          "e": "Más aire permite quemar más ACPM y dar más fuerza."
+        },
+        {
+          "p": "Se rompe la manguera de presión. ¿Por qué sale humo negro?",
+          "o": ["Se quema aceite", "Llega menos aire para el mismo ACPM", "Entra agua"],
+          "c": 1,
+          "e": "Sobra ACPM sin quemar y sale como hollín."
+        },
+        {
+          "p": "¿Cómo se busca una fuga de aire a presión?",
+          "o": ["Con la mano en el turbo", "Con un fósforo", "Con agua jabonosa y buscando burbujas"],
+          "c": 2,
+          "e": "Nunca con llama: hay ACPM cerca."
+        }
+      ],
+      "significados": {
+        "ver-presion": "El turbo sopla, pero el aire se sale por la rajadura. Por eso se oye el soplido y no hay fuerza. El turbo está bueno.",
+        "ver-humo": "Hay más ACPM que aire. Si el filtro está limpio, el aire se está perdiendo en el camino."
+      }
+    },
+    {
+      "id": "compensador",
+      "titulo": "Una manguerita de nada",
+      "dificultad": 2,
+      "xp": 170,
+      "causa": "compensador",
+      "piezaFinal": "manguera-compensador",
+      "elevadorFinal": "abajo",
+      "falla": {"texto": "Trabaja parejo y sin humo, pero no coge fuerza."},
+      "viaje": {"texto": "Suena parejo y no humea, pero anda como si no tuviera turbo.", "fuerza": 0.6},
+      "ruta": {"siente": "Acelera en la subida y siente cuándo entra el turbo.", "texto": "Volvió la fuerza en la subida."},
+      "cliente": {
+        "nombre": "Don Nelson",
+        "figura": "don",
+        "texto": "No humea, no suena, no gotea. Pero anda como si fuera sin turbo. Ya me cotizaron un turbo nuevo y casi lloro.",
+        "gracias": "¿Una manguerita? ¡Le debo un almuerzo!"
+      },
+      "sintomas": ["Poca fuerza", "Sin humo", "No hay ruidos raros"],
+      "hallazgos": {
+        "ver-compensador": "¡Aquí está! La manguerita está rajada en la punta. La bomba no se entera de que el turbo está soplando, así que no manda más ACPM.",
+        "ver-turbo": "El eje está perfecto. ¡No hay que cambiar el turbo!"
+      },
+      "explicaHipotesis": {"filtro": "El filtro está limpio y no hay humo negro.", "presion": "La manguera grande está entera y no sopla."},
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "Va de la admisión a la parte de arriba de la bomba de inyección. No todas las versiones la llevan: verificar en manual de taller.",
+        "seRetira": ["Manguera del compensador"]
+      },
+      "seguridad": ["Motor apagado y frío.", "No muevas los tornillos sellados de la bomba: es trabajo de laboratorio.", "Usa manguera que resista aceite y presión."],
+      "pasos": [
+        "epp",
+        {
+          "id": "comp-fuera",
+          "titulo": "Quita la manguerita rajada",
+          "objetivo": "manguera-compensador",
+          "tipo": "quitar",
+          "accion": "Soltar las dos puntas",
+          "herramienta": "alicate",
+          "elevador": "abajo",
+          "requiere": ["epp"],
+          "desecha": true,
+          "errorOrden": "Primero gafas y guantes.",
+          "porque": "Gira antes de jalar, para no partir la boquilla."
+        },
+        {
+          "id": "comp-soplar",
+          "titulo": "Revisa las boquillas",
+          "objetivo": "bomba-inyeccion",
+          "tipo": "accion",
+          "accion": "Destapar las boquillas",
+          "gesto": {"tipo": "frotar", "mugre": "grasa", "ancho": 74, "alto": 60, "lejos": 0.12, "radio": 0.6},
+          "herramienta": "trapo",
+          "elevador": "abajo",
+          "requiere": ["comp-fuera"],
+          "errorOrden": "La manguerita las tapa.",
+          "porque": "Si están tapadas con aceite seco, la señal no llega aunque cambies la manguera."
+        },
+        {
+          "id": "comp-nueva",
+          "titulo": "Pon la manguerita nueva",
+          "objetivo": "manguera-compensador",
+          "tipo": "poner",
+          "accion": "Montar con abrazaderas",
+          "herramienta": "alicate",
+          "repuesto": "manguera-compensador",
+          "elevador": "abajo",
+          "requiere": ["comp-soplar"],
+          "errorOrden": "Revisa primero las boquillas.",
+          "porque": "Del mismo diámetro y sin quedar doblada."
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Para qué sirve la manguera del compensador?",
+          "o": ["Le avisa a la bomba cuánto está soplando el turbo", "Lleva agua", "Lleva aceite al turbo"],
+          "c": 0,
+          "e": "Con más aire, la bomba puede mandar más ACPM."
+        },
+        {
+          "p": "Poca fuerza y nada de humo. ¿Qué cambias primero?",
+          "o": ["El turbo", "Nada: primero reviso filtros y mangueras", "El motor"],
+          "c": 1,
+          "e": "Primero lo barato y lo que se ve. Un turbo sano no se cambia."
+        },
+        {
+          "p": "¿Cómo se sabe que el turbo está sano?",
+          "o": ["Porque brilla", "Porque silba duro", "Su eje gira libre, sin juego y sin aceite"],
+          "c": 2,
+          "e": "Se revisa con el motor apagado y frío."
+        }
+      ],
+      "significados": {
+        "ver-compensador": "El turbo trabaja, pero la bomba cree que no y manda poquito ACPM. Una manguerita barata parece un turbo dañado.",
+        "ver-turbo": "Descartar una pieza también es avanzar. Cambiar el turbo cuesta mucho y la falla habría seguido igual."
+      }
+    }
+  ],
+  "quizGeneral": [
+    {
+      "p": "Humo negro, azul y blanco. ¿Qué es cada uno?",
+      "o": ["Aceite, agua y ACPM", "ACPM mal quemado, aceite, y ACPM sin quemar o agua", "Todos son normales"],
+      "c": 1,
+      "e": "El color del humo es la primera pista del mecánico diésel."
+    },
+    {
+      "p": "¿Qué partes del turbo comparten el mismo eje?",
+      "o": ["El filtro y la bomba", "El ventilador y la polea", "La turbina y el compresor"],
+      "c": 2,
+      "e": "El escape gira la turbina y esa turbina gira el compresor que sopla."
+    }
+  ]
+}

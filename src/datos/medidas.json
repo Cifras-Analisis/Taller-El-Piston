@@ -1,0 +1,297 @@
+{
+  "aceite": {
+    "nombre": "Nivel de aceite",
+    "aparato": "La varilla del aceite",
+    "como": "Cerca de la punta hay dos huequitos. El de abajo es el mínimo y el de arriba es el máximo. El nivel es hasta donde la varilla sale mojada.",
+    "bien": "Entre los dos huequitos, mejor cerca del de arriba.",
+    "fuente": "Las marcas vienen en la varilla de cada motor.",
+    "opciones": {"bajo": "Le falta aceite", "bien": "Está bien", "alto": "Tiene de más"},
+    "bajo": {
+      "ve": "Lo mojado no alcanza a tocar el huequito de abajo.",
+      "pasa": "La bomba empieza a chupar aire y el aceite deja de llegar con fuerza. Las piezas se rozan en seco: primero sufre el turbo y después los casquetes y el cigüeñal. Así se funde un motor.",
+      "corrige": "Echa de a poquitos, espera a que baje al cárter y vuelve a medir. Si siempre baja, hay una fuga o el motor lo está quemando: toca buscar por dónde se va."
+    },
+    "alto": {
+      "ve": "Lo mojado pasa del huequito de arriba.",
+      "pasa": "El cigüeñal golpea el aceite y lo vuelve espuma, y la espuma no lubrica. También sube la presión adentro: el aceite se sale por los retenes y puede llegar a la entrada de aire. En un diésel, eso puede hacer que el motor se acelere solo.",
+      "corrige": "Se saca lo que sobra. La forma fácil es con una bomba de succión: se mete la manguerita por el tubo de la varilla y se bombea. La otra es aflojar el tapón del cárter y dejar salir un poco en la bandeja; ese tapón se vuelve a poner con arandela nueva."
+    }
+  },
+  "refrigerante": {
+    "nombre": "Nivel de refrigerante",
+    "aparato": "Las rayas del depósito",
+    "como": "Se mira con el motor frío. El depósito tiene una raya de mínimo y otra de máximo, y el líquido se ve por fuera.",
+    "bien": "Entre las dos rayas, con el motor frío.",
+    "fuente": "Las marcas vienen en el depósito.",
+    "opciones": {"bajo": "Le falta líquido", "bien": "Está bien", "alto": "Tiene de más"},
+    "bajo": {
+      "ve": "El líquido está por debajo de la raya de mínimo.",
+      "pasa": "Queda aire donde debería haber líquido y el motor se calienta de más. Se puede quemar el empaque de la culata, o torcerse la culata misma.",
+      "corrige": "En frío, completa hasta quedar entre las rayas y busca por dónde se está saliendo. En caliente nunca se destapa: quema."
+    },
+    "alto": {
+      "ve": "El líquido pasa de la raya de máximo.",
+      "pasa": "Al calentarse, el líquido crece y ya no tiene para dónde. Se derrama, moja las piezas y se pierde. El motor no se daña, pero queda la duda de si hay una fuga.",
+      "corrige": "En frío, saca lo que sobra con una bomba de succión y vuelve a mirar las rayas. Lo que sacas se guarda en el bidón, nunca va al sifón."
+    }
+  },
+  "temperatura": {
+    "nombre": "Temperatura del motor",
+    "aparato": "La aguja del tablero",
+    "como": "Con el motor caliente, la aguja se queda quieta cerca de la mitad.",
+    "bien": "Cerca de la mitad, sin moverse.",
+    "fuente": "",
+    "bajo": {
+      "ve": "La aguja no sube.",
+      "pasa": "El motor trabaja frío: gasta más ACPM y bota más humo. Casi siempre el termostato se quedó abierto.",
+      "corrige": "Se revisa el termostato y después el sensor."
+    },
+    "alto": {
+      "ve": "La aguja llega a rojo.",
+      "pasa": "Las piezas crecen con el calor. Se quema el empaque de la culata, se tuerce la culata o se pega un pistón.",
+      "corrige": "Para en un sitio seguro y apaga. No destapes nada hasta que esté frío. Después busca la fuga, la correa o el termostato."
+    }
+  },
+  "presion-aceite": {
+    "nombre": "Presión de aceite",
+    "aparato": "El bombillo del tablero. En el taller, un manómetro",
+    "como": "El bombillo prende con la llave y se apaga pocos segundos después de prender el motor. El manómetro se pone en el sitio del sensor y da el número.",
+    "bien": "De 4.0 a 4.5 kgf/cm² (57 a 64 psi) a 1400 rpm. Por debajo de 2.0 kgf/cm² (28 psi) hay que reparar.",
+    "fuente": "Manual de taller Isuzu 4JB1 (motor industrial). Confírmalo en el manual de tu Luv.",
+    "bajo": {
+      "ve": "El bombillo se queda prendido.",
+      "pasa": "El aceite no llega con fuerza a las piezas y se rozan metal con metal. El motor se puede fundir en pocos minutos.",
+      "corrige": "Apaga de inmediato. Se revisa el nivel, el filtro, el colador y la bomba de aceite, y no se prende hasta encontrar la causa."
+    },
+    "alto": {
+      "ve": "El manómetro marca mucho más de lo normal.",
+      "pasa": "El aceite está muy espeso o se pegó la válvula que suelta la presión. Se pueden reventar el filtro o un empaque.",
+      "corrige": "Usa el grado de aceite que pide el manual y revisa la válvula de alivio."
+    }
+  },
+  "bateria": {
+    "nombre": "Voltaje de la batería",
+    "aparato": "El multímetro, en voltios de corriente continua",
+    "como": "Punta roja en el positivo (+) y punta negra en el negativo (−), con el motor apagado desde hace rato.",
+    "bien": "Cerca de 12.6 V con el motor apagado. Al dar arranque puede bajar un momento, pero no debe quedar por debajo de unos 10 V.",
+    "fuente": "Guías de batería de Haynes y Kwik Fit. No es un dato propio de la Luv: sirve para cualquier batería de 12 V.",
+    "opciones": {"bajo": "Está baja o se cae", "bien": "Está bien", "alto": "Está muy alta"},
+    "bajo": {
+      "ve": "Marca menos de lo que debe, o se desploma apenas dan arranque.",
+      "pasa": "El motor de arranque gira lento o solo hace clic. Si se queda descargada mucho tiempo, se daña por dentro y ya no vuelve a recibir carga.",
+      "corrige": "Se carga y se mide otra vez. Si vuelve a caerse, la batería ya no guarda carga o el alternador no la está cargando: hay que medir los dos."
+    },
+    "alto": {
+      "ve": "Marca más de lo normal con el motor apagado.",
+      "pasa": "Casi siempre es carga que quedó encima porque el motor se acaba de apagar.",
+      "corrige": "Prende las luces un minuto, apágalas y mide otra vez."
+    }
+  },
+  "carga": {
+    "nombre": "Carga del alternador",
+    "aparato": "El multímetro en la batería, con el motor prendido",
+    "como": "Se mide igual que la batería, pero con el motor prendido. Si el alternador trabaja, el número sube.",
+    "bien": "Entre 13.8 y 14.4 V con el motor prendido.",
+    "fuente": "Guía de batería de Haynes. Verificar en manual de taller Isuzu 4JB1T.",
+    "opciones": {"bajo": "No está cargando", "bien": "Está bien", "alto": "Carga de más"},
+    "bajo": {
+      "ve": "El voltaje no sube al prender el motor.",
+      "pasa": "La batería se va gastando mientras andas. Primero alumbran menos las luces y al final el carro se apaga y no vuelve a prender.",
+      "corrige": "Primero se revisa la correa y los cables. Si están bien, se repara o se cambia el alternador."
+    },
+    "alto": {
+      "ve": "El voltaje sube más de la cuenta.",
+      "pasa": "La batería hierve: se seca y huele a huevo podrido. También se queman bombillos y otros aparatos.",
+      "corrige": "El regulador del alternador está malo y se cambia."
+    }
+  },
+  "corriente": {
+    "nombre": "Voltaje que llega al motor de arranque",
+    "aparato": "El multímetro, mientras alguien da arranque",
+    "como": "Se compara: cuánto marca la batería y cuánto llega al cable grueso del motor de arranque. La otra punta va en un hierro limpio del motor.",
+    "bien": "Casi lo mismo que marca la batería en ese momento.",
+    "fuente": "Verificar en manual de taller Isuzu 4JB1T.",
+    "opciones": {"bajo": "No le llega", "bien": "Le llega bien", "alto": "Le llega de más"},
+    "bajo": {
+      "ve": "Llega mucho menos de lo que tiene la batería.",
+      "pasa": "El arranque gira lento o no gira. El daño está en el camino: un cable, un borne sucio o una mala tierra.",
+      "corrige": "Limpia y aprieta los bornes y la tierra. Si sigue igual, se cambia el cable."
+    },
+    "alto": {
+      "ve": "Marca más que la batería.",
+      "pasa": "Eso no puede pasar: casi siempre es que el multímetro quedó mal puesto.",
+      "corrige": "Revisa la escala y las puntas, y mide otra vez."
+    }
+  },
+  "continuidad": {
+    "nombre": "Continuidad de los calentadores",
+    "aparato": "El multímetro, en la escala que pita",
+    "como": "Una punta en la cabeza del calentador y la otra en un hierro limpio del motor. Si pita, el hilo de adentro está entero. Si marca OL, está cortado.",
+    "bien": "Los cuatro pitan.",
+    "fuente": "Manual de taller Isuzu 4JB1 (motor industrial): sin continuidad, se cambia.",
+    "opciones": {"bajo": "Hay quemados", "bien": "Los cuatro sirven"},
+    "bajo": {
+      "ve": "Donde dice OL no pasa corriente: ese calentador está quemado.",
+      "pasa": "Ese cilindro no se calienta antes de prender. En frío toca dar mucho arranque, bota humo blanco y se gastan la batería y el motor de arranque.",
+      "corrige": "Se cambia el que no pita. Lo mejor es cambiar los cuatro: los demás ya van por el mismo camino."
+    }
+  },
+  "correa": {
+    "nombre": "Tensión de la correa",
+    "aparato": "El dedo y una regla",
+    "como": "Se oprime en la mitad del tramo más largo, con una fuerza de unos 10 kilos, y se mira cuántos milímetros se hunde.",
+    "bien": "Que se hunda de 8 a 12 mm.",
+    "fuente": "Manual de taller Isuzu 4JB1 (motor industrial). Confírmalo en el manual de tu Luv.",
+    "opciones": {"bajo": "Muy templada", "bien": "Está bien", "alto": "Está floja"},
+    "bajo": {
+      "ve": "Casi no se hunde.",
+      "pasa": "Jala con demasiada fuerza el alternador y la bomba de agua. Se dañan sus rodamientos: empiezan a sonar y la bomba termina goteando.",
+      "corrige": "Afloja el alternador y acércalo un poquito al motor. Aprieta y vuelve a medir."
+    },
+    "alto": {
+      "ve": "Se hunde demasiado.",
+      "pasa": "La correa patina y chilla. La batería no carga bien, y la bomba de agua y el ventilador giran menos: el motor se calienta.",
+      "corrige": "Aleja un poquito el alternador del motor para templarla. Aprieta y vuelve a medir."
+    }
+  },
+  "valvulas": {
+    "nombre": "Luz de las válvulas",
+    "aparato": "La galga: laminitas de grueso exacto",
+    "como": "La luz es el espacio entre el balancín y la válvula. Se mete la lámina de la medida: debe pasar rozando suave. Se mide con el motor frío.",
+    "bien": "0.40 mm en las de entrada y en las de escape, con el motor frío.",
+    "fuente": "Manual de taller Isuzu 4JB1 (motor industrial). Confírmalo en el manual de tu Luv.",
+    "opciones": {"bajo": "Apretada", "bien": "Está bien", "alto": "Floja"},
+    "bajo": {
+      "ve": "La lámina no entra.",
+      "pasa": "La válvula no alcanza a cerrar del todo. Se escapa la compresión, el motor pierde fuerza y prende mal en frío, y la válvula se quema.",
+      "corrige": "Suelta un poquito el tornillo del balancín, pasa la lámina otra vez y aprieta la tuerca sin que el tornillo se mueva."
+    },
+    "alto": {
+      "ve": "La lámina baila.",
+      "pasa": "El balancín golpea la válvula en cada vuelta: ese es el tic, tic, tic. Las piezas se gastan más rápido, y la válvula abre menos: entra menos aire.",
+      "corrige": "Aprieta un poquito el tornillo del balancín, pasa la lámina otra vez y fija la tuerca."
+    }
+  },
+  "torque": {
+    "nombre": "Torque: qué tanto se aprieta",
+    "aparato": "El torquímetro",
+    "como": "Se gradúa en la medida que pide el manual y se aprieta parejo. Cuando hace clic, ya llegó: no se le da más.",
+    "bien": "El que pide el manual para cada perno.",
+    "fuente": "Manual de taller Isuzu 4JB1 (motor industrial). Confírmalo en el manual de tu Luv.",
+    "bajo": {
+      "ve": "Quedó por debajo de lo que pide el manual.",
+      "pasa": "Con la vibración, el perno se va aflojando. Empieza a gotear o a sonar, y hasta se puede caer.",
+      "corrige": "Gradúa el torquímetro en la medida correcta y repasa todos los pernos."
+    },
+    "alto": {
+      "ve": "Quedó por encima de lo que pide el manual.",
+      "pasa": "El perno se estira o se parte, y se puede rodar la rosca. El empaque se aplasta tanto que ya no sella: por apretar de más también gotea.",
+      "corrige": "Se afloja y se aprieta otra vez con la medida correcta. Si el perno quedó estirado o la rosca rodada, se cambia."
+    },
+    "pide": {
+      "carter": [1.4, 2.4],
+      "bomba-agua": [1.4, 2.4],
+      "caja-termostato": [1.4, 2.4],
+      "volante": [11.5, 12.5],
+      "arranque": [6.0, 8.0],
+      "calentadores": [2.0, 2.5],
+      "inyector": [3.2, 4.4],
+      "tubo-alta": [2.0, 4.0],
+      "alternador": [3.6, 4.6]
+    }
+  },
+  "acpm": {
+    "nombre": "Nivel de ACPM",
+    "aparato": "La boca del tanque y la aguja del tablero",
+    "como": "Se mira por la boca del tanque con la linterna. La aguja también ayuda, pero puede dañarse y engañar.",
+    "bien": "Lejos del fondo y sin rebosar.",
+    "fuente": "",
+    "opciones": {"bajo": "Le falta ACPM", "bien": "Está bien", "alto": "Está rebosado"},
+    "bajo": {
+      "ve": "Apenas moja el fondo del tanque.",
+      "pasa": "El tubo que chupa el ACPM queda al aire. El motor se apaga y después no prende, aunque eches combustible, hasta sacarle el aire. Además, en el fondo está la mugre.",
+      "corrige": "Echa ACPM y purga el sistema para sacar el aire."
+    },
+    "alto": {
+      "ve": "El ACPM llegó a la boca y se está regando.",
+      "pasa": "El ACPM regado es muy resbaloso, daña la pintura y los cauchos, y se puede prender si cae sobre algo caliente. Con el calor también crece y se sale por la tapa.",
+      "corrige": "Limpia lo regado con un trapo y saca un poco, hasta que quede espacio arriba."
+    }
+  },
+  "agua": {
+    "nombre": "Agua en el ACPM",
+    "aparato": "El flotador rojo del separador",
+    "como": "El agua pesa más que el ACPM y se queda en el fondo del vaso. El flotador rojo flota en el agua, pero no en el ACPM: si sube, hay agua.",
+    "bien": "El flotador abajo, sin llegar a la marca.",
+    "fuente": "Manual de taller Isuzu 4JB1 (motor industrial): si el flotador llega a la marca, se drena.",
+    "opciones": {"bien": "No tiene agua", "alto": "Hay que drenarla"},
+    "alto": {
+      "ve": "El flotador llegó a la marca.",
+      "pasa": "El agua oxida la bomba de inyección y los inyectores, que trabajan muy ajustados y se engrasan con el mismo ACPM. Son de lo más caro del motor.",
+      "corrige": "Se afloja el tapón de abajo hasta que salga ACPM limpio, se cierra y se purga el aire."
+    }
+  },
+  "purga": {
+    "nombre": "Aire en el ACPM",
+    "aparato": "El tornillo de purga y la bomba de cebado",
+    "como": "Con el tornillo flojo se bombea y se mira lo que sale. Mientras salgan burbujas, todavía hay aire.",
+    "bien": "ACPM limpio, sin una sola burbuja, y la bomba dura.",
+    "fuente": "",
+    "bajo": {
+      "ve": "Sale ACPM con burbujas.",
+      "pasa": "El aire se aplasta y el ACPM no. Con aire adentro, la bomba no logra abrir los inyectores: el motor prende, tiembla y se apaga, o ni siquiera prende.",
+      "corrige": "Se afloja otra vez el tornillo de purga y se bombea hasta que salga limpio. Se aprieta mientras todavía está saliendo ACPM."
+    }
+  },
+  "inyector": {
+    "nombre": "Presión en que abre el inyector",
+    "aparato": "El probador del laboratorio diésel",
+    "como": "Se bombea ACPM hasta que el inyector abre. Se mira la presión y la forma del chorro. Lo hace un laboratorio: ese chorro atraviesa la piel.",
+    "bien": "185 kgf/cm² (unos 2630 psi), igual en los cuatro.",
+    "fuente": "Manual de taller Isuzu 4JB1 (motor industrial). La versión turbo puede cambiar: confírmalo en su manual.",
+    "bajo": {
+      "ve": "Abre antes de tiempo.",
+      "pasa": "El ACPM sale en gotas gruesas y no en neblina. Quema mal: humo negro, golpe y más gasto.",
+      "corrige": "El laboratorio le pone un disco más grueso adentro y lo prueba otra vez."
+    },
+    "alto": {
+      "ve": "Abre tarde.",
+      "pasa": "Entra menos ACPM a ese cilindro. El motor tiembla y la bomba se esfuerza de más.",
+      "corrige": "El laboratorio le pone un disco más delgado y lo prueba otra vez."
+    }
+  },
+  "termostato": {
+    "nombre": "Temperatura en que abre el termostato",
+    "aparato": "Una olla con agua y un termómetro",
+    "como": "Se cuelga en agua sin que toque el fondo, se calienta revolviendo y se mira a qué temperatura empieza a abrir.",
+    "bien": "Empieza a abrir a los 82 °C. A los 95 °C ya abrió 8 mm o más.",
+    "fuente": "Manual de taller Isuzu 4JB1 (motor industrial). El tuyo trae la temperatura marcada.",
+    "bajo": {
+      "ve": "Abre muy temprano o se queda abierto.",
+      "pasa": "El motor se demora en calentar o nunca llega a su temperatura. Gasta más ACPM y se ensucia por dentro.",
+      "corrige": "Se cambia: el termostato no se repara."
+    },
+    "alto": {
+      "ve": "No abre aunque el agua esté muy caliente.",
+      "pasa": "El líquido no pasa al radiador y el motor se recalienta en minutos. Se puede quemar el empaque de la culata.",
+      "corrige": "Se cambia. Quitarlo y dejar el motor sin termostato no es arreglo: nunca calentaría bien."
+    }
+  },
+  "llanta": {
+    "nombre": "Aire de las llantas",
+    "aparato": "El calibrador, con la llanta fría",
+    "como": "Se mide antes de rodar, porque con el calor sube. La del repuesto también se mide.",
+    "bien": "La que dice la etiqueta de la puerta del conductor o el manual del propietario. Cambia si el carro va con carga.",
+    "fuente": "Verificar en la etiqueta de tu camioneta.",
+    "bajo": {
+      "ve": "Marca menos de lo que pide la etiqueta.",
+      "pasa": "La llanta se aplasta, se calienta y se puede reventar. Se gasta por los lados y el carro consume más ACPM.",
+      "corrige": "Échale aire en frío. Si vuelve a bajar, tiene un pinchazo o la válvula está mala."
+    },
+    "alto": {
+      "ve": "Marca más de lo que pide la etiqueta.",
+      "pasa": "La llanta queda dura: agarra menos al frenar, salta en los huecos y se gasta por el centro.",
+      "corrige": "Suelta aire de a poquitos y vuelve a medir."
+    }
+  }
+}

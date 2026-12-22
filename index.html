@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taller El Pistón: mecánica de la Luv 4JB1T</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4e8c'/%3E%3Cpath d='M10 6h12v11H10z' fill='%23f2ae1c'/%3E%3Cpath d='M10 9h12M10 12h12' stroke='%231f4e8c' stroke-width='1.500'/%3E%3Cpath d='M14 17h4v9h-4z' fill='%23fff'/%3E%3C/svg%3E">
+  <style>
+    #carga { position: fixed; inset: 0; z-index: 9; display: grid; place-content: center; justify-items: center; gap: 22px; background: #173c6d; color: #fff; font: 700 24px/1.2 "Barlow Condensed", "Arial Narrow", sans-serif; transition: opacity .35s; }
+    #carga i { position: relative; width: 74px; height: 96px; border: 7px solid #e9eef2; border-width: 0 7px; overflow: hidden; }
+    #carga i::before { content: ""; position: absolute; inset: 26px 3px 22px; border-radius: 7px 7px 4px 4px; background: linear-gradient(#f5b01e 8px, #173c6d 8px 11px, #f5b01e 11px 17px, #173c6d 17px 20px, #f5b01e 20px); animation: piston .55s ease-in-out infinite alternate; will-change: transform; }
+    @keyframes piston { from { transform: translateY(-22px); } to { transform: translateY(18px); } }
+  </style>
+</head>
+<body>
+  <div id="carga" role="status"><i></i>Preparando el taller…</div>
+  <canvas id="lienzo" aria-label="Taller en 3D"></canvas>
+  <div id="ui"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

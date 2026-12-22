@@ -1,0 +1,32 @@
+{
+  "niveles": [
+    {"xp": 0, "nombre": "Aprendiz"},
+    {"xp": 150, "nombre": "Ayudante"},
+    {"xp": 400, "nombre": "Mecánico auxiliar"},
+    {"xp": 800, "nombre": "Mecánico diésel"},
+    {"xp": 1400, "nombre": "Maestro de taller"},
+    {"xp": 2200, "nombre": "Jefe de patio"},
+    {"xp": 3200, "nombre": "Especialista en turbo"},
+    {"xp": 4400, "nombre": "Maestro inyectorista"},
+    {"xp": 6000, "nombre": "Leyenda del 4JB1T"}
+  ],
+  "xp": {"pista": 15, "quizAcierto": 15, "sinErrores": 40, "repasoAcierto": 5, "factorAprendiz": 0.6},
+  "insignias": [
+    {"id": "primera", "nombre": "Primera gota", "texto": "Termina tu primer trabajo."},
+    {"id": "ojo", "nombre": "Ojo clínico", "texto": "Acierta el diagnóstico al primer intento."},
+    {"id": "limpio", "nombre": "Manos limpias", "texto": "Termina un trabajo sin errores ni pistas."},
+    {"id": "varilla", "nombre": "Nivel perfecto", "texto": "Deja el aceite en su punto sin pasarte."},
+    {"id": "caja", "nombre": "Peso pesado", "texto": "Baja una caja y vuelve a montarla."},
+    {"id": "quiz", "nombre": "Buena cabeza", "texto": "Responde bien todo un quiz."},
+    {"id": "racha3", "nombre": "Tres días seguidos", "texto": "Juega tres días sin faltar."},
+    {"id": "lubricacion", "nombre": "Señor aceite", "texto": "Termina todas las fugas de aceite."},
+    {"id": "llanta", "nombre": "Cambio de llanta", "texto": "Cambia una llanta en la carretera."},
+    {"id": "aceite", "nombre": "Ni una gota perdida", "texto": "Termina los problemas de aceite."},
+    {"id": "carretera", "nombre": "Nunca varado", "texto": "Resuelve todas las varadas en carretera."},
+    {"id": "refrigeracion", "nombre": "Cabeza fría", "texto": "Termina los trabajos de refrigeración."},
+    {"id": "combustible", "nombre": "Sin una burbuja", "texto": "Termina los trabajos de combustible."},
+    {"id": "aire", "nombre": "Pulmón de acero", "texto": "Termina los trabajos de aire y turbo."},
+    {"id": "ruidos", "nombre": "Oído fino", "texto": "Termina los trabajos de correas y ruidos."},
+    {"id": "electrico", "nombre": "Chispa propia", "texto": "Termina los trabajos eléctricos."}
+  ]
+}

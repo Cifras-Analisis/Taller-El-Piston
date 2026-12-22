@@ -1,0 +1,763 @@
+{
+  "id": "lubricacion",
+  "orden": 1,
+  "titulo": "Fugas de aceite",
+  "subtitulo": "Goteras y charcos en el garaje",
+  "sistema": "aceite",
+  "vehiculo": "Chevrolet Luv 2002 4x2 · Isuzu 4JB1T diésel turbo 2.8 L",
+  "pregunta": "¿De dónde sale el aceite?",
+  "objetivo": "Encuentra de dónde sale el aceite",
+  "mugre": true,
+  "hipotesis": {
+    "tapon": {"nombre": "Arandela del tapón de drenaje", "pista": "Gotea justo en el punto más bajo del cárter."},
+    "sensor": {"nombre": "Sensor de presión de aceite", "pista": "Mancha que baja por el costado del bloque."},
+    "carter": {"nombre": "Empaque del cárter", "pista": "Aceite en todo el borde donde el cárter se une al bloque."},
+    "reten": {"nombre": "Retén trasero del cigüeñal", "pista": "Aceite entre el motor y la caja. A veces patina el embrague."}
+  },
+  "inspeccion": {
+    "obligatorias": ["varilla", "limpiar", "encender"],
+    "minimo": 5,
+    "puntos": [
+      {
+        "id": "varilla",
+        "pieza": "varilla",
+        "accion": "Medir el nivel",
+        "gesto": "varilla",
+        "elevador": "abajo",
+        "herramienta": "trapo",
+        "texto": "El nivel está por debajo de MIN. El motor sí está perdiendo aceite.",
+        "medida": "aceite",
+        "lee": -0.6,
+        "es": "bajo",
+        "significa": "El aceite no se gasta tan rápido. Si falta, se está saliendo o se está quemando. Aquí hay manchas en el piso: se está saliendo."
+      },
+      {
+        "id": "limpiar",
+        "pieza": "carter",
+        "accion": "Lavar la zona",
+        "elevador": "arriba",
+        "herramienta": "desengrasante",
+        "anim": "limpiar",
+        "texto": "Quitaste la mugre vieja. Ahora cualquier gota nueva va a mostrar de dónde sale. Falta prender el motor unos minutos.",
+        "significa": "Una fuga se busca en limpio. El aceite baja y el viento lo riega: si no lavas, todo parece dañado."
+      },
+      {
+        "id": "encender",
+        "pieza": "tablero",
+        "accion": "Prender el motor y apagarlo",
+        "elevador": "abajo",
+        "requiere": ["limpiar"],
+        "anim": "encender",
+        "sinRequisito": "Si lo prendes así, el aceite nuevo se revuelve con la mugre vieja. Lava primero la zona del cárter.",
+        "texto": "El motor trabajó unos minutos y ya está apagado. Busca con la linterna dónde hay aceite fresco. ¡Ojo, el escape quedó caliente!",
+        "significa": "Con el motor prendido hay presión, y la presión empuja el aceite por donde se escapa. Ahora sí se ve de dónde sale."
+      },
+      {
+        "id": "ver-sensor",
+        "pieza": "sensor-presion",
+        "accion": "Revisar el sensor de presión",
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "requiere": ["encender"],
+        "sinRequisito": "Hay mugre por todas partes. Lava la zona y prende el motor antes de sacar conclusiones.",
+        "texto": "Sensor seco, sin rastro de aceite.",
+        "significa": "El sensor sella bien. El aceite no viene de aquí: queda descartado."
+      },
+      {
+        "id": "ver-tapon",
+        "pieza": "tapon",
+        "accion": "Revisar el tapón de drenaje",
+        "elevador": "arriba",
+        "herramienta": "linterna",
+        "requiere": ["encender"],
+        "sinRequisito": "Está embarrado, pero todo lo demás también. Lava la zona y prende el motor.",
+        "texto": "Tapón seco y sin gotas.",
+        "significa": "La arandela sella y la rosca está buena. El tapón queda descartado."
+      },
+      {
+        "id": "ver-carter",
+        "pieza": "carter",
+        "accion": "Revisar el borde del cárter",
+        "elevador": "arriba",
+        "herramienta": "linterna",
+        "requiere": ["encender"],
+        "sinRequisito": "El borde está lleno de mugre vieja. Lava la zona y prende el motor.",
+        "texto": "El borde del cárter está seco en todo el contorno.",
+        "significa": "El empaque todavía sella en toda la vuelta. El cárter queda descartado."
+      },
+      {
+        "id": "ver-campana",
+        "pieza": "caja",
+        "accion": "Revisar la unión motor-caja",
+        "gesto": {"tipo": "buscar", "en": [-0.335, 0.47, 0.09], "cuantos": 3},
+        "elevador": "arriba",
+        "herramienta": "linterna",
+        "requiere": ["encender"],
+        "sinRequisito": "Aquí se junta el aceite que el viento echa hacia atrás. Lava la zona y prende el motor.",
+        "texto": "No sale aceite entre el motor y la caja.",
+        "significa": "El retén de atrás sigue sellando. Es buena noticia: para cambiarlo habría que bajar la caja."
+      }
+    ]
+  },
+  "prueba": {
+    "titulo": "Prueba final",
+    "pasos": [
+      {
+        "id": "prueba-encender",
+        "pieza": "tablero",
+        "accion": "Prender el motor",
+        "elevador": "abajo",
+        "anim": "encender-flujo",
+        "texto": "El bombillo de aceite se apagó en pocos segundos: hay presión. Así se mueve el aceite por dentro.",
+        "significa": "Si el aviso se apaga, el aceite está llegando con fuerza a todo el motor."
+      },
+      {
+        "id": "prueba-revisar",
+        "pieza": "*",
+        "accion": "Revisar que no gotee",
+        "herramienta": "linterna",
+        "requiere": ["prueba-encender"],
+        "sinRequisito": "Primero prende el motor: sin presión no se ve si la fuga quedó corregida.",
+        "texto": "Todo seco. ¡Fuga corregida!",
+        "significa": "Con el motor caliente y con presión no salió ni una gota. El arreglo quedó sellando."
+      }
+    ]
+  },
+  "trabajos": [
+    {
+      "id": "tapon",
+      "titulo": "La gotica de don Álvaro",
+      "dificultad": 1,
+      "xp": 100,
+      "causa": "tapon",
+      "fuga": "tapon",
+      "piezaFinal": "tapon",
+      "elevadorFinal": "arriba",
+      "viaje": {"texto": "Anda parejo y sin bombillos prendidos. Toca buscar de dónde sale esa gota."},
+      "cliente": {
+        "nombre": "Don Álvaro",
+        "figura": "don",
+        "texto": "Buenas, mecánico. La Luv me deja una gotica de aceite en el garaje todas las noches. El mes pasado le cambiaron el aceite en la calle y desde ahí empezó.",
+        "gracias": "¡Quedó seca! Y yo que pensaba que tocaba reparar el motor."
+      },
+      "sintomas": ["Gota de aceite al parquear", "Empezó después de un cambio de aceite", "El motor suena normal"],
+      "hallazgos": {"ver-tapon": "¡Aquí está! Una gota fresca cuelga del tapón. La arandela está aplastada: la volvieron a usar en el último cambio."},
+      "explicaHipotesis": {
+        "sensor": "El sensor está seco. Si fuera él, el aceite bajaría por el costado del bloque.",
+        "carter": "El borde del cárter está seco en todo el contorno.",
+        "reten": "No hay aceite entre el motor y la caja."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "El tapón queda a la vista por debajo. Basta con subir la camioneta y drenar el aceite.",
+        "seRetira": ["Tapón de drenaje"]
+      },
+      "seguridad": ["Motor tibio, nunca hirviendo: el aceite quema.", "Seguros del elevador puestos antes de meterte debajo.", "Guantes y gafas todo el tiempo."],
+      "pasos": [
+        "epp",
+        "bandeja",
+        "quitar-tapon",
+        "cambiar-arandela",
+        {
+          "id": "limpiar-rosca",
+          "titulo": "Limpia el asiento del tapón",
+          "objetivo": "carter",
+          "vista": "tapon",
+          "tipo": "accion",
+          "accion": "Limpiar rosca y asiento",
+          "herramienta": "trapo",
+          "elevador": "arriba",
+          "requiere": ["quitar-tapon"],
+          "anim": "limpiar",
+          "porque": "Una basurita entre la arandela y el cárter es suficiente para que vuelva a gotear."
+        },
+        {
+          "usar": "poner-tapon",
+          "requiere": ["cambiar-arandela", "limpiar-rosca"],
+          "errorOrden": "Falta preparar el tapón: arandela nueva y asiento limpio."
+        },
+        "disponer",
+        "llenar"
+      ],
+      "quiz": [
+        {
+          "p": "¿Por qué se cambia la arandela del tapón en cada cambio de aceite?",
+          "o": ["Porque se aplasta para sellar y ya no vuelve a su forma", "Porque el aceite la derrite", "Para que el tapón se vea nuevo"],
+          "c": 0,
+          "e": "Una arandela ya aplastada no puede volver a llenar los espacios. Es barata y evita la gota."
+        },
+        {
+          "p": "Antes de buscar una fuga de aceite, ¿qué se hace?",
+          "o": ["Echarle más aceite", "Lavar la zona y prender el motor unos minutos", "Cambiar el retén trasero"],
+          "c": 1,
+          "e": "Con el motor sucio no se sabe cuál aceite es nuevo. Limpio, la gota fresca señala el origen."
+        },
+        {
+          "p": "¿Qué pasa si aprietas el tapón con demasiada fuerza?",
+          "o": ["Queda mejor sellado", "Nada", "Se puede rodar la rosca del cárter"],
+          "c": 2,
+          "e": "Por eso se usa torquímetro con el valor del manual de taller."
+        }
+      ],
+      "significados": {
+        "ver-tapon": "La arandela es blanda y solo se aplasta bien una vez. Si se vuelve a usar, queda un caminito por donde sale el aceite. El daño es pequeño, pero gota a gota deja el motor sin nivel."
+      }
+    },
+    {
+      "id": "sensor",
+      "titulo": "El bombillo de la aceitera",
+      "dificultad": 1,
+      "xp": 120,
+      "causa": "sensor",
+      "fuga": "sensor",
+      "piezaFinal": "sensor-presion",
+      "elevadorFinal": "abajo",
+      "cliente": {
+        "nombre": "Doña Gloria",
+        "figura": "dona",
+        "texto": "Muchacho, el bombillo rojo de la aceitera me titila cuando el motor está en mínima. Y el motor está untado de aceite por un lado. ¿Será que se me dañó?",
+        "gracias": "¡Qué descanso! El bombillo prende y se apaga como debe ser."
+      },
+      "sintomas": ["El bombillo de aceite titila en mínima", "Aceite por un costado del bloque", "El motor no hace ruidos raros"],
+      "hallazgos": {
+        "ver-sensor": "¡Aquí está! Sale aceite por el cuerpo del sensor y baja por el bloque. El conector también está mojado.",
+        "ver-carter": "Hay un hilo de aceite, pero viene de más arriba. El aceite siempre baja: hay que buscar el punto más alto mojado."
+      },
+      "explicaHipotesis": {
+        "tapon": "El tapón está seco. El aceite viene de más arriba.",
+        "carter": "Hay aceite en el cárter, pero le escurre desde arriba. La fuga está en el punto más alto mojado.",
+        "reten": "Entre el motor y la caja está seco."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "El sensor va roscado en el bloque y se alcanza con copa larga abriendo el capó. Si el bombillo sigue prendido con sensor nuevo, se mide la presión real con manómetro antes de volver a usar el motor.",
+        "seRetira": ["Conector eléctrico", "Sensor de presión"]
+      },
+      "seguridad": ["Motor frío y apagado: el múltiple de escape queda cerca.", "Interruptor en OFF antes de soltar conectores.", "Si el bombillo prende andando, apaga el motor de inmediato."],
+      "pasos": [
+        "epp",
+        {
+          "id": "quitar-conector",
+          "titulo": "Desconecta el cable del sensor",
+          "objetivo": "conector-sensor",
+          "tipo": "quitar",
+          "accion": "Soltar el seguro y desconectar",
+          "elevador": "abajo",
+          "requiere": ["epp"],
+          "errorOrden": "Antes de tocar el motor, ponte gafas y guantes.",
+          "porque": "Se jala del conector y no del cable, para no arrancar el terminal."
+        },
+        {
+          "id": "quitar-sensor",
+          "titulo": "Saca el sensor dañado",
+          "objetivo": "sensor-presion",
+          "tipo": "quitar",
+          "accion": "Aflojar el sensor",
+          "herramienta": "copa-larga",
+          "elevador": "abajo",
+          "requiere": ["quitar-conector"],
+          "anim": "desenroscar",
+          "desecha": true,
+          "errorOrden": "El cable sigue conectado. Si giras el sensor así, lo arrancas.",
+          "porque": "Sale un poco de aceite: ten el trapo a la mano."
+        },
+        {
+          "id": "limpiar-rosca-sensor",
+          "titulo": "Limpia la rosca del bloque",
+          "objetivo": "bloque",
+          "vista": "sensor-presion",
+          "tipo": "accion",
+          "accion": "Limpiar la rosca del sensor",
+          "herramienta": "trapo",
+          "elevador": "abajo",
+          "requiere": ["quitar-sensor"],
+          "anim": "limpiar",
+          "porque": "Restos de sellante viejo dentro del motor pueden tapar un conducto de aceite."
+        },
+        {
+          "id": "poner-sensor",
+          "titulo": "Instala el sensor nuevo",
+          "objetivo": "sensor-presion",
+          "tipo": "poner",
+          "accion": "Roscar y dar torque",
+          "herramienta": "torquimetro",
+          "repuesto": "sensor",
+          "elevador": "abajo",
+          "requiere": ["limpiar-rosca-sensor"],
+          "anim": "enroscar",
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Limpia primero la rosca del bloque.",
+          "porque": "Se arranca a mano. Si necesita sellante de rosca, va lejos de la punta."
+        },
+        {
+          "id": "poner-conector",
+          "titulo": "Conecta el cable",
+          "objetivo": "conector-sensor",
+          "tipo": "poner",
+          "accion": "Conectar hasta que haga clic",
+          "elevador": "abajo",
+          "requiere": ["poner-sensor"],
+          "errorOrden": "Todavía no hay sensor nuevo donde conectarlo.",
+          "porque": "El clic confirma que el seguro quedó puesto."
+        },
+        {"usar": "llenar", "titulo": "Completa el nivel de aceite", "requiere": ["poner-conector"], "desde": -0.5}
+      ],
+      "quiz": [
+        {
+          "p": "Vas manejando y se prende el bombillo de presión de aceite. ¿Qué haces?",
+          "o": ["Sigo despacio hasta la casa", "Paro en sitio seguro y apago el motor de una", "Acelero para subir la presión"],
+          "c": 1,
+          "e": "Sin presión, el motor se puede fundir en muy poco tiempo. Primero se apaga y después se averigua."
+        },
+        {
+          "p": "Hay aceite en el sensor y también más abajo, en el cárter. ¿Por dónde empiezas?",
+          "o": ["Por el punto mojado más alto", "Por el charco del piso", "Por el cárter"],
+          "c": 0,
+          "e": "El aceite baja por gravedad. El origen casi siempre está en el punto mojado más alto."
+        },
+        {
+          "p": "Cambiaste el sensor y el bombillo sigue prendido. ¿Qué sigue?",
+          "o": ["Desconectar el bombillo", "Poner aceite más espeso", "Medir la presión real con un manómetro"],
+          "c": 2,
+          "e": "El manómetro dice si falta presión de verdad: bomba, colador, filtro o bancadas gastadas."
+        }
+      ],
+      "falla": {"luces": {"aceite": "titila"}, "texto": "El bombillo de aceite titila en mínima."},
+      "significados": {
+        "encender": "Si el aviso titila, la presión está baja o el sensor está fallando. Por eso el sensor también se revisa.",
+        "ver-sensor": "Al sensor le llega el aceite con presión. Cuando su sello se daña, el aceite sale por el cuerpo. Además puede avisar mal, que es justo su trabajo.",
+        "ver-carter": "El cárter está mojado, pero no es el culpable. Si le cambias el empaque, la fuga sigue igual."
+      }
+    },
+    {
+      "id": "carter",
+      "titulo": "El charco de doña Marta",
+      "dificultad": 2,
+      "xp": 180,
+      "causa": "carter",
+      "fuga": "carter",
+      "piezaFinal": "carter",
+      "elevadorFinal": "arriba",
+      "viaje": {"texto": "Anda bien, pero entra olor a aceite. Mejor no la tengas prendida mucho rato."},
+      "cliente": {
+        "nombre": "Doña Marta",
+        "figura": "dona",
+        "texto": "Esta Luv ya no gotea: ¡hace charco! Cargo papa desde Boyacá y tengo que echarle aceite cada semana. Por debajo está todo untado.",
+        "gracias": "¡Ni una gota! Ahora sí puedo subir a la plaza tranquila."
+      },
+      "sintomas": ["Charco de aceite", "Hay que completar aceite cada semana", "Todo el borde de abajo está mojado"],
+      "hallazgos": {
+        "ver-carter": "¡Aquí está! Sale aceite por casi todo el borde del cárter. El empaque está duro y cuarteado.",
+        "ver-tapon": "El tapón está mojado, pero el aceite le llega desde el borde de arriba."
+      },
+      "explicaHipotesis": {
+        "tapon": "El tapón está mojado porque el aceite le escurre desde el borde del cárter.",
+        "sensor": "El sensor está seco.",
+        "reten": "La unión entre motor y caja está seca. El aceite sale por el borde del cárter."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca. Se baja el cárter por debajo.",
+        "detalle": "En la Luv 4x2 de este juego el cárter sale hacia abajo. En algunas versiones, sobre todo 4x4, estorba el diferencial delantero o el travesaño: toca bajarlo o soltar los soportes y alzar un poco el motor con grúa. Verificar en manual de taller Isuzu 4JB1T.",
+        "seRetira": ["Tapón de drenaje", "Pernos del cárter", "Cárter", "Empaque viejo"]
+      },
+      "seguridad": ["Drena todo el aceite antes de soltar el cárter.", "El cárter puede caer de golpe: deja dos pernos flojos hasta despegarlo.", "Seguros del elevador puestos."],
+      "pasos": [
+        "epp",
+        "bandeja",
+        "quitar-tapon",
+        "aflojar-carter",
+        "bajar-carter",
+        "limpiar-superficies",
+        "empaque-nuevo",
+        "montar-carter",
+        "torque-carter",
+        "cambiar-arandela",
+        {
+          "usar": "poner-tapon",
+          "requiere": ["cambiar-arandela", "torque-carter"],
+          "errorOrden": "Primero el cárter apretado y la arandela nueva en el tapón."
+        },
+        "disponer",
+        "llenar"
+      ],
+      "quiz": [
+        {
+          "p": "¿En qué orden se aprietan los pernos del cárter?",
+          "o": ["Todos de un lado y después del otro", "Del centro hacia afuera y por etapas", "No importa"],
+          "c": 1,
+          "e": "Así el empaque se asienta parejo y el borde no se dobla."
+        },
+        {
+          "p": "¿Hay que sacar el motor para cambiar el empaque del cárter en esta Luv 4x2?",
+          "o": ["No, el cárter baja por debajo", "Sí, siempre", "Solo si es diésel"],
+          "c": 0,
+          "e": "En algunas versiones 4x4 toca además bajar el diferencial o alzar un poco el motor, pero no sacarlo."
+        },
+        {
+          "p": "¿Qué revisas mientras el cárter está abajo?",
+          "o": ["La presión de las llantas", "El filtro de aire", "Que el colador de la bomba de aceite no esté tapado"],
+          "c": 2,
+          "e": "Un colador tapado deja al motor sin presión. Ya con el cárter abajo, revisarlo no cuesta nada."
+        }
+      ],
+      "significados": {
+        "ver-carter": "El empaque ya no es blando y no llena el espacio entre los dos metales. Apretar más los pernos no lo arregla, y puede doblar el borde.",
+        "ver-tapon": "El tapón está bien: solo se mojó con lo que baja. Siempre se busca el punto mojado más alto."
+      }
+    },
+    {
+      "id": "reten",
+      "titulo": "El embrague que patina",
+      "dificultad": 3,
+      "xp": 260,
+      "causa": "reten",
+      "fuga": "reten",
+      "piezaFinal": "caja",
+      "elevadorFinal": "arriba",
+      "viaje": {"texto": "El motor se acelera, pero la camioneta no responde en la subida.", "patina": true, "fuerza": 0.6},
+      "ruta": {"siente": "Acelera en la subida: ahora la fuerza sí llega a las ruedas.", "texto": "Sube sin patinar. El embrague quedó bien."},
+      "cliente": {
+        "nombre": "Don Hernán",
+        "figura": "don",
+        "texto": "La Luv acelera pero no camina, como si patinara en las subidas. Y gotea aceite por donde se une el motor con la caja. Me dijeron que tocaba bajar el motor. ¿Es cierto?",
+        "gracias": "¡Sube como nueva! Y sin sacar el motor, quién lo creyera."
+      },
+      "sintomas": ["El embrague patina en subida", "Gotea entre el motor y la caja", "Huele a quemado al arrancar"],
+      "hallazgos": {
+        "ver-campana": "¡Aquí está! Sale aceite por la ranura de abajo de la campana. Es aceite de motor, negro, y no el de la caja.",
+        "ver-carter": "Hay aceite solo en el extremo de atrás. Los costados y el frente están secos."
+      },
+      "explicaHipotesis": {
+        "tapon": "El tapón está seco.",
+        "sensor": "El sensor está seco y no explicaría que patine el embrague.",
+        "carter": "Los costados y el frente del cárter están secos. El aceite sale de adentro de la campana y moja el embrague."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca. Se baja la caja de cambios.",
+        "detalle": "El retén está detrás del volante. Se retiran cardán, caja, embrague y volante, y el motor se queda en sus soportes. Sacar motor y caja juntos solo vale la pena si de todas formas vas a reparar el motor.",
+        "seRetira": ["Cardán", "Motor de arranque", "Cilindro esclavo", "Soporte y caja de cambios", "Embrague", "Volante", "Retén trasero"]
+      },
+      "seguridad": ["Desconecta la batería antes de tocar el motor de arranque.", "La caja es pesada: siempre sobre gato de transmisión y amarrada.", "Con la caja abajo, sostén el motor por detrás con un soporte."],
+      "pasos": [
+        "epp",
+        "borne-fuera",
+        {
+          "id": "palanca-fuera",
+          "titulo": "Suelta la palanca de cambios",
+          "objetivo": "palanca",
+          "tipo": "quitar",
+          "accion": "Soltar desde la cabina",
+          "elevador": "abajo",
+          "requiere": ["borne-fuera"],
+          "errorOrden": "Empieza por la batería: así trabajas sin riesgo de corto.",
+          "porque": "Si se queda puesta, pega contra el piso de la cabina cuando la caja baja."
+        },
+        {
+          "id": "cardan-fuera",
+          "titulo": "Marca y retira el cardán",
+          "objetivo": "cardan",
+          "tipo": "quitar",
+          "accion": "Marcar bridas y soltar",
+          "herramienta": "ratchet",
+          "elevador": "arriba",
+          "requiere": ["borne-fuera"],
+          "errorOrden": "Empieza por la batería: así trabajas sin riesgo de corto.",
+          "porque": "La marca sirve para montarlo en la misma posición. Si queda girado, vibra."
+        },
+        {
+          "id": "arranque-fuera",
+          "titulo": "Retira el motor de arranque",
+          "objetivo": "arranque",
+          "tipo": "quitar",
+          "accion": "Soltar cable y pernos",
+          "herramienta": "ratchet",
+          "elevador": "arriba",
+          "requiere": ["borne-fuera"],
+          "errorOrden": "¡Cuidado! La batería sigue conectada y ese cable tiene corriente.",
+          "porque": "Va atornillado a la campana y no deja salir la caja."
+        },
+        {
+          "id": "esclavo-fuera",
+          "titulo": "Suelta el cilindro esclavo",
+          "objetivo": "esclavo",
+          "tipo": "quitar",
+          "accion": "Soltar sin abrir la manguera",
+          "herramienta": "ratchet",
+          "elevador": "arriba",
+          "requiere": ["borne-fuera"],
+          "errorOrden": "Empieza por la batería: así trabajas sin riesgo de corto.",
+          "porque": "Si no abres la manguera, no entra aire y no hay que purgar el embrague."
+        },
+        {
+          "id": "gato",
+          "titulo": "Pon el gato de transmisión bajo la caja",
+          "objetivo": "gato",
+          "tipo": "mover",
+          "accion": "Llevarlo bajo la caja",
+          "elevador": "arriba",
+          "requiere": ["cardan-fuera"],
+          "destino": "bajo-caja",
+          "errorOrden": "El cardán todavía estorba.",
+          "porque": "El gato carga el peso antes de soltar el soporte."
+        },
+        {
+          "id": "soporte-fuera",
+          "titulo": "Retira el soporte de la caja",
+          "objetivo": "soporte-caja",
+          "tipo": "quitar",
+          "accion": "Soltar el travesaño",
+          "herramienta": "ratchet",
+          "elevador": "arriba",
+          "requiere": ["gato"],
+          "errorOrden": "¡Peligro! Sin el gato debajo, la caja se descuelga.",
+          "porque": "Con el gato cargando, el travesaño sale sin fuerza."
+        },
+        {
+          "id": "caja-fuera",
+          "titulo": "Baja la caja de cambios",
+          "objetivo": "caja",
+          "tipo": "quitar",
+          "accion": "Soltar la campana y jalar atrás",
+          "herramienta": "ratchet",
+          "elevador": "arriba",
+          "requiere": ["soporte-fuera", "arranque-fuera", "esclavo-fuera", "palanca-fuera"],
+          "anim": "bajar-caja",
+          "errorOrden": "Todavía hay piezas amarradas a la caja: revisa soporte, arranque, cilindro esclavo y palanca.",
+          "porque": "Sale derecho hacia atrás hasta librar el eje. Si la dejas colgada del disco, lo dobla."
+        },
+        {
+          "id": "embrague-fuera",
+          "titulo": "Retira prensa y disco",
+          "objetivo": "embrague",
+          "tipo": "quitar",
+          "accion": "Aflojar en cruz",
+          "herramienta": "ratchet",
+          "elevador": "arriba",
+          "requiere": ["caja-fuera"],
+          "errorOrden": "El embrague está dentro de la campana: primero baja la caja.",
+          "porque": "Un disco empapado de aceite no se limpia: se cambia. Por eso patinaba."
+        },
+        {
+          "id": "volante-fuera",
+          "titulo": "Retira el volante",
+          "objetivo": "volante",
+          "tipo": "quitar",
+          "accion": "Trabar y aflojar en cruz",
+          "herramienta": "ratchet",
+          "elevador": "arriba",
+          "requiere": ["embrague-fuera"],
+          "errorOrden": "El embrague va atornillado al volante: sale primero.",
+          "porque": "Mira también los pernos del volante: a veces el aceite sale por sus roscas y parece fuga del retén."
+        },
+        {
+          "id": "reten-fuera",
+          "titulo": "Saca el retén viejo",
+          "objetivo": "reten",
+          "tipo": "quitar",
+          "accion": "Extraer sin rayar",
+          "herramienta": "extractor",
+          "elevador": "arriba",
+          "requiere": ["volante-fuera"],
+          "desecha": true,
+          "errorOrden": "El volante tapa el retén.",
+          "porque": "Un rayón en el cigüeñal daña el retén nuevo en pocos días."
+        },
+        {
+          "id": "limpiar-reten",
+          "titulo": "Limpia el alojamiento",
+          "objetivo": "bloque",
+          "vista": "reten",
+          "tipo": "accion",
+          "accion": "Limpiar alojamiento y cigüeñal",
+          "herramienta": "trapo",
+          "elevador": "arriba",
+          "requiere": ["reten-fuera"],
+          "anim": "limpiar",
+          "errorOrden": "Primero saca el retén viejo.",
+          "porque": "Pasa el dedo por el cigüeñal: si sientes un surco donde rozaba el retén, hay que corregirlo."
+        },
+        {
+          "id": "reten-nuevo",
+          "titulo": "Instala el retén nuevo",
+          "objetivo": "reten",
+          "tipo": "poner",
+          "accion": "Meterlo parejo",
+          "herramienta": "instalador",
+          "repuesto": "reten",
+          "elevador": "arriba",
+          "requiere": ["limpiar-reten"],
+          "errorOrden": "Limpia el alojamiento antes de meter el retén.",
+          "porque": "Labio aceitado y golpes suaves en círculo. La profundidad se verifica en manual de taller Isuzu 4JB1T."
+        },
+        {
+          "id": "volante-puesto",
+          "titulo": "Monta el volante",
+          "objetivo": "volante",
+          "tipo": "poner",
+          "accion": "Alinear marca y dar torque en cruz",
+          "herramienta": "torquimetro",
+          "elevador": "arriba",
+          "requiere": ["reten-nuevo"],
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Si montas el volante ya, dejas el retén sin cambiar y toca bajar todo otra vez.",
+          "porque": "Verifica en el manual si los pernos se cambian o llevan fijador de rosca."
+        },
+        {
+          "id": "embrague-puesto",
+          "titulo": "Monta disco nuevo y prensa centrados",
+          "objetivo": "embrague",
+          "tipo": "poner",
+          "accion": "Centrar y apretar en cruz",
+          "herramienta": "centrador",
+          "elevador": "arriba",
+          "requiere": ["volante-puesto"],
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "El embrague va sobre el volante: monta el volante primero.",
+          "porque": "Si el disco queda descentrado, el eje de la caja no entra."
+        },
+        {
+          "id": "caja-puesta",
+          "titulo": "Sube la caja",
+          "objetivo": "caja",
+          "tipo": "poner",
+          "accion": "Subir con el gato y apretar campana",
+          "herramienta": "torquimetro",
+          "elevador": "arriba",
+          "requiere": ["embrague-puesto"],
+          "anim": "subir-caja",
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Falta montar volante y embrague antes de la caja.",
+          "porque": "Debe llegar al bloque con la mano. Nunca la acerques a punta de pernos."
+        },
+        {
+          "id": "soporte-puesto",
+          "titulo": "Monta el soporte de la caja",
+          "objetivo": "soporte-caja",
+          "tipo": "poner",
+          "accion": "Atornillar el travesaño",
+          "herramienta": "torquimetro",
+          "elevador": "arriba",
+          "requiere": ["caja-puesta"],
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Todavía no está la caja en su sitio.",
+          "porque": "El gato se retira solo cuando el soporte ya carga la caja."
+        },
+        {
+          "id": "gato-fuera",
+          "titulo": "Retira el gato",
+          "objetivo": "gato",
+          "tipo": "mover",
+          "accion": "Bajarlo y guardarlo",
+          "elevador": "arriba",
+          "requiere": ["soporte-puesto"],
+          "destino": "origen",
+          "errorOrden": "Todavía está cargando la caja.",
+          "porque": "Bájalo despacio y mira que la caja no se mueva."
+        },
+        {
+          "id": "esclavo-puesto",
+          "titulo": "Monta el cilindro esclavo",
+          "objetivo": "esclavo",
+          "tipo": "poner",
+          "accion": "Atornillar a la campana",
+          "herramienta": "ratchet",
+          "elevador": "arriba",
+          "requiere": ["caja-puesta"],
+          "errorOrden": "Va atornillado a la campana: monta la caja primero.",
+          "porque": "La punta debe quedar apoyada en la horquilla."
+        },
+        {
+          "id": "arranque-puesto",
+          "titulo": "Monta el motor de arranque",
+          "objetivo": "arranque",
+          "tipo": "poner",
+          "accion": "Atornillar y conectar",
+          "herramienta": "ratchet",
+          "elevador": "arriba",
+          "requiere": ["caja-puesta"],
+          "errorOrden": "Va atornillado a la campana: monta la caja primero.",
+          "porque": "Se limpian las caras de contacto: por ahí hace tierra."
+        },
+        {
+          "id": "cardan-puesto",
+          "titulo": "Monta el cardán con las marcas",
+          "objetivo": "cardan",
+          "tipo": "poner",
+          "accion": "Alinear marcas y apretar",
+          "herramienta": "ratchet",
+          "elevador": "arriba",
+          "requiere": ["gato-fuera"],
+          "errorOrden": "Primero la caja en su soporte y el gato fuera del camino.",
+          "porque": "Marca con marca, para que no vibre."
+        },
+        {
+          "id": "palanca-puesta",
+          "titulo": "Monta la palanca",
+          "objetivo": "palanca",
+          "tipo": "poner",
+          "accion": "Montar desde la cabina",
+          "elevador": "abajo",
+          "requiere": ["caja-puesta"],
+          "errorOrden": "Todavía no está la caja en su sitio.",
+          "porque": "Prueba todas las marchas con el motor apagado."
+        },
+        {"usar": "borne-puesto", "requiere": ["borne-fuera", "arranque-puesto", "esclavo-puesto", "cardan-puesto", "palanca-puesta"]},
+        {
+          "usar": "llenar",
+          "titulo": "Completa el nivel de aceite",
+          "requiere": ["borne-puesto"],
+          "desde": -0.6,
+          "errorOrden": "Primero termina de armar. El nivel se completa al final."
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué se baja para llegar al retén trasero?",
+          "o": ["El motor completo", "Solo el cárter", "La caja, el embrague y el volante"],
+          "c": 2,
+          "e": "El retén está detrás del volante. El motor se queda en sus soportes."
+        },
+        {
+          "p": "¿Por qué una fuga en el retén trasero hace patinar el embrague?",
+          "o": ["El aceite moja el disco y pierde agarre", "La caja se queda sin aceite", "El motor pierde fuerza"],
+          "c": 0,
+          "e": "El disco trabaja por fricción. Empapado, resbala y se quema."
+        },
+        {
+          "p": "Al desconectar la batería, ¿cuál borne va primero?",
+          "o": ["El positivo", "El negativo", "Da igual"],
+          "c": 1,
+          "e": "Sin el negativo, si la llave toca el chasís no hay corto. Se conecta de último."
+        },
+        {
+          "p": "¿Cuándo se quita el soporte trasero de la caja?",
+          "o": ["De primero", "Cuando el gato ya la está sosteniendo", "Después de bajar la caja"],
+          "c": 1,
+          "e": "Si no, la caja se descuelga y te puede caer encima."
+        }
+      ],
+      "significados": {
+        "ver-campana": "Por aquí solo puede salir el aceite que deja pasar el retén de atrás. Su labio se gastó y ya no abraza el cigüeñal. Para llegar a él toca bajar la caja, el embrague y el volante.",
+        "ver-carter": "Si fuera el empaque del cárter, también estarían mojados los costados. El aceite viene de atrás."
+      }
+    }
+  ],
+  "quizGeneral": [
+    {
+      "p": "¿Entre qué marcas debe quedar el aceite en la varilla?",
+      "o": ["Entre MIN y MAX, cerca de MAX", "Por encima de MAX", "Justo debajo de MIN"],
+      "c": 0,
+      "e": "Por debajo falta lubricación. Por encima el cigüeñal bate el aceite, hace espuma y puede dañar retenes."
+    },
+    {
+      "p": "¿Qué se hace con el aceite usado?",
+      "o": ["Se echa al sifón", "Se entrega en un punto autorizado", "Se riega en la tierra"],
+      "c": 1,
+      "e": "El aceite usado contamina mucha agua. Se guarda tapado y se entrega para su manejo."
+    }
+  ]
+}

@@ -1,0 +1,708 @@
+{
+  "varilla": {
+    "nombre": "Varilla de aceite",
+    "funcion": "Mide cuánto aceite hay en el cárter. El nivel debe quedar entre MIN y MAX.",
+    "como": "Se jala de la argolla, se limpia, se mete hasta el fondo y se vuelve a sacar para leer.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es una lámina larga que entra hasta el cárter. Al sacarla, la parte mojada muestra hasta dónde llega el aceite, como cuando metes un palo en un balde. Cerca de la punta tiene dos huequitos: el de abajo es el mínimo y el de arriba es el máximo.",
+    "falla": "Casi nunca se daña. Lo que engaña es medir mal: sin limpiarla antes, con el motor recién apagado o con el carro inclinado.",
+    "reconoce": "Tiene una argolla que asoma al lado del motor, casi siempre amarilla.",
+    "fotos": ["varilla", "varilla-isuzu", "varilla-punta"]
+  },
+  "tapa-aceite": {
+    "nombre": "Tapa de llenado",
+    "funcion": "Por aquí se le echa aceite al motor.",
+    "como": "Se gira a mano. Nunca con el motor prendido: salpica aceite caliente.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Por esta boca se echa el aceite. Cae sobre los balancines y baja solo hasta el cárter. Por eso se echa de a poquitos y se espera antes de medir.",
+    "falla": "Si queda floja, salpica aceite y entra polvo. Si por dentro tiene una crema color café con leche, hay agua revuelta con el aceite. Puede ser humedad de viajes cortos o un daño del empaque de la culata.",
+    "reconoce": "Es una tapa negra y redonda, encima del motor. Muchas traen dibujada una aceitera.",
+    "fotos": ["tapa-aceite", "tapa-aceite-isuzu"]
+  },
+  "sensor-presion": {
+    "nombre": "Sensor de presión de aceite",
+    "funcion": "Interruptor que prende el bombillo del tablero cuando la presión baja.",
+    "como": "Se desconecta el cable y se afloja con copa larga. La ubicación exacta puede cambiar: verificar en manual de taller Isuzu 4JB1T.",
+    "sinMotor": "Con el motor puesto, por el lado del bloque.",
+    "explica": "Es un interruptor pequeño, como el de un bombillo. Con el motor apagado no hay presión y deja prender el aviso rojo. Cuando el aceite empuja, lo apaga. No mide cuánto aceite hay: avisa si está llegando con fuerza.",
+    "falla": "Puede gotear por el cuerpo o avisar mal. Antes de culparlo se mide la presión de verdad, con un manómetro puesto en su sitio.",
+    "reconoce": "Va enroscado en el bloque. Tiene la base de metal, el cuerpo negro y un solo cable."
+  },
+  "conector-sensor": {
+    "nombre": "Conector del sensor",
+    "funcion": "Lleva la señal del sensor al tablero.",
+    "como": "Se presiona el seguro y se jala del conector, nunca del cable.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es el enchufe que une el sensor con el bombillo del tablero.",
+    "falla": "Si está suelto o mojado de aceite, el bombillo puede no prender nunca y te quedas sin aviso.",
+    "reconoce": "Es un capuchón de caucho con un cable, en la punta del sensor."
+  },
+  "filtro-aceite": {
+    "nombre": "Filtro de aceite",
+    "funcion": "Atrapa carbón y virutas antes de que lleguen a las bancadas.",
+    "como": "Se afloja con llave de filtro y el nuevo se aprieta a mano con el caucho aceitado.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "El aceite entra por los huequitos del borde, cruza un papel doblado como un acordeón y sale limpio por el hueco del centro. En el papel se queda la mugre: hollín, arenilla y virutas.",
+    "falla": "Cuando se llena, el aceite pasa sin filtrar para que el motor no se quede seco. Por eso se cambia en cada cambio de aceite.",
+    "reconoce": "Es una lata redonda que se enrosca a mano. En la boca tiene un aro de caucho y huequitos alrededor.",
+    "fotos": ["filtro-aceite", "filtro-aceite-corte"]
+  },
+  "tapon": {
+    "nombre": "Tapón de drenaje",
+    "funcion": "Tornillo en lo más bajo del cárter para botar el aceite viejo. Sella con una arandela.",
+    "como": "Se afloja con copa. La arandela se cambia cada vez y se aprieta con torquímetro.",
+    "sinMotor": "Con el motor puesto, desde abajo.",
+    "explica": "Es el tornillo por donde se vacía el aceite viejo. Lleva una arandela blanda que se aplasta al apretar y tapa hasta el poro más pequeño.",
+    "falla": "Con la arandela vieja gotea. Si se aprieta de más, se daña la rosca del cárter, y ese sí es un arreglo caro.",
+    "reconoce": "Es el tornillo de cabeza grande que está en lo más bajo del motor.",
+    "fotos": ["tapon"]
+  },
+  "carter": {
+    "nombre": "Cárter",
+    "funcion": "Bandeja metálica que guarda el aceite debajo del motor.",
+    "como": "Se drena, se sueltan los pernos por etapas y se despega con espátula. En algunas versiones 4x4 hay que bajar el diferencial delantero o alzar un poco el motor de sus soportes.",
+    "sinMotor": "Con el motor puesto en la Luv 4x2 de este juego.",
+    "explica": "Es el balde del motor. Ahí cae el aceite que ya trabajó, se enfría un poco y la bomba lo vuelve a chupar.",
+    "falla": "Un golpe por debajo lo puede rajar. Si el golpe lo hunde hasta tapar el colador, el motor se queda sin aceite.",
+    "reconoce": "Es la bandeja de lámina que se ve al mirar el motor por debajo, con muchos tornillos en el borde.",
+    "fotos": ["carter"]
+  },
+  "empaque-carter": {
+    "nombre": "Empaque del cárter",
+    "funcion": "Sella la unión entre cárter y bloque. Con los años se endurece y rezuma.",
+    "como": "Se cambia siempre que se baja el cárter. Según la versión puede llevar silicona en vez de empaque, o los dos.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Dos metales atornillados nunca quedan perfectos: entre ellos queda un espacio muy fino. El empaque es blando, se aplasta y lo llena.",
+    "falla": "Con los años y el calor se pone duro y se cuartea. Primero suda aceite y después gotea.",
+    "reconoce": "Es una lámina delgada de corcho, caucho o papel, con la misma forma del borde.",
+    "fotos": ["empaque"]
+  },
+  "bloque": {
+    "nombre": "Bloque del motor",
+    "funcion": "El cuerpo del motor: aquí trabajan los cuatro pistones y el cigüeñal.",
+    "como": "Solo se saca con grúa cuando hay reparación general o daño interno.",
+    "sinMotor": "Para abrirlo del todo, sí se saca el motor.",
+    "explica": "Es el cuerpo del motor. Tiene cuatro huecos redondos, los cilindros, donde suben y bajan los pistones. Por dentro también tiene caminos para el aceite y para el refrigerante.",
+    "falla": "Casi nunca se daña solo. Lo puede rajar un recalentón, o echarle agua fría cuando está hirviendo.",
+    "reconoce": "Es la pieza más grande y pesada del motor, de hierro.",
+    "fotos": ["bloque", "motor"]
+  },
+  "culata": {
+    "nombre": "Culata",
+    "funcion": "Es la tapa de los cilindros. Ahí van las válvulas, los inyectores y los pasos del aire, del humo y del refrigerante.",
+    "como": "Se saca con el motor frío, aflojando sus tornillos por etapas y de afuera hacia el centro. Al armar lleva empaque nuevo y torque del manual.",
+    "sinMotor": "Se puede sacar con el motor puesto en el carro.",
+    "explica": "Es la tapa de los cilindros. Deja entrar el aire, deja salir el humo y aguanta el golpe de cada encendido. Entre ella y el bloque va un empaque que separa el aceite, el líquido y los gases.",
+    "falla": "Si el motor se recalienta, se tuerce y ese empaque se quema. Señales: humo blanco que no se quita, burbujas en el radiador o aceite color café con leche.",
+    "reconoce": "Va encima del bloque y debajo de la tapa de válvulas. A un lado llegan los tubos del aire y al otro salen los del escape.",
+    "fotos": ["culata"]
+  },
+  "tapa-valvulas": {
+    "nombre": "Tapa de válvulas",
+    "funcion": "Cubre los balancines y evita que el aceite salpique.",
+    "como": "Se sueltan sus tuercas y se levanta. Lleva su propio empaque.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Arriba del motor los balancines se mueven bañados en aceite. Esta tapa los cubre para que el aceite no salga volando.",
+    "falla": "Si su empaque se seca, el aceite baja por fuera y cae sobre el escape caliente. Se siente olor a quemado.",
+    "reconoce": "Es la tapa larga de encima del motor. En ella está la boca por donde se echa el aceite.",
+    "fotos": ["motor", "tapa-valvulas"]
+  },
+  "inyectores": {
+    "nombre": "Inyectores 2, 3 y 4",
+    "funcion": "Pulverizan el ACPM a alta presión dentro de cada cilindro. Un diésel no lleva bujías de chispa.",
+    "como": "Se sueltan los tubos de alta y salen por arriba. Se prueban en laboratorio diésel.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Son como la boquilla de un atomizador. La bomba les manda el ACPM con muchísima presión y ellos lo sueltan vuelto neblina. Esa neblina se prende sola con el aire caliente que hay adentro.",
+    "falla": "Si uno gotea, el motor tiembla, golpea y bota humo negro. ¡Ojo! Ese chorro atraviesa la piel: nunca se le pone la mano.",
+    "reconoce": "Son cuatro, uno por cilindro. A cada uno le llega un tubito de acero.",
+    "fotos": ["inyector", "inyector-corte"]
+  },
+  "bomba-inyeccion": {
+    "nombre": "Bomba de inyección",
+    "funcion": "Manda el ACPM a presión a cada inyector en el momento justo.",
+    "como": "Necesita puesta a punto. Es trabajo de laboratorio diésel.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es el corazón del motor diésel. La mueven los piñones del motor. Le sube la presión al ACPM y lo reparte: a cada cilindro le manda su parte en el momento justo. El acelerador le dice cuánto mandar.",
+    "falla": "Por dentro se engrasa con el mismo ACPM. Por eso el agua y la mugre la rayan. Se repara en un laboratorio diésel, no en la casa.",
+    "reconoce": "De un lado le salen cuatro tubitos de acero. Al otro tiene una palanca con resorte: la del acelerador.",
+    "fotos": ["bomba-inyeccion"]
+  },
+  "turbo": {
+    "nombre": "Turbo",
+    "funcion": "Los gases del escape giran una turbina y esa turbina sopla aire al motor. Su eje flota en aceite.",
+    "como": "Se sueltan mangueras, tubo de aceite y escape. Siempre en frío.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Son dos ruedas de aletas en el mismo eje. El humo del escape empuja una, y la otra gira con ella y le sopla aire al motor. Con más aire se quema más ACPM y hay más fuerza.",
+    "falla": "Gira muchísimo más rápido que el motor, y su eje flota en aceite. Si el aceite falta o está sucio, se daña muy rápido. Señales: silbido, humo azul y falta de fuerza.",
+    "reconoce": "Parece un caracol de metal, pegado al tubo por donde sale el humo.",
+    "fotos": ["turbo", "turbo-corte"]
+  },
+  "admision": {
+    "nombre": "Múltiple de admisión",
+    "funcion": "Reparte el aire a los cuatro cilindros.",
+    "como": "Se sueltan sus tuercas y la manguera de aire.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es un tubo que se abre en cuatro. Recibe el aire que sopla el turbo y le da su parte a cada cilindro.",
+    "falla": "Si se afloja, silba y se escapa el aire. Con los años se le pega hollín por dentro y pasa menos aire.",
+    "reconoce": "Son cuatro ramas de aluminio, del lado de los inyectores.",
+    "fotos": ["admision", "motor-aire"]
+  },
+  "ventilador": {
+    "nombre": "Ventilador",
+    "funcion": "Jala aire a través del radiador.",
+    "como": "Con la correa afuera, se sueltan sus tuercas.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Cuando el carro va rápido, el viento enfría el radiador. En un trancón no hay viento: ahí el ventilador jala el aire a la fuerza.",
+    "falla": "Con un aspa rajada vibra, y si se suelta rompe el radiador. Si no jala bien, el motor se calienta cuando vas despacio.",
+    "reconoce": "Son las aspas que van detrás del radiador. Nunca metas la mano con el motor prendido.",
+    "fotos": ["ventilador"]
+  },
+  "alternador": {
+    "nombre": "Alternador",
+    "funcion": "Carga la batería mientras el motor gira.",
+    "como": "Se suelta la batería, se quitan la correa y los cables, y salen sus pernos.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Adentro gira un imán eléctrico entre muchas vueltas de hilo de cobre, y así se produce corriente. Con ella trabajan las luces y se recarga la batería.",
+    "falla": "Si no carga, el carro vive de la batería hasta que se acaba. Señales: el bombillo de la batería prendido y luces cada vez más débiles.",
+    "reconoce": "Es redondo, de aluminio con ventanas, y por ellas se ve el cobre. Lo mueve la correa.",
+    "fotos": ["alternador", "alternador-corte"]
+  },
+  "radiador": {
+    "nombre": "Radiador",
+    "funcion": "Enfría el refrigerante con el aire que entra por la persiana.",
+    "como": "Se drena en frío y se sueltan mangueras y soportes.",
+    "sinMotor": "Con el motor puesto. Para sacar el motor sí hay que retirarlo.",
+    "explica": "El líquido caliente pasa por tubos muy delgados, llenos de laminitas. El aire que cruza se lleva el calor, como cuando soplas la sopa.",
+    "falla": "Por fuera lo tapan el barro y los insectos. Por dentro lo tapa el óxido. De las dos formas, el motor se calienta.",
+    "reconoce": "Es el panel grande de rejillas que va detrás de la persiana.",
+    "fotos": ["radiador", "refrigerante"]
+  },
+  "bateria": {
+    "nombre": "Batería",
+    "funcion": "Da la corriente para arrancar.",
+    "como": "Primero se suelta el borne negativo y se conecta de último.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Guarda corriente como un tanque guarda agua. Casi toda se gasta en mover el motor de arranque. Después el alternador la vuelve a llenar.",
+    "falla": "Con los años guarda menos. Señales: el motor gira lento, las luces bajan al dar arranque o solo suena un tac, tac.",
+    "reconoce": "Es una caja con dos bornes, uno con el signo + y otro con el −. Tiene ácido por dentro: no la voltees ni le acerques una llama.",
+    "fotos": ["bateria"]
+  },
+  "filtro-aire": {
+    "nombre": "Caja del filtro de aire",
+    "funcion": "Limpia el aire antes del turbo.",
+    "como": "Se abre la tapa y se saca el elemento. La caja se suelta de su soporte.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "El aire del camino trae polvo. Esta caja lo obliga a cruzar un papel que deja pasar el aire y se queda con el polvo.",
+    "falla": "Si la tapa queda mal cerrada, entra polvo y lija los cilindros y las aletas del turbo.",
+    "reconoce": "Es la caja negra y redonda, con tapa de ganchos. De ella sale un tubo grueso hacia el turbo.",
+    "fotos": ["motor-aire", "manguera-admision"]
+  },
+  "arranque": {
+    "nombre": "Motor de arranque",
+    "funcion": "Hace girar el volante para prender el motor.",
+    "como": "Con la batería desconectada, se suelta el cable y sus pernos en la campana de la caja.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es un motor eléctrico pequeño y muy fuerte. Al girar la llave saca un piñón, lo mete en los dientes del volante y le da las primeras vueltas al motor. Cuando prende, el piñón se devuelve.",
+    "falla": "Si suena un clic y no gira, le falta corriente o está quemado. Se le da por pocos segundos: si insistes, se recalienta.",
+    "reconoce": "Es un cilindro con otro más pequeño encima, donde el motor se une con la caja. Le llega el cable más grueso.",
+    "fotos": ["arranque"]
+  },
+  "esclavo": {
+    "nombre": "Cilindro esclavo del embrague",
+    "funcion": "Empuja la horquilla cuando pisas el embrague.",
+    "como": "Se suelta y se cuelga a un lado sin abrir la manguera, para no tener que purgar.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Al pisar el embrague empujas un líquido por un tubito. El esclavo recibe esa fuerza y mueve la horquilla que separa el motor de la caja.",
+    "falla": "Si pierde líquido, el pedal se va al fondo y los cambios no entran.",
+    "reconoce": "Es un cilindro pequeño, atornillado a un lado de la campana de la caja.",
+    "fotos": ["esclavo"]
+  },
+  "palanca": {
+    "nombre": "Palanca de cambios",
+    "funcion": "Mueve las horquillas dentro de la caja.",
+    "como": "Se quita la goma y se suelta desde la cabina.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Mueve unas horquillas que hay dentro de la caja. Cada una corre un piñón distinto.",
+    "falla": "Si tiene mucho juego, cuesta encontrar los cambios.",
+    "reconoce": "Es la que agarras para meter los cambios. Por debajo del piso entra en la caja."
+  },
+  "caja": {
+    "nombre": "Caja de cambios",
+    "funcion": "Multiplica la fuerza del motor. Tapa el embrague, el volante y el retén trasero.",
+    "como": "Se apoya en un gato de transmisión, se sueltan los pernos de la campana y se jala derecho hacia atrás.",
+    "sinMotor": "Con el motor puesto: la caja baja y el motor se queda.",
+    "explica": "Tiene piñones de varios tamaños. En primera el motor da muchas vueltas y la rueda pocas: hay fuerza para subir. En los cambios altos es al contrario: hay velocidad.",
+    "falla": "Si rasca al meter un cambio, pueden ser el embrague o los piñones. Trabaja con su propio aceite, que no es el del motor.",
+    "reconoce": "Va pegada por detrás del motor. La parte ancha, la que se une al motor, se llama campana.",
+    "fotos": ["caja", "caja-campana"]
+  },
+  "soporte-caja": {
+    "nombre": "Soporte trasero de la caja",
+    "funcion": "Travesaño que carga la cola de la caja.",
+    "como": "Se quita solo cuando el gato ya sostiene la caja.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "La caja se apoya adelante en el motor y atrás en este travesaño. Un caucho en el medio se traga la vibración.",
+    "falla": "Con el caucho roto la caja brinca y se oye un golpe al acelerar.",
+    "reconoce": "Es la viga que cruza por debajo de la caja, de lado a lado."
+  },
+  "cardan": {
+    "nombre": "Cardán",
+    "funcion": "Eje que lleva el giro de la caja al diferencial trasero.",
+    "como": "Se marcan las bridas antes de soltarlo, para volver a montarlo igual y que no vibre.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Lleva el giro desde la caja hasta las ruedas de atrás. En cada punta tiene una cruceta: una unión que le deja doblarse cuando las ruedas suben y bajan.",
+    "falla": "Una cruceta gastada suena clac al arrancar y hace vibrar el carro.",
+    "reconoce": "Es el tubo largo que va por debajo, de la caja al diferencial.",
+    "fotos": ["cardan"]
+  },
+  "embrague": {
+    "nombre": "Prensa y disco de embrague",
+    "funcion": "Conectan y desconectan el motor de la caja.",
+    "como": "Se aflojan los pernos en cruz, poco a poco. El disco se monta con centrador.",
+    "sinMotor": "Con el motor puesto y la caja abajo.",
+    "explica": "Un disco queda prensado contra el volante y así el motor mueve la caja. Al pisar el pedal se suelta, y mientras tanto metes el cambio.",
+    "falla": "Cuando el forro se acaba, el motor se acelera pero el carro no coge fuerza. También huele a quemado.",
+    "reconoce": "El disco tiene forro café por los dos lados y resortes en el centro. La prensa es la tapa de metal con lengüetas.",
+    "fotos": ["embrague", "embrague-disco", "embrague-prensa"]
+  },
+  "volante": {
+    "nombre": "Volante del motor",
+    "funcion": "Rueda pesada que suaviza el giro y recibe al arranque y al embrague.",
+    "como": "Se marca la posición, se traba y se sueltan los pernos en cruz. Pesa bastante: agárralo con las dos manos.",
+    "sinMotor": "Con el motor puesto y la caja abajo.",
+    "explica": "Cada cilindro empuja y después descansa. El volante es tan pesado que sigue girando entre empujón y empujón, y así el motor trabaja parejo. En sus dientes entra el piñón del arranque.",
+    "falla": "Con dientes gastados, el arranque chilla y no engancha. Con la cara rayada, el embrague patina o tiembla.",
+    "reconoce": "Es un disco grande de hierro con dientes en todo el borde.",
+    "fotos": ["volante"]
+  },
+  "reten": {
+    "nombre": "Retén trasero del cigüeñal",
+    "funcion": "Aro de caucho que no deja salir el aceite por donde el cigüeñal sale hacia la caja.",
+    "como": "Se saca con extractor sin rayar el cigüeñal. El nuevo entra con el labio aceitado y con instalador, bien parejo.",
+    "sinMotor": "No hay que sacar el motor. Hay que bajar caja, embrague y volante.",
+    "explica": "El cigüeñal sale del motor girando, y por ese hueco se querría salir el aceite. El retén es un aro de caucho con un labio que abraza el eje. Un resortico lo mantiene apretado.",
+    "falla": "Cuando el labio se endurece, el aceite sale por debajo de la campana y puede mojar el embrague.",
+    "reconoce": "Es un aro de caucho café o negro, con un resorte muy delgado por dentro.",
+    "fotos": ["reten"]
+  },
+  "tablero": {
+    "nombre": "Puesto del conductor",
+    "funcion": "Desde aquí se prende el motor y se miran los bombillos.",
+    "como": "Neutro y freno de mano antes de dar arranque.",
+    "sinMotor": "",
+    "explica": "Al girar la llave, antes de dar arranque, prenden todos los avisos: así sabes que ninguno está fundido. Cuando el motor prende, se deben apagar en pocos segundos.",
+    "falla": "Uno rojo quiere decir: para ya. Uno amarillo quiere decir: revisa pronto.",
+    "reconoce": "Los que más cuidan el motor son tres: la aceitera, el termómetro y la batería."
+  },
+  "elevador": {
+    "nombre": "Elevador de dos columnas",
+    "funcion": "Sube la camioneta para trabajar por debajo.",
+    "como": "Brazos en los puntos de apoyo del chasís y seguros puestos. Nadie debajo mientras se mueve.",
+    "sinMotor": "",
+    "explica": "Cuatro brazos levantan el carro por el chasís. Unos seguros de acero lo sostienen aunque falle el motor del elevador.",
+    "falla": "Si los brazos quedan mal puestos, el carro se cae. Se sube un poco, se empuja con la mano para probar y después sí se sube del todo.",
+    "reconoce": "Son dos columnas con brazos que giran."
+  },
+  "bandeja": {
+    "nombre": "Bandeja recolectora",
+    "funcion": "Recibe el aceite o el refrigerante usado. Nunca se mezclan.",
+    "como": "Se pone debajo antes de abrir.",
+    "sinMotor": "",
+    "explica": "Recibe los líquidos usados para llevarlos a reciclar. Un poquito de aceite en una quebrada daña muchísima agua.",
+    "falla": "Si revuelves aceite con refrigerante, ya nadie los puede reciclar.",
+    "reconoce": "Es un balde ancho y bajito, con ruedas."
+  },
+  "gato": {
+    "nombre": "Gato de transmisión",
+    "funcion": "Sostiene la caja mientras se suelta y se baja.",
+    "como": "Se centra bajo la caja y se amarra. Nunca se baja una caja a pulso.",
+    "sinMotor": "",
+    "explica": "La caja pesa demasiado para bajarla a mano. El gato la sostiene mientras se sueltan los tornillos y la baja despacio y derecha.",
+    "falla": "Si la caja queda colgada, dobla el disco del embrague.",
+    "reconoce": "Es una columna con ruedas y una cuna arriba."
+  },
+  "balancines": {
+    "nombre": "Balancines y válvulas",
+    "funcion": "Los balancines empujan las válvulas para que entre aire y salga humo.",
+    "como": "Se llega quitando la tapa de válvulas. La luz se ajusta con galga.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Son como un sube y baja. El árbol de levas empuja un lado y el otro lado abre la válvula. Después un resorte la cierra.",
+    "falla": "Con mucha luz suenan tic, tic, tic y las válvulas abren menos. Sin luz, las válvulas no cierran bien y se queman.",
+    "reconoce": "Son ocho bracitos en fila sobre un eje. Se ven al quitar la tapa de válvulas.",
+    "fotos": ["balancines", "galga", "valvula", "levas"]
+  },
+  "empaque-tapa": {
+    "nombre": "Empaque de la tapa de válvulas",
+    "funcion": "Sella la tapa con la culata.",
+    "como": "Se cambia cada vez que se quita la tapa.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es un cordón de caucho con la forma de la tapa. Al apretarla se aplasta y no deja salir el aceite.",
+    "falla": "Si se aprieta de más, se muerde y se sale. Si está viejo, suda aceite.",
+    "reconoce": "Es un aro largo de caucho que entra en una ranura de la tapa.",
+    "fotos": ["empaque", "tapa-valvulas"]
+  },
+  "colador": {
+    "nombre": "Colador de la bomba de aceite",
+    "funcion": "Malla que no deja pasar mugre gruesa a la bomba.",
+    "como": "Se baja el cárter y se sueltan sus pernos.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es la boca por donde la bomba chupa el aceite. Tiene una malla que detiene los pedazos grandes. Lo más fino lo detiene el filtro.",
+    "falla": "Si el lodo la tapa, hay aceite en el cárter pero no sube. Prende el aviso rojo y el motor golpea.",
+    "reconoce": "Es un tubo con una malla redonda en la punta. Solo se ve al quitar el cárter."
+  },
+  "termostato": {
+    "nombre": "Termostato",
+    "funcion": "Abre el paso al radiador cuando el motor llega a su temperatura.",
+    "como": "Se drena un poco, se suelta la manguera y la tapa.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es una puerta que se abre sola con el calor. Tiene una cera que al calentarse se hincha y empuja. Con el motor frío está cerrada, para que caliente rápido. Ya caliente, se abre y deja pasar el líquido al radiador.",
+    "falla": "Si se queda cerrada, el motor se recalienta. Si se queda abierta, trabaja frío y gasta más.",
+    "reconoce": "Es pequeño, de metal, con un plato redondo y un resorte. Trae marcada la temperatura en que abre.",
+    "fotos": ["termostato"]
+  },
+  "caja-termostato": {
+    "nombre": "Tapa del termostato",
+    "funcion": "Cubre el termostato y recibe la manguera superior.",
+    "como": "Dos pernos pequeños. Lleva empaque nuevo.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es la casita del termostato. De ahí sale el líquido caliente hacia el radiador.",
+    "falla": "Si su empaque queda mal, gotea y moja la correa.",
+    "reconoce": "Es un codo de aluminio adelante del motor, donde termina la manguera de arriba.",
+    "fotos": ["caja-termostato", "manguera-superior"]
+  },
+  "bomba-agua": {
+    "nombre": "Bomba de agua",
+    "funcion": "Hace circular el refrigerante. La mueve la correa.",
+    "como": "Sale por delante, después de correa, ventilador y polea.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Por dentro tiene una rueda con aletas que empuja el líquido. La mueve la correa: si el motor gira, la bomba gira.",
+    "falla": "Cuando se gasta el sello, el líquido sale por un huequito hecho para avisar. Si el eje baila o chilla, se acabó el rodamiento.",
+    "reconoce": "Va adelante del motor, detrás del ventilador. Le llega la manguera de abajo.",
+    "fotos": ["bomba-agua"]
+  },
+  "polea-ventilador": {
+    "nombre": "Polea de la bomba y el ventilador",
+    "funcion": "Recibe la fuerza de la correa.",
+    "como": "Sale apenas se quita el ventilador.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es la rueda con canal donde entra la correa. En ella van atornilladas las aspas, y por el centro mueve la bomba de agua.",
+    "falla": "Si está torcida, la correa se gasta por un solo lado.",
+    "reconoce": "Es la rueda que queda justo detrás de las aspas.",
+    "fotos": ["ventilador", "correa"]
+  },
+  "correa": {
+    "nombre": "Correa de accesorios",
+    "funcion": "Lleva el giro del cigüeñal a la bomba de agua, el ventilador y el alternador.",
+    "como": "Se afloja el alternador y sale por las aspas.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es una banda de caucho con hilos muy fuertes por dentro. Entra en el canal de las poleas y se agarra por los lados, no por el fondo.",
+    "falla": "Floja, chilla y patina. Vieja, se cuartea y se revienta: se calienta el motor y deja de cargar la batería, todo al mismo tiempo.",
+    "reconoce": "Es negra y tiene forma de cuña. Pasa por tres poleas al frente del motor.",
+    "fotos": ["correa", "correa-puesta"]
+  },
+  "cable-alternador": {
+    "nombre": "Cables del alternador",
+    "funcion": "Llevan la carga a la batería.",
+    "como": "Con el borne negativo suelto.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "El cable grueso lleva la corriente a la batería. Los delgados le dicen al alternador cuánto cargar y prenden el aviso del tablero.",
+    "falla": "Con un cable flojo, el alternador puede estar bueno y no cargar. Se revisa antes de comprar uno nuevo.",
+    "reconoce": "Llegan por detrás del alternador, con una tuerca y un conector."
+  },
+  "tapa-radiador": {
+    "nombre": "Tapa del radiador",
+    "funcion": "Mantiene la presión para que el líquido no hierva.",
+    "como": "Solo en frío: en caliente el chorro quema.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es una válvula con resorte. Guarda la presión, y con presión el agua hierve a más temperatura. Cuando sobra, deja pasar líquido al depósito. Al enfriar, lo deja volver.",
+    "falla": "Si el resorte o el caucho ya no sirven, el líquido hierve y se pierde de a poquitos, sin que se vea una fuga.",
+    "reconoce": "Por debajo tiene un caucho y un resorte. Nunca se destapa en caliente: el vapor quema.",
+    "fotos": ["tapa-radiador-isuzu", "tapa-radiador", "refrigerante"]
+  },
+  "deposito": {
+    "nombre": "Depósito de refrigerante",
+    "funcion": "Recibe el líquido que se expande y lo devuelve al enfriar.",
+    "como": "Aquí se mira el nivel sin destapar el radiador.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Cuando el líquido se calienta crece, y necesita un lugar para irse. Al enfriar, el radiador lo vuelve a chupar.",
+    "falla": "Si el nivel baja y baja, hay una fuga en otra parte. Si el líquido se ve café, tiene óxido o aceite.",
+    "reconoce": "Es un tarro de plástico blanco con dos rayas: MIN y MAX.",
+    "fotos": ["deposito"]
+  },
+  "manguera-superior": {
+    "nombre": "Manguera superior",
+    "funcion": "Lleva el líquido caliente del motor al radiador.",
+    "como": "Se drena y se aflojan las abrazaderas, en frío.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Lleva el líquido más caliente, del motor al radiador. Es de caucho con tela por dentro, para aguantar el calor y la presión.",
+    "falla": "Vieja se pone dura y se raja, casi siempre cerca de las abrazaderas. Si está blanda como un chicle, la dañó el aceite.",
+    "reconoce": "Es la manguera gruesa de arriba. Se aprieta con la mano y en frío: debe sentirse firme y volver a su forma.",
+    "fotos": ["manguera-superior", "abrazadera"]
+  },
+  "manguera-inferior": {
+    "nombre": "Manguera inferior",
+    "funcion": "Devuelve el líquido ya frío a la bomba de agua.",
+    "como": "Se drena y se aflojan las abrazaderas, en frío.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Devuelve el líquido ya enfriado a la bomba de agua.",
+    "falla": "La bomba chupa por ella: si está muy blanda, se aplasta y corta el paso.",
+    "reconoce": "Es la gruesa de abajo. Si el motor ya está caliente y ella sigue fría, el líquido no está circulando.",
+    "fotos": ["abrazadera", "manguera-superior"]
+  },
+  "borne-negativo": {
+    "nombre": "Borne negativo",
+    "funcion": "Une la batería con el chasís.",
+    "como": "Se suelta de primero y se conecta de último.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "La corriente sale por el positivo y vuelve por el negativo, a través de la lata del carro. Sin esa vuelta, nada prende.",
+    "falla": "Flojo o sulfatado, el carro parece sin batería. Se suelta primero y se pone de último, para no hacer un corto con la llave.",
+    "reconoce": "Es el del signo −. Su cable va a la lata del carro.",
+    "fotos": ["bornes", "bateria"]
+  },
+  "borne-positivo": {
+    "nombre": "Borne positivo",
+    "funcion": "Lleva la corriente al arranque y al tablero.",
+    "como": "Se suelta después del negativo.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Por aquí sale la corriente del carro, sobre todo la que pide el arranque.",
+    "falla": "Con costra blanca o verde la corriente no pasa bien. Se cepilla hasta ver el metal brillante.",
+    "reconoce": "Es el del signo +, casi siempre con capuchón rojo.",
+    "fotos": ["bornes", "bateria"]
+  },
+  "bomba-cebado": {
+    "nombre": "Bomba de cebado",
+    "funcion": "Va sobre el filtro de ACPM. Con ella se saca el aire a mano.",
+    "como": "Se afloja el tornillo de purga y se bombea.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es una bombita de mano. Al cambiar el filtro entra aire, y el aire se aplasta en vez de empujar. Con ella se manda ACPM hasta que no salgan burbujas.",
+    "falla": "Si se siente blanda, hay aire. Si se hunde y no sube, el filtro o la manguera están tapados.",
+    "reconoce": "Es la perilla que va encima del filtro de ACPM.",
+    "fotos": ["bomba-cebado"]
+  },
+  "filtro-combustible": {
+    "nombre": "Filtro de ACPM",
+    "funcion": "Atrapa la mugre antes de la bomba de inyección.",
+    "como": "Se afloja con llave de filtro. El nuevo se llena y se aprieta a mano.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "La bomba y los inyectores tienen partes que encajan con muchísima precisión, y la mugre más fina las raya. Este filtro la detiene.",
+    "falla": "Tapado, el motor trabaja bien en mínima y se queda sin fuerza al acelerar o en subida.",
+    "reconoce": "Es una lata parecida a la del filtro de aceite, pero le llegan mangueras de ACPM.",
+    "fotos": ["filtro-combustible", "bomba-cebado", "filtro-acpm-corte"]
+  },
+  "separador": {
+    "nombre": "Separador de agua",
+    "funcion": "El agua pesa más y se queda en el fondo del vaso.",
+    "como": "Se afloja el tapón de abajo hasta que salga ACPM limpio. No todas las versiones lo traen aparte.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "El agua pesa más que el ACPM y se va al fondo del vaso. Un aro rojo flota sobre el agua y muestra cuánta hay.",
+    "falla": "Si el agua pasa, oxida la bomba y los inyectores. Cuando el aro llega a la raya, se drena por el tapón de abajo.",
+    "reconoce": "Es un vaso transparente con un tapón en el fondo.",
+    "fotos": ["separador"]
+  },
+  "manguera-acpm": {
+    "nombre": "Manguera de entrada de ACPM",
+    "funcion": "Trae el ACPM desde el tanque. Si se raja, chupa aire.",
+    "como": "Se afloja la abrazadera y se tapa la punta.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Por ella la bomba chupa el ACPM desde el tanque, como con un pitillo.",
+    "falla": "Un pitillo rajado chupa aire, y aquí pasa igual. A veces ni gotea, pero el motor se apaga o cuesta prenderlo.",
+    "reconoce": "Es una manguera delgada de caucho que llega al separador.",
+    "fotos": ["abrazadera"]
+  },
+  "inyector": {
+    "nombre": "Inyector del cilindro 1",
+    "funcion": "Rocía el ACPM finito dentro del cilindro.",
+    "como": "Se quitan tubo de alta y retorno. Sale con su arandela.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es como la boquilla de un atomizador. Una aguja con resorte lo mantiene cerrado. Cuando la presión alcanza, la aguja se levanta y el ACPM sale por unos huequitos diminutos, vuelto neblina.",
+    "falla": "Si gotea en vez de rociar, el ACPM se quema mal: el motor cascabelea, tiembla y bota humo negro. Su arandela de cobre se cambia siempre que se saca.",
+    "reconoce": "Es un cuerpo de acero con la punta muy delgada. Lo aprieta una brida con dos tuercas.",
+    "fotos": ["inyector", "inyector-corte"]
+  },
+  "tubo-alta": {
+    "nombre": "Tubo de alta presión",
+    "funcion": "Lleva el ACPM de la bomba al inyector 1.",
+    "como": "Se aflojan sus dos puntas. No se dobla.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Lleva el ACPM de la bomba al inyector. Es de acero y con paredes gruesas, porque aguanta muchísima presión.",
+    "falla": "Si se raja o queda flojo, sale un chorro casi invisible que atraviesa la piel. Las fugas se buscan con un cartón, nunca con la mano.",
+    "reconoce": "Son los tubitos de acero doblados que salen de la bomba de inyección.",
+    "fotos": ["bomba-inyeccion"]
+  },
+  "retorno": {
+    "nombre": "Manguera de retorno",
+    "funcion": "Devuelve al tanque el ACPM que sobra.",
+    "como": "Sale con la mano.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Al inyector siempre le llega un poquito más de lo que rocía. Lo que sobra lo engrasa, lo enfría y se devuelve al tanque.",
+    "falla": "Si se raja, gotea ACPM sobre el motor caliente. Eso se arregla de una vez: es un riesgo de incendio.",
+    "reconoce": "Es la manguerita delgada que une los cuatro inyectores por encima."
+  },
+  "calentadores": {
+    "nombre": "Calentadores",
+    "funcion": "Calientan cada cilindro antes de arrancar en frío.",
+    "como": "Se quita la barra y se aflojan con copa larga.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Un diésel no tiene chispa: el ACPM se prende con el calor del aire apretado. Con el motor frío falta calor. Los calentadores ponen roja la punta unos segundos y ayudan.",
+    "falla": "Con varios quemados cuesta prender en frío y sale humo blanco. Ya caliente, el motor trabaja normal.",
+    "reconoce": "Son cuatro varillitas enroscadas en la culata, unidas por una barra de metal. ¡No son bujías!",
+    "fotos": ["calentadores", "calentador-rojo"]
+  },
+  "barra-calentadores": {
+    "nombre": "Barra de los calentadores",
+    "funcion": "Reparte la corriente a los cuatro.",
+    "como": "Con el borne negativo suelto.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Une los cuatro calentadores y les reparte la corriente.",
+    "falla": "Si se afloja una tuerca, ese calentador no calienta.",
+    "reconoce": "Es una tira de metal con cuatro tuercas.",
+    "fotos": ["barra-calentadores"]
+  },
+  "multiple-escape": {
+    "nombre": "Múltiple de escape",
+    "funcion": "Junta los gases de los cuatro cilindros y los lleva al turbo.",
+    "como": "Sale con el turbo afuera, en frío.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Recoge el humo de los cuatro cilindros y lo lleva todo junto al turbo.",
+    "falla": "Si se raja o se quema su empaque, suena como un soplido y el turbo pierde fuerza. Quema aunque el motor lleve rato apagado.",
+    "reconoce": "Es de hierro color óxido, con cuatro patas pegadas a la culata.",
+    "fotos": ["multiple-escape"]
+  },
+  "tubo-aceite-turbo": {
+    "nombre": "Tubo de aceite del turbo",
+    "funcion": "Lubrica y enfría el eje del turbo.",
+    "como": "Se sueltan sus dos puntas.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Le lleva aceite con presión al eje del turbo, que gira flotando en ese aceite.",
+    "falla": "Si se tapa, el turbo se daña muy rápido. Después de exigir el motor, déjalo un rato en mínima antes de apagarlo.",
+    "reconoce": "Es un tubo delgado de metal que llega por encima del turbo."
+  },
+  "bajante": {
+    "nombre": "Tubo de escape",
+    "funcion": "Lleva los gases del turbo hacia atrás.",
+    "como": "Se suelta la brida, en frío.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Lleva el humo desde el turbo hacia atrás, lejos de la gente.",
+    "falla": "Roto, el humo puede entrar a la cabina, y ese humo es venenoso. Nunca prendas el motor en un lugar cerrado.",
+    "reconoce": "Es el tubo grueso de color óxido que baja del turbo."
+  },
+  "manguera-presion": {
+    "nombre": "Manguera de presión",
+    "funcion": "Lleva el aire que sopla el turbo hasta el motor. Es la del letrero DIESEL TURBO.",
+    "como": "Se aflojan sus abrazaderas y sale por arriba.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Lleva al motor el aire que sopla el turbo. Ese aire va apretado y empuja la manguera desde adentro.",
+    "falla": "Si se raja, el aire se escapa: se oye un soplido al acelerar, falta fuerza y sale humo negro.",
+    "reconoce": "Es la manguera gruesa que cruza por encima del motor. Es la del letrero DIESEL TURBO.",
+    "fotos": ["manguera-presion", "abrazadera"]
+  },
+  "manguera-admision": {
+    "nombre": "Manguera de entrada de aire",
+    "funcion": "Une el filtro de aire con el turbo.",
+    "como": "Se aflojan dos abrazaderas y se tapa la boca del turbo.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Lleva el aire limpio del filtro al turbo. Por aquí el turbo chupa.",
+    "falla": "Una rajadura deja entrar polvo sin filtrar, y ese polvo se come las aletas del turbo.",
+    "reconoce": "Es la manguera gruesa con dobleces, como un acordeón.",
+    "fotos": ["manguera-admision", "motor-aire"]
+  },
+  "manguera-compensador": {
+    "nombre": "Manguera del compensador",
+    "funcion": "Le avisa a la bomba de inyección cuánto sopla el turbo.",
+    "como": "Sale con la mano. No todas las versiones la llevan.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Le cuenta a la bomba de inyección cuánto está soplando el turbo. Con más aire, la bomba manda más ACPM.",
+    "falla": "Si se rompe o se suelta, la bomba no se entera y el carro queda sin fuerza, aunque el turbo esté bueno.",
+    "reconoce": "Es una manguerita delgada que llega a la tapa redonda de encima de la bomba de inyección."
+  },
+  "elemento-aire": {
+    "nombre": "Elemento del filtro de aire",
+    "funcion": "El papel que atrapa el polvo.",
+    "como": "Se abre la tapa y sale derecho.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Es papel doblado muchas veces. Así cabe mucho papel en poco espacio y se demora más en taparse.",
+    "falla": "Cuando se tapa, al motor le falta aire: pierde fuerza, gasta más y bota humo negro.",
+    "reconoce": "Nuevo es claro y parejo. Ponlo contra la luz: si no pasa, toca cambiarlo.",
+    "fotos": ["elemento-aire"]
+  },
+  "tapa-filtro-aire": {
+    "nombre": "Tapa y codo del filtro de aire",
+    "funcion": "Cierra la caja del filtro y lleva el aire limpio hacia la manguera.",
+    "como": "Se afloja la abrazadera del codo y se abren los ganchos de alambre.",
+    "sinMotor": "Con el motor puesto.",
+    "explica": "Cierra la caja del filtro y lleva el aire limpio a la manguera.",
+    "falla": "Si queda mal sentada, el polvo entra por el borde.",
+    "reconoce": "Es la tapa negra con ganchos y un codo.",
+    "fotos": ["motor-aire"]
+  },
+  "rueda": {
+    "nombre": "Rueda trasera derecha",
+    "funcion": "Apoya y mueve la camioneta.",
+    "como": "Tuercas flojas en el piso, se levanta, y sale.",
+    "sinMotor": "",
+    "explica": "Todo el carro se apoya en cuatro pedacitos de caucho, cada uno del tamaño de una mano. El aire de adentro es el que carga el peso.",
+    "falla": "Con poco aire se calienta y se puede reventar. Con mucho, agarra menos. Las tuercas se aprietan en cruz para que el rin quede parejo.",
+    "reconoce": "Mira la medida en el costado. El dibujo no debe estar liso.",
+    "fotos": ["llanta-baja"]
+  },
+  "llanta-repuesto": {
+    "nombre": "Llanta de repuesto",
+    "funcion": "Viaja debajo del platón. Revísale el aire antes de cada viaje.",
+    "como": "Se baja desde atrás.",
+    "sinMotor": "",
+    "explica": "Es la que salva el viaje. Aunque no se use, pierde aire con el tiempo.",
+    "falla": "Lo peor es encontrarla desinflada en plena carretera. Mídele el aire cuando midas las otras.",
+    "reconoce": "En la LUV va debajo del platón."
+  },
+  "boca-tanque": {
+    "nombre": "Boca del tanque",
+    "funcion": "Por aquí se echa el ACPM.",
+    "como": "Se destapa con el motor apagado y sin llamas cerca.",
+    "sinMotor": "",
+    "explica": "La tapa deja entrar aire a medida que el ACPM se gasta. Si no entrara, el tanque quedaría chupado.",
+    "falla": "Si la tapa no respira, el motor se apaga después de un rato. Nunca le eches gasolina: daña la bomba de inyección.",
+    "reconoce": "Está en el costado, detrás de una tapita. Fíjate que diga DIESEL o ACPM."
+  },
+  "escape": {
+    "nombre": "Punta del escape",
+    "funcion": "El color del humo cuenta cómo está el motor.",
+    "como": "Está caliente: no la toques sin guante.",
+    "sinMotor": "",
+    "explica": "El color del humo cuenta lo que pasa adentro. Casi transparente: bien. Negro: sobra ACPM o falta aire. Azul: se está quemando aceite. Blanco: ACPM sin quemar o agua.",
+    "falla": "Un poco de humo al arrancar en frío es normal. Si no se quita, hay algo por revisar.",
+    "reconoce": "Es la punta del tubo, atrás. ¡Quema!"
+  },
+  "triangulos": {
+    "nombre": "Triángulos",
+    "funcion": "Avisan a los demás que hay un carro varado.",
+    "como": "Uno adelante y otro atrás.",
+    "sinMotor": "",
+    "explica": "A 80 kilómetros por hora, un carro avanza unos 22 metros en cada segundo. Los triángulos le dan tiempo al que viene.",
+    "falla": "Sin señal, el peligro más grande no es la varada: es que te choquen.",
+    "reconoce": "Son rojos, brillan con las luces de los carros y se paran solos."
+  },
+  "gato-botella": {
+    "nombre": "Gato de botella",
+    "funcion": "Levanta la camioneta para cambiar una rueda.",
+    "como": "Bajo el eje, en piso firme. Solo levanta: no sostiene.",
+    "sinMotor": "",
+    "explica": "Por dentro tiene aceite. Con la palanca empujas un poquito muchas veces, y el aceite convierte eso en muchísima fuerza.",
+    "falla": "Se puede bajar solo. Nunca te metas debajo de un carro sostenido solo por un gato.",
+    "reconoce": "Parece una botella gorda de metal. Se para en piso firme.",
+    "fotos": ["gato-botella"]
+  },
+  "bateria-auxiliar": {
+    "nombre": "Batería auxiliar",
+    "funcion": "Da la corriente que le falta a la tuya.",
+    "como": "Del mismo voltaje.",
+    "sinMotor": "",
+    "explica": "Es otra batería cargada que le presta corriente a la tuya por un momento.",
+    "falla": "Conectada al revés, daña el alternador y los aparatos. El rojo une los positivos. El negro va a un hierro del motor, lejos de la batería.",
+    "reconoce": "Debe ser de 12 voltios, igual que la tuya.",
+    "fotos": ["bateria-auxiliar"]
+  },
+  "triangulos-puestos": {"nombre": "Triángulos", "funcion": "", "como": "", "sinMotor": ""},
+  "cunas-puestas": {"nombre": "Cuñas", "funcion": "", "como": "", "sinMotor": ""},
+  "cable-rojo": {"nombre": "Cable rojo", "funcion": "", "como": "", "sinMotor": "", "fotos": ["bateria-auxiliar"]},
+  "cable-negro": {"nombre": "Cable negro", "funcion": "", "como": "", "sinMotor": "", "fotos": ["bateria-auxiliar"]}
+}

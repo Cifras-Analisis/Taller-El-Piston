@@ -1,0 +1,10 @@
+# Se vuelve a crear con npm install
+node_modules
+# Se vuelve a crear con npm run build
+dist
+# El juego armado va en Releases, no entre los archivos
+*.exe
+# Canciones: su licencia no deja repartirlas sueltas. De dónde bajarlas: README, Música
+*.mp3
+# Ajustes de las herramientas de este PC
+.claude

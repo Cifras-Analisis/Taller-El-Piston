@@ -1,0 +1,762 @@
+{
+  "id": "carretera",
+  "orden": 3,
+  "titulo": "Varados en carretera",
+  "subtitulo": "Llanta, calor, batería, ACPM y correa",
+  "sistema": null,
+  "escenario": "carretera",
+  "vehiculo": "Chevrolet Luv 2002 4x2 · Isuzu 4JB1T diésel turbo 2.8 L",
+  "pregunta": "¿Por qué se varó?",
+  "objetivo": "Señaliza y averigua por qué se varó",
+  "hipotesis": {
+    "llanta": {"nombre": "Llanta pinchada", "pista": "La camioneta se ladea y la rueda queda en el rin."},
+    "manguera": {"nombre": "Manguera del radiador rota", "pista": "Vapor, charco verde y aguja en rojo."},
+    "correa": {"nombre": "Correa reventada", "pista": "Prende el bombillo de batería y se recalienta al mismo tiempo."},
+    "bateria": {"nombre": "Batería descargada", "pista": "Gira lento o solo suena un clic."},
+    "acpm": {"nombre": "Se acabó el ACPM", "pista": "Se apagó sola y gira bien, pero no prende."}
+  },
+  "inspeccion": {
+    "obligatorias": ["senalizar", "ver-tablero"],
+    "minimo": 5,
+    "puntos": [
+      {
+        "id": "senalizar",
+        "pieza": "triangulos",
+        "accion": "Poner los triángulos en la vía",
+        "anim": "triangulos",
+        "texto": "Triángulos puestos adelante y atrás, bien separados del carro. La distancia que exige la norma: verificar en el Código Nacional de Tránsito.",
+        "significa": "Ahora los demás te ven con tiempo. Eso va antes que cualquier arreglo."
+      },
+      {
+        "id": "ver-tablero",
+        "pieza": "tablero",
+        "accion": "Dar arranque y mirar el tablero",
+        "requiere": ["senalizar"],
+        "sinRequisito": "Primero hazte ver: pon los triángulos. Estás al lado de la vía.",
+        "anim": "encender",
+        "texto": "Prende normal y los bombillos se apagan.",
+        "significa": "La batería tiene fuerza y el motor trabaja. El problema no es eléctrico ni de combustible."
+      },
+      {
+        "id": "ver-llanta",
+        "pieza": "rueda",
+        "accion": "Mirar la llanta trasera derecha",
+        "requiere": ["senalizar"],
+        "sinRequisito": "Primero hazte ver: pon los triángulos.",
+        "texto": "La llanta tiene aire y no tiene cortes.",
+        "significa": "La llanta está sana y puede rodar. Queda descartada."
+      },
+      {
+        "id": "ver-deposito",
+        "pieza": "deposito",
+        "accion": "Mirar el nivel de refrigerante",
+        "requiere": ["senalizar"],
+        "sinRequisito": "Primero hazte ver: pon los triángulos.",
+        "texto": "El depósito está entre las marcas. No hay vapor.",
+        "medida": "refrigerante",
+        "lee": 0.6,
+        "es": "bien",
+        "significa": "El motor tiene con qué enfriarse. No le falta líquido."
+      },
+      {
+        "id": "ver-correa",
+        "pieza": "polea-ventilador",
+        "accion": "Mirar la correa",
+        "requiere": ["senalizar"],
+        "sinRequisito": "Primero hazte ver: pon los triángulos.",
+        "texto": "La correa está puesta y templada.",
+        "significa": "La correa sí está moviendo la bomba de agua, el ventilador y el alternador. Queda descartada."
+      },
+      {
+        "id": "ver-bateria",
+        "pieza": "bateria",
+        "accion": "Mirar los bornes y probar luces y pito",
+        "gesto": {
+          "tipo": "tocar",
+          "titulo": "Mueve cada borne con la mano",
+          "puntos": [[0.4, 0.976, 0.53, "Borne negativo"], [0.6, 0.976, 0.53, "Borne positivo"]],
+          "sonido": "toc",
+          "alFinal": "pito"
+        },
+        "requiere": ["senalizar"],
+        "sinRequisito": "Primero hazte ver: pon los triángulos.",
+        "texto": "Los bornes están firmes, las luces alumbran fuerte y el pito suena: hay carga.",
+        "significa": "La batería tiene carga y los cables hacen buen contacto. Queda descartada."
+      },
+      {
+        "id": "ver-acpm",
+        "pieza": "boca-tanque",
+        "accion": "Destapar y mirar si hay ACPM",
+        "herramienta": "linterna",
+        "requiere": ["senalizar"],
+        "sinRequisito": "Primero hazte ver: pon los triángulos.",
+        "texto": "Se ve ACPM en el tanque.",
+        "medida": "acpm",
+        "lee": 0.6,
+        "es": "bien",
+        "significa": "El motor tiene con qué trabajar. No se varó por falta de ACPM."
+      }
+    ]
+  },
+  "prueba": {
+    "titulo": "Prueba final",
+    "pasos": [
+      {
+        "id": "prueba-encender",
+        "pieza": "tablero",
+        "accion": "Prender el motor",
+        "anim": "encender-flujo",
+        "texto": "Prendió bien y los bombillos se apagaron.",
+        "significa": "Si los avisos se apagan, el motor tiene presión de aceite y la batería está cargando."
+      },
+      {
+        "id": "prueba-revisar",
+        "pieza": "*",
+        "accion": "Revisar el arreglo",
+        "gesto": {"tipo": "mover", "titulo": "Muévela con la mano: no debe aflojarse", "cuanto": 0.006},
+        "requiere": ["prueba-encender"],
+        "sinRequisito": "Primero prende el motor.",
+        "texto": "Aguanta bien. Recoge los triángulos de último y sigue con cuidado.",
+        "significa": "Es un arreglo para llegar. En el próximo taller se revisa con calma."
+      }
+    ]
+  },
+  "pasos_comunes": {
+    "esperar-frio": {
+      "titulo": "Espera a que se enfríe",
+      "objetivo": "radiador",
+      "tipo": "accion",
+      "accion": "Esperar sin destapar",
+      "requiere": ["epp"],
+      "errorOrden": "Primero gafas y guantes.",
+      "porque": "Puede tardar media hora o más. Si destapas en caliente, el chorro hirviendo te quema la cara y los brazos."
+    },
+    "tapa-fuera": {
+      "titulo": "Destapa el radiador ya frío",
+      "objetivo": "tapa-radiador",
+      "tipo": "quitar",
+      "accion": "Destapar con el trapo",
+      "herramienta": "trapo",
+      "requiere": ["esperar-frio"],
+      "errorOrden": "¡Alto! Está hirviendo y con presión. Espera a que se enfríe.",
+      "porque": "Se gira hasta el primer tope, se deja salir la presión y después se abre del todo."
+    }
+  },
+  "trabajos": [
+    {
+      "id": "llanta",
+      "titulo": "Pinchada en la vía a Tunja",
+      "dificultad": 1,
+      "xp": 150,
+      "causa": "llanta",
+      "inicio": {"pinchada": true},
+      "piezaFinal": "rueda",
+      "ruta": {"siente": "Ve despacio: tiene que rodar derecha y sin ruido.", "texto": "Rueda derecha y sin ruido."},
+      "cliente": {
+        "nombre": "Camila",
+        "figura": "mujer",
+        "texto": "¡Hola! Íbamos para Tunja y la camioneta empezó a jalar para un lado y a sonar como tambor. Me orillé ahí mismo. Nunca he cambiado una llanta. ¿Me enseña?",
+        "gracias": "¡Lo logramos! La próxima vez la cambio yo sola."
+      },
+      "llevar": ["Llanta de repuesto con aire", "Gato y cruceta", "Cuñas", "Triángulos", "Guantes"],
+      "sintomas": ["Jala para un lado", "Suena como tambor", "Quedó ladeada atrás"],
+      "hallazgos": {"ver-llanta": "¡Aquí está! La llanta quedó en el rin: tiene una puntilla clavada. No se puede rodar así, se daña el rin."},
+      "explicaHipotesis": {
+        "manguera": "No hay vapor y el nivel está bien.",
+        "correa": "La correa está puesta.",
+        "bateria": "Prende normal.",
+        "acpm": "Hay ACPM y el motor prende."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor ni se toca.",
+        "detalle": "Solo sale la rueda dañada y entra la de repuesto, que viaja debajo del platón.",
+        "seRetira": ["Llanta de repuesto de su sitio", "Rueda pinchada"]
+      },
+      "seguridad": ["Piso plano y firme, lejos del tráfico y de una curva.", "Freno de mano, primera puesta y cuñas en las otras llantas.", "Nunca metas el cuerpo debajo: el gato solo levanta, no sostiene."],
+      "pasos": [
+        "epp",
+        {
+          "id": "cunas",
+          "titulo": "Freno de mano y cuñas",
+          "objetivo": "tablero",
+          "tipo": "accion",
+          "accion": "Poner freno, primera y cuñas",
+          "requiere": ["epp"],
+          "anim": "cunas",
+          "errorOrden": "Primero gafas y guantes.",
+          "porque": "Al levantar una rueda de atrás, el freno de mano sostiene menos. Las cuñas evitan que se ruede."
+        },
+        {
+          "id": "bajar-repuesto",
+          "titulo": "Baja la llanta de repuesto",
+          "objetivo": "llanta-repuesto",
+          "tipo": "quitar",
+          "accion": "Bajarla de debajo del platón",
+          "requiere": ["cunas"],
+          "errorOrden": "Primero asegura la camioneta con freno y cuñas.",
+          "porque": "Mírale el aire antes de seguir. Un repuesto desinflado no sirve de nada: revísalo antes de cada viaje."
+        },
+        {
+          "id": "aflojar-tuercas",
+          "titulo": "Afloja las tuercas media vuelta",
+          "objetivo": "rueda",
+          "tipo": "accion",
+          "estado": "montada",
+          "accion": "Aflojar con la rueda en el piso",
+          "gesto": {"tipo": "tornillos", "hasta": 0.3, "cuantos": 3},
+          "herramienta": "cruceta",
+          "requiere": ["cunas"],
+          "errorOrden": "Primero asegura la camioneta con freno y cuñas.",
+          "porque": "Con la rueda en el piso no gira. Si la levantas primero, la rueda da vueltas y empujas el carro del gato."
+        },
+        {
+          "id": "levantar",
+          "titulo": "Levanta la camioneta con el gato",
+          "objetivo": "gato-botella",
+          "tipo": "accion",
+          "accion": "Ponerlo bajo el eje y subir",
+          "requiere": ["aflojar-tuercas", "bajar-repuesto"],
+          "anim": "gato-subir",
+          "errorOrden": "Antes de levantar: tuercas aflojadas media vuelta y el repuesto afuera.",
+          "porque": "Va en el punto de apoyo que indica el manual del propietario, sobre piso firme. Si el piso es blando, ponle una tabla."
+        },
+        {
+          "id": "quitar-rueda",
+          "titulo": "Quita la rueda pinchada",
+          "objetivo": "rueda",
+          "tipo": "quitar",
+          "accion": "Quitar tuercas y sacar la rueda",
+          "herramienta": "cruceta",
+          "requiere": ["levantar"],
+          "errorOrden": "Todavía carga peso: primero levanta la camioneta.",
+          "porque": "Guarda las tuercas juntas y limpias. Hay quien deja la rueda acostada bajo el chasís, por si el gato falla."
+        },
+        {
+          "id": "poner-repuesto",
+          "titulo": "Pon la llanta de repuesto",
+          "objetivo": "rueda",
+          "usa": "llanta-repuesto",
+          "tipo": "poner",
+          "accion": "Montarla con las tuercas a mano",
+          "requiere": ["quitar-rueda"],
+          "errorOrden": "Primero quita la pinchada.",
+          "porque": "Las tuercas entran con la mano, con el lado cónico hacia el rin. Así la rueda queda centrada."
+        },
+        {
+          "id": "bajar-gato",
+          "titulo": "Baja la camioneta",
+          "objetivo": "gato-botella",
+          "tipo": "accion",
+          "accion": "Bajar el gato despacio",
+          "requiere": ["poner-repuesto"],
+          "anim": "gato-bajar",
+          "errorOrden": "Todavía no está puesta la rueda.",
+          "porque": "El apriete fuerte se hace en el piso, no en el aire."
+        },
+        {
+          "id": "apretar-tuercas",
+          "titulo": "Aprieta las tuercas en cruz",
+          "objetivo": "rueda",
+          "tipo": "accion",
+          "estado": "montada",
+          "accion": "Apretar en cruz",
+          "gesto": {"tipo": "tornillos", "hasta": 0, "cuantos": 3},
+          "herramienta": "cruceta",
+          "requiere": ["bajar-gato"],
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Primero baja la camioneta: en el aire se puede caer del gato.",
+          "porque": "Salteadas, una y la del frente. En círculo, la rueda queda torcida."
+        },
+        {
+          "id": "guardar-pinchada",
+          "titulo": "Guarda la pinchada",
+          "objetivo": "llanta-repuesto",
+          "tipo": "poner",
+          "accion": "Guardarla bajo el platón",
+          "requiere": ["apretar-tuercas"],
+          "errorOrden": "Termina primero de asegurar la rueda.",
+          "porque": "Llévala al montallantas apenas llegues: te quedaste sin repuesto."
+        }
+      ],
+      "prueba": {
+        "pasos": [
+          {
+            "id": "prueba-encender",
+            "pieza": "tablero",
+            "accion": "Avanzar despacio y parar",
+            "anim": "ruta",
+            "texto": "Rueda derecha y sin ruido.",
+            "significa": "Si rueda derecha y sin ruido, la rueda quedó bien sentada en su sitio."
+          },
+          {
+            "id": "prueba-revisar",
+            "pieza": "rueda",
+            "accion": "Reapretar las tuercas",
+            "gesto": {"tipo": "tornillos", "de": 0.12, "hasta": 0},
+            "herramienta": "cruceta",
+            "requiere": ["prueba-encender"],
+            "sinRequisito": "Primero avanza unos metros.",
+            "texto": "Las tuercas siguen firmes. Se vuelven a revisar después de unos kilómetros.",
+            "significa": "Las tuercas se acomodan al rodar. Por eso se reaprietan."
+          }
+        ]
+      },
+      "quiz": [
+        {
+          "p": "¿Cuándo se aflojan las tuercas de la rueda?",
+          "o": ["Con la rueda en el piso, antes de levantar", "Con la rueda en el aire", "Después de quitar el gato"],
+          "c": 0,
+          "e": "En el piso la rueda no gira. Solo es media vuelta; se quitan con la rueda en el aire."
+        },
+        {
+          "p": "¿Cómo se aprietan las tuercas?",
+          "o": ["En círculo", "En cruz, con la camioneta en el piso", "Solo dos bastan"],
+          "c": 1,
+          "e": "En cruz para que el rin asiente parejo. Se reaprietan después de unos kilómetros."
+        },
+        {
+          "p": "¿Te puedes meter debajo si solo está el gato?",
+          "o": ["Sí, rapidito", "Sí, si es nuevo", "Nunca"],
+          "c": 2,
+          "e": "El gato levanta, no sostiene. Para trabajar debajo se usan torres o elevador."
+        },
+        {
+          "p": "¿Qué se hace primero al vararse?",
+          "o": ["Orillarse y señalizar", "Bajar la llanta", "Llamar a un amigo"],
+          "c": 0,
+          "e": "Primero que te vean. Pasajeros afuera, detrás de la defensa o lejos de la vía."
+        }
+      ],
+      "significados": {
+        "ver-llanta": "El aire se salió por la puntilla. Si ruedas así, el rin muerde la llanta y se dañan los dos. Con la de repuesto llegas a una montallantas."
+      },
+      "fotos": {"ver-llanta": ["llanta-baja"]}
+    },
+    {
+      "id": "recalentada",
+      "titulo": "Hirviendo en la subida",
+      "dificultad": 2,
+      "xp": 170,
+      "causa": "manguera",
+      "fuga": "manguera",
+      "piezaFinal": "manguera-superior",
+      "sistema": "refrigerante",
+      "falla": {"luces": {"temperatura": "prendida"}, "humo": "vapor", "texto": "¡La aguja está en rojo y sale vapor! Apagas de inmediato."},
+      "enCasa": "Sirve para llegar despacio al taller más cercano. La manguera se cambia ese mismo día.",
+      "cliente": {
+        "nombre": "Don Efraín",
+        "figura": "don",
+        "texto": "Veníamos cargados subiendo y empezó a salir humo blanco del capó. Mi hijo quería echarle agua fría ya mismo. Yo le dije que esperáramos.",
+        "gracias": "¡Llegamos hasta el pueblo! Allá le ponen la manguera nueva."
+      },
+      "llevar": ["Cinta de silicona", "Refrigerante o agua limpia", "Trapos", "Triángulos", "Guantes y gafas"],
+      "sintomas": ["Vapor por el capó", "Aguja de temperatura en rojo", "Charco verde adelante"],
+      "hallazgos": {
+        "ver-deposito": "¡Aquí está! El depósito está vacío y la manguera de arriba tiene una rajadura por donde sale refrigerante.",
+        "ver-tablero": "La aguja se fue a rojo y salió vapor. No la vuelvas a prender hasta que esté fría y con líquido."
+      },
+      "explicaHipotesis": {
+        "llanta": "La llanta está bien.",
+        "correa": "La correa está puesta, así que la bomba de agua sí gira.",
+        "bateria": "Las luces alumbran fuerte: la batería tiene carga.",
+        "acpm": "Hay ACPM y prende."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "Se hace un remiendo con cinta y se completa el líquido. Si siguió andando en rojo, hay que revisar el empaque de la culata en el taller.",
+        "seRetira": ["Tapa del radiador, solo en frío"]
+      },
+      "seguridad": ["Nunca destapes el radiador caliente.", "Agua fría en un motor hirviendo puede rajar la culata.", "Manos lejos del ventilador."],
+      "pasos": [
+        "epp",
+        "esperar-frio",
+        "tapa-fuera",
+        {
+          "id": "secar-manguera",
+          "titulo": "Seca la manguera",
+          "objetivo": "manguera-superior",
+          "tipo": "accion",
+          "accion": "Secar bien la rajadura",
+          "gesto": {"tipo": "frotar", "mugre": "agua", "en": [0.6, 0.985, -0.085], "ancho": 92, "alto": 60, "lejos": 0.12, "radio": 0.6},
+          "herramienta": "trapo",
+          "requiere": ["esperar-frio"],
+          "errorOrden": "Está hirviendo. Espera a que se enfríe.",
+          "porque": "La cinta no pega sobre mojado."
+        },
+        {
+          "id": "encintar",
+          "titulo": "Envuelve la rajadura con cinta",
+          "objetivo": "manguera-superior",
+          "tipo": "accion",
+          "accion": "Envolver con cinta",
+          "herramienta": "cinta",
+          "requiere": ["secar-manguera"],
+          "anim": "parchar",
+          "errorOrden": "Primero sécala bien.",
+          "porque": "Varias vueltas estiradas y pasándose de la rajadura a los dos lados. La cinta de silicona que se pega sola es la mejor para el viaje."
+        },
+        {
+          "id": "llenar-via",
+          "titulo": "Completa el líquido",
+          "objetivo": "radiador",
+          "tipo": "llenar",
+          "fluido": "refrigerante",
+          "accion": "Echar refrigerante despacio",
+          "repuesto": "refrigerante",
+          "requiere": ["encintar", "tapa-fuera"],
+          "desde": -1.2,
+          "capacidad": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Si echas líquido ya, se sale por la rajadura.",
+          "porque": "Si no llevas refrigerante, sirve agua limpia para llegar. Después se cambia todo.",
+          "deposito": false
+        },
+        {
+          "id": "tapa-floja",
+          "titulo": "Pon la tapa",
+          "objetivo": "tapa-radiador",
+          "tipo": "poner",
+          "accion": "Tapar el radiador",
+          "requiere": ["llenar-via"],
+          "errorOrden": "Falta completar el líquido.",
+          "porque": "Se maneja suave, mirando la aguja. Si sube, se para otra vez."
+        }
+      ],
+      "quiz": [
+        {
+          "p": "La aguja llega a rojo. ¿Qué haces?",
+          "o": ["Paro en sitio seguro y apago", "Sigo hasta el próximo pueblo", "Le echo agua fría al motor"],
+          "c": 0,
+          "e": "Unos minutos en rojo pueden quemar el empaque de la culata o torcerla."
+        },
+        {
+          "p": "¿Cuándo se destapa el radiador?",
+          "o": ["Apenas se apaga", "Cuando ya está frío", "Con el motor prendido"],
+          "c": 1,
+          "e": "Caliente tiene presión: el líquido sale hirviendo de golpe."
+        },
+        {
+          "p": "La aguja va subiendo y faltan pocos metros para orillarte. ¿Qué ayuda?",
+          "o": ["Acelerar", "Prender el aire acondicionado", "Prender la calefacción y no exigir el motor"],
+          "c": 2,
+          "e": "La calefacción saca un poco de calor del motor. Solo sirve mientras te orillas."
+        }
+      ],
+      "lecturas": {"ver-deposito": {"lee": -1.6, "es": "bajo"}},
+      "significados": {
+        "ver-deposito": "Se salió el líquido que enfría el motor, y el calor no tiene por dónde irse. La cinta aguanta para llegar a un taller, despacio y mirando la aguja.",
+        "ver-tablero": "En rojo, el motor está tan caliente que se puede torcer la culata. Primero se espera a que enfríe. Destaparlo en caliente quema."
+      }
+    },
+    {
+      "id": "corriente",
+      "titulo": "Se quedaron las luces prendidas",
+      "dificultad": 2,
+      "xp": 150,
+      "causa": "bateria",
+      "piezaFinal": "bateria",
+      "sistema": "electrico",
+      "falla": {"arranque": "lento", "luces": {"bateria": "prendida"}, "texto": "Gira muy lento y se apaga el tablero. No le alcanza la fuerza."},
+      "enCasa": "La batería quedó cargada a medias. Hay que probarla con equipo, y también el alternador.",
+      "cliente": {
+        "nombre": "Profe Lucía",
+        "figura": "mujer",
+        "texto": "Paramos a tomar tinto y dejé las luces prendidas. Cuando volví, hizo «ñe… ñe…» y nada más. Un señor de otra camioneta me presta su batería.",
+        "gracias": "¡Prendió a la primera! Ya le doy el paseo largo para que cargue."
+      },
+      "llevar": ["Cables de iniciar", "Triángulos", "Guantes y gafas"],
+      "sintomas": ["Gira muy lento", "Las luces quedaron prendidas", "El tablero se apaga al dar arranque"],
+      "hallazgos": {
+        "ver-bateria": "¡Aquí está! Las luces alumbran muy poquito y el pito casi no suena. Los bornes están limpios: es falta de carga.",
+        "ver-tablero": "Gira lento y el tablero se apaga. Le falta fuerza eléctrica."
+      },
+      "explicaHipotesis": {
+        "llanta": "La llanta está bien.",
+        "manguera": "No hay vapor y el nivel está bien.",
+        "correa": "La correa está puesta.",
+        "acpm": "Si fuera ACPM, giraría rápido sin prender."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "titulo": "Se conecta",
+        "resumen": "El motor no se saca.",
+        "detalle": "Se pasa corriente desde otra batería de 12 voltios con cables gruesos.",
+        "seRetira": ["Cable rojo: positivo con positivo", "Cable negro: negativo del auxiliar a un hierro del motor"]
+      },
+      "seguridad": ["La batería bota un gas que explota: ni chispa ni cigarrillo cerca.", "Las pinzas nunca se tocan entre sí.", "Si está inflada, rajada o congelada, no se pasa corriente."],
+      "pasos": [
+        "epp",
+        {
+          "id": "aux",
+          "titulo": "Acerca la batería auxiliar",
+          "objetivo": "bateria",
+          "tipo": "accion",
+          "accion": "Pedir la batería auxiliar",
+          "requiere": ["epp"],
+          "anim": "aux-poner",
+          "errorOrden": "Primero gafas y guantes: el ácido quema los ojos.",
+          "porque": "Tiene que ser del mismo voltaje. Si es otro carro, los dos apagados y sin tocarse las latas."
+        },
+        {
+          "id": "rojo",
+          "titulo": "Conecta el cable rojo",
+          "objetivo": "borne-positivo",
+          "tipo": "accion",
+          "accion": "Rojo: positivo con positivo",
+          "herramienta": "cables",
+          "requiere": ["aux"],
+          "anim": "cable-rojo",
+          "errorOrden": "Falta la batería auxiliar.",
+          "porque": "Primero al positivo de la descargada y después al positivo de la buena."
+        },
+        {
+          "id": "negro",
+          "titulo": "Conecta el cable negro",
+          "objetivo": "bloque",
+          "vista": "alternador",
+          "tipo": "accion",
+          "accion": "Negro: a un hierro del motor",
+          "herramienta": "cables",
+          "requiere": ["rojo"],
+          "anim": "cable-negro",
+          "errorOrden": "Primero va el rojo.",
+          "porque": "Un lado al negativo de la buena y el otro a un hierro limpio del motor, lejos de la batería. La última conexión hace chispa."
+        },
+        {
+          "id": "arrancar-aux",
+          "titulo": "Da arranque",
+          "objetivo": "tablero",
+          "tipo": "accion",
+          "accion": "Dar arranque",
+          "requiere": ["negro"],
+          "anim": "arranque-auxiliar",
+          "errorOrden": "Todavía falta conectar los cables.",
+          "porque": "Intentos cortos y con pausas, para no quemar el motor de arranque."
+        },
+        {
+          "id": "desconectar",
+          "titulo": "Quita los cables al revés",
+          "objetivo": "bateria",
+          "tipo": "accion",
+          "accion": "Quitar negro y después rojo",
+          "requiere": ["arrancar-aux"],
+          "anim": "cables-fuera",
+          "errorOrden": "Primero que prenda.",
+          "porque": "De último a primero: el negro del motor, el negro de la buena, el rojo de la buena y el rojo de la descargada."
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Dónde va la última pinza negra?",
+          "o": ["En un hierro del motor, lejos de la batería", "En el positivo", "En el negativo de la batería descargada"],
+          "c": 0,
+          "e": "La última conexión hace chispa y la batería bota gas inflamable. Por eso va lejos."
+        },
+        {
+          "p": "Gira lento y se apaga el tablero. ¿Qué es lo más probable?",
+          "o": ["Falta ACPM", "Batería descargada o bornes flojos", "Filtro de aire tapado"],
+          "c": 1,
+          "e": "Si faltara ACPM, giraría con fuerza y sin prender."
+        },
+        {
+          "p": "Ya prendió. ¿Qué sigue?",
+          "o": ["Apagarla para descansar", "Quitar la batería andando", "Dejarla trabajar y hacer revisar batería y alternador"],
+          "c": 2,
+          "e": "Quitar la batería con el motor prendido puede quemar el alternador."
+        }
+      ],
+      "significados": {
+        "ver-bateria": "La batería no tiene fuerza, y los bornes no son los culpables. Con otra batería prende. Después hay que averiguar por qué se descargó: puede ser vieja, o el alternador no carga.",
+        "ver-tablero": "El arranque es lo que más corriente pide. Si al pedirla se apaga todo, la batería no alcanza."
+      }
+    },
+    {
+      "id": "sin-acpm",
+      "titulo": "La aguja que no bajaba",
+      "dificultad": 2,
+      "xp": 170,
+      "causa": "acpm",
+      "piezaFinal": "bomba-cebado",
+      "sistema": "combustible",
+      "falla": {"arranque": "gira", "texto": "Gira con fuerza, pero no prende."},
+      "cliente": {
+        "nombre": "Wilmer",
+        "figura": "joven",
+        "texto": "La aguja del tanque decía que faltaba un cuarto y de pronto se apagó. Le eché un galoncito de ACPM que me vendieron, bueno, lo tengo ahí, pero me dicen que en diésel toca «purgar».",
+        "gracias": "¡Prendió! Con razón mi carro de gasolina no necesitaba eso."
+      },
+      "llevar": ["Embudo y galón para ACPM", "Llave para el tornillo de purga", "Trapos", "Triángulos", "Guantes"],
+      "sintomas": ["Se fue apagando sola", "Gira bien, pero no prende", "La aguja del tanque no se mueve"],
+      "hallazgos": {
+        "ver-acpm": "¡Aquí está! El tanque está seco. La aguja está pegada y engaña.",
+        "ver-tablero": "Gira rápido y parejo. La batería está bien: lo que falta es combustible."
+      },
+      "explicaHipotesis": {
+        "llanta": "La llanta está bien.",
+        "manguera": "No hay vapor y el nivel está bien.",
+        "correa": "La correa está puesta.",
+        "bateria": "Gira con fuerza, así que hay batería."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "titulo": "Se hace",
+        "resumen": "El motor no se saca.",
+        "detalle": "Al quedarse seco, entró aire en las mangueras. Además de echar ACPM hay que sacar ese aire.",
+        "seRetira": ["Tapa del tanque", "Aire del sistema, por el tornillo de purga"]
+      },
+      "seguridad": ["Nada de gasolina: en un diésel daña la bomba y puede explotar.", "Sin cigarrillo ni celular mientras echas ACPM.", "Limpia lo que se riegue: es resbaloso."],
+      "pasos": [
+        "epp",
+        {
+          "id": "echar-acpm",
+          "titulo": "Echa ACPM al tanque",
+          "objetivo": "boca-tanque",
+          "tipo": "llenar",
+          "fluido": "acpm",
+          "accion": "Echar ACPM",
+          "herramienta": "embudo",
+          "repuesto": "acpm",
+          "requiere": ["epp"],
+          "desde": -0.8,
+          "errorOrden": "Primero gafas y guantes.",
+          "porque": "Que alcance para llegar con tranquilidad a la próxima bomba. Un poquito no basta: la manguera vuelve a chupar aire."
+        },
+        {"usar": "trapo-acpm", "requiere": ["epp"]},
+        {
+          "usar": "purgar",
+          "requiere": ["echar-acpm", "trapo-acpm"],
+          "errorOrden": "Primero ACPM en el tanque y trapos debajo: si no, bombeas puro aire."
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿Por qué hay que purgar un diésel que se quedó sin ACPM?",
+          "o": ["Porque entró aire y la bomba no logra presión", "Porque el ACPM se congela", "Para limpiar el tanque"],
+          "c": 0,
+          "e": "El aire se comprime como un resorte y los inyectores no abren."
+        },
+        {
+          "p": "¿Le puedes echar gasolina para salir del apuro?",
+          "o": ["Sí, un galón", "No, nunca", "Solo en bajada"],
+          "c": 1,
+          "e": "La gasolina no lubrica la bomba y puede dañar el motor. Si te pasó, no lo prendas."
+        },
+        {
+          "p": "La aguja del tanque no es confiable. ¿Qué haces mientras la reparas?",
+          "o": ["Nada", "Golpear el tablero", "Tanquear por kilometraje"],
+          "c": 2,
+          "e": "Llena y anota el kilometraje. Así sabes cuándo volver a tanquear."
+        }
+      ],
+      "lecturas": {"ver-acpm": {"lee": -1.6, "es": "bajo"}},
+      "significados": {
+        "ver-acpm": "El motor se quedó sin qué quemar. En un diésel no basta con echarle: a los tubos les entró aire, y hay que sacarlo con la bomba de cebado.",
+        "ver-tablero": "Si gira con fuerza, la batería y el arranque están bien. Entonces le falta combustible o aire."
+      }
+    },
+    {
+      "id": "correa-rota",
+      "titulo": "Un golpe y dos bombillos",
+      "dificultad": 3,
+      "xp": 200,
+      "causa": "correa",
+      "inicio": {"ausentes": ["correa"]},
+      "piezaFinal": "correa",
+      "sistema": "correa",
+      "falla": {
+        "luces": {"bateria": "prendida", "temperatura": "titila"},
+        "texto": "Prende el bombillo de batería y la aguja de temperatura empieza a subir."
+      },
+      "cliente": {
+        "nombre": "Don Álvaro",
+        "figura": "don",
+        "texto": "Sonó un latigazo debajo del capó, se prendió la baterita del tablero y ahora se está calentando. Menos mal cargo una correa de repuesto que usted me vendió.",
+        "gracias": "¡Esa correa de repuesto valió cada peso!"
+      },
+      "llevar": ["Correa de repuesto", "Llaves mixtas y alicate", "Triángulos", "Guantes y gafas"],
+      "sintomas": ["Latigazo bajo el capó", "Bombillo de batería prendido", "La temperatura sube"],
+      "hallazgos": {
+        "ver-correa": "¡Aquí está! No hay correa: se reventó. Sin ella no giran la bomba de agua, el ventilador ni el alternador.",
+        "ver-tablero": "Bombillo de batería y temperatura subiendo al mismo tiempo. Esas dos señales juntas apuntan a la correa."
+      },
+      "explicaHipotesis": {
+        "llanta": "La llanta está bien.",
+        "manguera": "El depósito tiene líquido y no hay fugas.",
+        "bateria": "Las luces todavía alumbran bien. La batería tiene carga, pero nadie la está recargando.",
+        "acpm": "Hay ACPM y prende."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "titulo": "Se mueve",
+        "resumen": "El motor no se saca.",
+        "detalle": "La correa se cambia por delante. Solo hay que aflojar el alternador.",
+        "seRetira": ["Pedazos de la correa vieja", "Tensión del alternador"]
+      },
+      "seguridad": ["Motor apagado y llave en tu bolsillo antes de meter las manos.", "Sin mangas sueltas, anillos ni cadenas.", "Espera a que baje la temperatura."],
+      "pasos": [
+        "epp",
+        "borne-fuera",
+        {"usar": "aflojar-alternador", "herramienta": "llave-mixta"},
+        {
+          "id": "sacar-restos",
+          "titulo": "Saca los pedazos de correa",
+          "objetivo": "polea-ventilador",
+          "tipo": "accion",
+          "accion": "Limpiar poleas y sacar restos",
+          "gesto": {"tipo": "tocar", "titulo": "Saca los pedazos de correa con el alicate", "mugre": "caucho", "cuantos": 3},
+          "herramienta": "alicate",
+          "requiere": ["borne-fuera"],
+          "errorOrden": "Suelta primero el borne negativo.",
+          "porque": "Un hilo enredado en la polea daña la correa nueva. Gira cada polea a mano: si suena, su rodamiento fue el culpable."
+        },
+        {
+          "usar": "correa-puesta",
+          "repuesto": "correa",
+          "requiere": ["aflojar-alternador", "sacar-restos"],
+          "errorOrden": "Primero afloja el alternador y saca los restos."
+        },
+        {"usar": "tensar", "herramienta": "llave-mixta"},
+        {"usar": "borne-puesto", "requiere": ["tensar"]}
+      ],
+      "quiz": [
+        {
+          "p": "Se prende la batería en el tablero y sube la temperatura. ¿Qué miras primero?",
+          "o": ["La correa", "El filtro de ACPM", "Las llantas"],
+          "c": 0,
+          "e": "La misma correa mueve alternador y bomba de agua. Si falla, se ven las dos cosas."
+        },
+        {
+          "p": "¿Puedes seguir andando sin esa correa?",
+          "o": ["Sí, unos cien kilómetros", "No: el motor se recalienta en poco tiempo", "Solo de noche"],
+          "c": 1,
+          "e": "Sin bomba de agua el refrigerante no circula."
+        },
+        {
+          "p": "¿Qué conviene llevar siempre en el carro?",
+          "o": ["Un motor de arranque", "Un radiador", "Correa, cinta, líquido y equipo de carretera"],
+          "c": 2,
+          "e": "Ocupan poco y resuelven las varadas más comunes."
+        }
+      ],
+      "significados": {
+        "ver-correa": "Una sola correa mueve tres cosas. Sin ella el motor se calienta y la batería no carga. Si sigues andando, lo fundes.",
+        "ver-tablero": "Cuando dos avisos prenden juntos, se busca lo que tienen en común. Aquí es la correa."
+      }
+    }
+  ],
+  "quizGeneral": [
+    {
+      "p": "¿Dónde esperan los pasajeros mientras arreglas el carro en la vía?",
+      "o": ["Adentro", "Lejos de la vía y detrás de la defensa si hay", "Parados junto a la llanta"],
+      "c": 1,
+      "e": "El mayor peligro en una varada es que otro carro los golpee."
+    },
+    {
+      "p": "¿Cuándo se recogen los triángulos?",
+      "o": ["De primero", "A mitad del arreglo", "De último, ya listos para salir"],
+      "c": 2,
+      "e": "Te protegen hasta el final."
+    }
+  ]
+}

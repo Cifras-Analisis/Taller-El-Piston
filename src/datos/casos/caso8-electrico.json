@@ -1,0 +1,747 @@
+{
+  "id": "electrico",
+  "orden": 8,
+  "titulo": "Eléctrico y arranque",
+  "subtitulo": "No da arranque o no carga",
+  "sistema": "electrico",
+  "vehiculo": "Chevrolet Luv 2002 4x2 · Isuzu 4JB1T diésel turbo 2.8 L",
+  "pregunta": "¿Por qué no arranca bien?",
+  "objetivo": "Averigua por qué no arranca bien",
+  "hipotesis": {
+    "bornes": {"nombre": "Bornes sulfatados", "pista": "Polvo blanco verdoso en la batería. A veces arranca y a veces no."},
+    "bateria": {"nombre": "Batería vencida", "pista": "La cargas y al otro día está muerta."},
+    "alternador": {"nombre": "Alternador que no carga", "pista": "El bombillo de batería queda prendido andando."},
+    "arranque": {"nombre": "Motor de arranque dañado", "pista": "Batería buena, pero solo suena un clic."},
+    "calentadores": {"nombre": "Calentadores quemados", "pista": "Solo cuesta prenderla en frío, con humo blanco."}
+  },
+  "inspeccion": {
+    "obligatorias": ["encender", "ver-bateria"],
+    "minimo": 5,
+    "puntos": [
+      {
+        "id": "encender",
+        "pieza": "tablero",
+        "accion": "Dar arranque y mirar el tablero",
+        "elevador": "abajo",
+        "anim": "encender",
+        "texto": "Prende y los bombillos se apagan.",
+        "significa": "El arranque recibe fuerza y el alternador apaga su aviso."
+      },
+      {
+        "id": "ver-bateria",
+        "pieza": "bateria",
+        "accion": "Medir la batería con el motor apagado",
+        "gesto": {"tipo": "tocar", "puntos": [[0.4, 0.976, 0.53, "Negra al negativo"], [0.6, 0.976, 0.53, "Roja al positivo"]]},
+        "elevador": "abajo",
+        "herramienta": "multimetro",
+        "texto": "La batería está bien cargada y aguanta la prueba de carga.",
+        "medida": "bateria",
+        "lee": [[12.6, "Motor apagado"], [10.4, "Dando arranque"]],
+        "es": "bien",
+        "significa": "La batería guarda la carga y la entrega cuando se la piden. Queda descartada."
+      },
+      {
+        "id": "ver-bornes",
+        "pieza": "borne-negativo",
+        "accion": "Mirar y mover los bornes",
+        "gesto": {"tipo": "mover", "titulo": "Mueve el borne: no debe girar", "eje": [0, 1, 0], "cuanto": 0.14, "sonido": "toc"},
+        "elevador": "abajo",
+        "texto": "Los bornes están limpios y no se mueven con la mano.",
+        "significa": "La corriente pasa sin estorbo. Los bornes quedan descartados."
+      },
+      {
+        "id": "ver-alternador",
+        "pieza": "alternador",
+        "accion": "Medir la carga con el motor prendido",
+        "gesto": {"tipo": "tocar", "puntos": [[0.27, 0.866, 0.24, "Negra: al cuerpo"], [0.205, 0.822, 0.25, "Roja: a la salida"]]},
+        "elevador": "abajo",
+        "herramienta": "multimetro",
+        "texto": "Al prender, el voltaje sube: el alternador sí está cargando.",
+        "medida": "carga",
+        "lee": [[12.6, "Motor apagado"], [14.1, "Motor prendido"]],
+        "es": "bien",
+        "significa": "El alternador le devuelve a la batería lo que gasta. Queda descartado."
+      },
+      {
+        "id": "ver-arranque",
+        "pieza": "arranque",
+        "accion": "Medir corriente en el motor de arranque",
+        "gesto": {"tipo": "tocar", "puntos": [[-0.16, 0.6, 0.281, "Negra: al cuerpo"], [-0.11, 0.667, 0.245, "Roja: a la entrada"]]},
+        "elevador": "arriba",
+        "herramienta": "multimetro",
+        "texto": "Le llega corriente y gira con fuerza.",
+        "medida": "corriente",
+        "lee": [[10.4, "En la batería"], [10.2, "En el arranque"]],
+        "es": "bien",
+        "significa": "Al arranque le llega corriente y trabaja. Queda descartado."
+      },
+      {
+        "id": "ver-calentadores",
+        "pieza": "barra-calentadores",
+        "accion": "Medir los calentadores uno por uno",
+        "gesto": {
+          "tipo": "tocar",
+          "titulo": "Toca cada calentador con la punta roja",
+          "puntos": [[-0.165, 0.963, -0.185], [-0.04, 0.963, -0.185], [0.085, 0.963, -0.185], [0.21, 0.963, -0.185]]
+        },
+        "elevador": "abajo",
+        "herramienta": "multimetro",
+        "texto": "Los cuatro calentadores dan continuidad: están buenos.",
+        "medida": "continuidad",
+        "lee": [1, 1, 1, 1],
+        "es": "bien",
+        "significa": "El hilo de adentro está entero en los cuatro. Todos calientan."
+      }
+    ]
+  },
+  "prueba": {
+    "titulo": "Prueba final",
+    "pasos": [
+      {
+        "id": "prueba-encender",
+        "pieza": "tablero",
+        "accion": "Dar arranque",
+        "elevador": "abajo",
+        "anim": "encender-flujo",
+        "texto": "Prendió de una y el bombillo de batería se apagó. Así viaja la corriente.",
+        "significa": "El arranque tuvo fuerza y el alternador empezó a cargar. El circuito completo trabaja."
+      },
+      {
+        "id": "prueba-revisar",
+        "pieza": "bateria",
+        "elevador": "abajo",
+        "accion": "Medir otra vez",
+        "gesto": {"tipo": "tocar", "puntos": [[0.4, 0.976, 0.53, "Negra al negativo"], [0.6, 0.976, 0.53, "Roja al positivo"]]},
+        "herramienta": "multimetro",
+        "requiere": ["prueba-encender"],
+        "sinRequisito": "Primero prende el motor.",
+        "texto": "Con el motor prendido el voltaje sube: la batería está cargando. Listo.",
+        "medida": "carga",
+        "lee": [[14.1, "Motor prendido"]],
+        "es": "bien",
+        "significa": "Más de 13.8 voltios con el motor prendido: el alternador está llenando la batería."
+      }
+    ]
+  },
+  "trabajos": [
+    {
+      "id": "bornes",
+      "titulo": "Unos días sí, otros no",
+      "dificultad": 1,
+      "xp": 100,
+      "causa": "bornes",
+      "fuga": "sulfato",
+      "piezaFinal": "borne-negativo",
+      "elevadorFinal": "abajo",
+      "falla": {"arranque": "clic", "luces": {"bateria": "titila"}, "texto": "Clic… nada. Mueves el cable y a veces arranca."},
+      "cliente": {
+        "nombre": "Doña Blanca",
+        "figura": "dona",
+        "texto": "Unos días prende y otros no. Mi yerno le pega una palmada al cable de la batería y arranca. ¡Eso no es normal!",
+        "gracias": "¡Arranca siempre! Y mi yerno se quedó sin truco."
+      },
+      "sintomas": ["A veces arranca y a veces no", "Mejora al mover el cable", "Polvo verdoso en la batería"],
+      "hallazgos": {"ver-bornes": "¡Aquí está! Los bornes tienen costra blanca verdosa y el negativo se mueve con la mano. La corriente no pasa."},
+      "explicaHipotesis": {
+        "bateria": "La batería mide bien. Lo malo es el contacto.",
+        "alternador": "Cuando prende, el voltaje sube.",
+        "arranque": "Cuando le llega corriente, gira con fuerza.",
+        "calentadores": "Ni siquiera gira. Los calentadores solo ayudan a encender."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "Se sueltan los dos bornes, se limpian y se protegen.",
+        "seRetira": ["Borne negativo", "Borne positivo"]
+      },
+      "seguridad": ["El sulfato es ácido: gafas y guantes.", "Negativo primero al soltar, y de último al conectar.", "Nada de llaves ni anillos entre los dos bornes."],
+      "pasos": [
+        "epp",
+        "borne-fuera",
+        {
+          "id": "positivo-fuera",
+          "titulo": "Suelta el borne positivo",
+          "objetivo": "borne-positivo",
+          "tipo": "quitar",
+          "accion": "Soltar borne positivo",
+          "herramienta": "llave-mixta",
+          "elevador": "abajo",
+          "requiere": ["borne-fuera"],
+          "errorOrden": "¡Cuidado! Primero el negativo, para que la llave no haga corto.",
+          "porque": "Con el negativo suelto, si la llave toca el chasís no pasa nada."
+        },
+        {
+          "id": "limpiar-bornes",
+          "titulo": "Limpia bornes y postes",
+          "objetivo": "bateria",
+          "tipo": "accion",
+          "accion": "Cepillar hasta ver metal",
+          "gesto": {"tipo": "frotar", "mugre": "sulfato", "puntos": [[0.4, 0.976, 0.53], [0.6, 0.976, 0.53]], "ancho": 62, "alto": 44, "lejos": 0.05},
+          "herramienta": "cepillo",
+          "elevador": "abajo",
+          "requiere": ["positivo-fuera"],
+          "anim": "lavar",
+          "errorOrden": "Primero suelta los dos bornes.",
+          "porque": "Agua con bicarbonato mata el ácido. Que no entre a los vasos de la batería."
+        },
+        {
+          "id": "positivo-puesto",
+          "titulo": "Conecta el borne positivo",
+          "objetivo": "borne-positivo",
+          "tipo": "poner",
+          "accion": "Conectar y apretar",
+          "herramienta": "llave-mixta",
+          "elevador": "abajo",
+          "requiere": ["limpiar-bornes"],
+          "errorOrden": "Límpialo primero.",
+          "porque": "Firme, sin martillarlo: el poste es de plomo."
+        },
+        {"usar": "borne-puesto", "requiere": ["positivo-puesto"]},
+        {
+          "id": "proteger",
+          "titulo": "Protege los bornes",
+          "objetivo": "bateria",
+          "tipo": "accion",
+          "accion": "Untar vaselina",
+          "gesto": {
+            "tipo": "frotar",
+            "mugre": "vaselina",
+            "puntos": [[0.4, 0.976, 0.53], [0.6, 0.976, 0.53]],
+            "ancho": 52,
+            "alto": 36,
+            "lejos": 0.04,
+            "como": "Con el clic oprimido, unta de lado a lado"
+          },
+          "herramienta": "trapo",
+          "elevador": "abajo",
+          "requiere": ["borne-puesto"],
+          "errorOrden": "Primero conecta los bornes.",
+          "porque": "La capa va por encima y al final. Entre borne y poste estorbaría el contacto."
+        }
+      ],
+      "quiz": [
+        {
+          "p": "¿En qué orden se sueltan los bornes?",
+          "o": ["Negativo primero", "Positivo primero", "Los dos a la vez"],
+          "c": 0,
+          "e": "Así, si la llave toca el chasís, no hay corto."
+        },
+        {
+          "p": "¿Con qué se quita el sulfato?",
+          "o": ["Con la mano", "Con agua, bicarbonato y cepillo", "Con ACPM"],
+          "c": 1,
+          "e": "El bicarbonato neutraliza el ácido."
+        },
+        {
+          "p": "Suena un clic y no gira. ¿Qué revisas primero?",
+          "o": ["El motor por dentro", "El turbo", "Batería y bornes"],
+          "c": 2,
+          "e": "Lo más común es falta de corriente por contacto malo o batería baja."
+        }
+      ],
+      "significados": {
+        "encender": "Si al mover el cable cambia, hay un mal contacto. La batería puede estar buena.",
+        "ver-bornes": "Esa costra es sulfato y no deja pasar la corriente. La batería puede estar llena y el carro ni se mueve. Se limpia y se aprieta: no hay que comprar nada."
+      },
+      "textos": {"encender": "Suena clic y no gira. Al mover el cable, a veces arranca."},
+      "fotos": {"ver-bornes": ["bornes"]}
+    },
+    {
+      "id": "bateria",
+      "titulo": "Muerta cada mañana",
+      "dificultad": 1,
+      "xp": 110,
+      "causa": "bateria",
+      "piezaFinal": "bateria",
+      "elevadorFinal": "abajo",
+      "falla": {"arranque": "lento", "luces": {"bateria": "prendida"}, "texto": "Gira cada vez más lento hasta que se queda quieta."},
+      "cliente": {
+        "nombre": "Andrés",
+        "figura": "joven",
+        "texto": "La cargo en la tarde y amanece muerta. Me toca pedirle empujón al vecino. Esa batería tiene más años que mi hijo.",
+        "gracias": "¡Prende como un tiro! El vecino ya puede dormir."
+      },
+      "sintomas": ["Amanece descargada", "Gira lento", "La batería es muy vieja"],
+      "hallazgos": {"ver-bateria": "¡Aquí está! Recién cargada mide bien, pero al dar arranque se desploma. Ya no guarda carga."},
+      "explicaHipotesis": {
+        "bornes": "Los bornes están limpios y firmes.",
+        "alternador": "Al prender, el voltaje sube: sí carga.",
+        "arranque": "Con una batería buena gira con fuerza.",
+        "calentadores": "El problema es que gira lento, no que no encienda."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "Se cambia la batería por una de la misma medida y capacidad: verificar en el manual.",
+        "seRetira": ["Bornes", "Batería"]
+      },
+      "seguridad": ["Pesa y tiene ácido: cárgala derecha y con las dos manos.", "Sin chispas ni cigarrillo cerca.", "La vieja se entrega donde compras la nueva: tiene plomo."],
+      "pasos": [
+        "epp",
+        "borne-fuera",
+        {
+          "id": "positivo-fuera",
+          "titulo": "Suelta el borne positivo",
+          "objetivo": "borne-positivo",
+          "tipo": "quitar",
+          "accion": "Soltar borne positivo",
+          "herramienta": "llave-mixta",
+          "elevador": "abajo",
+          "requiere": ["borne-fuera"],
+          "errorOrden": "Primero el negativo.",
+          "porque": "Tápalo con un trapo para que no toque metal."
+        },
+        {
+          "id": "bateria-fuera",
+          "titulo": "Saca la batería vieja",
+          "objetivo": "bateria",
+          "tipo": "quitar",
+          "accion": "Soltar el seguro y sacarla",
+          "herramienta": "ratchet",
+          "elevador": "abajo",
+          "requiere": ["positivo-fuera"],
+          "desecha": true,
+          "errorOrden": "Todavía tiene un borne puesto.",
+          "porque": "Antes de culparla se midió el alternador. Si no, la nueva también muere."
+        },
+        {
+          "id": "bateria-nueva",
+          "titulo": "Pon la batería nueva",
+          "objetivo": "bateria",
+          "tipo": "poner",
+          "accion": "Colocarla y asegurarla",
+          "herramienta": "ratchet",
+          "repuesto": "bateria",
+          "elevador": "abajo",
+          "requiere": ["bateria-fuera"],
+          "errorOrden": "Primero saca la vieja.",
+          "porque": "Bien amarrada: la vibración la daña por dentro. Mira que los polos queden del lado correcto."
+        },
+        {
+          "id": "positivo-puesto",
+          "titulo": "Conecta el borne positivo",
+          "objetivo": "borne-positivo",
+          "tipo": "poner",
+          "accion": "Conectar y apretar",
+          "herramienta": "llave-mixta",
+          "elevador": "abajo",
+          "requiere": ["bateria-nueva"],
+          "errorOrden": "Primero la batería nueva.",
+          "porque": "Positivo primero al conectar. Invertidos queman el alternador."
+        },
+        {"usar": "borne-puesto", "requiere": ["positivo-puesto"]}
+      ],
+      "quiz": [
+        {
+          "p": "Antes de cambiar una batería, ¿qué más se mide?",
+          "o": ["La carga del alternador", "La presión de aceite", "El aire de las llantas"],
+          "c": 0,
+          "e": "Si el alternador no carga, la batería nueva también se descarga."
+        },
+        {
+          "p": "¿Qué se hace con la batería vieja?",
+          "o": ["A la basura", "Se entrega para reciclaje", "Se entierra"],
+          "c": 1,
+          "e": "Tiene plomo y ácido."
+        },
+        {
+          "p": "¿Por qué un diésel necesita una batería fuerte?",
+          "o": ["Porque tiene más luces", "Porque es más pesado", "Porque comprime mucho más y cuesta girarlo"],
+          "c": 2,
+          "e": "Además alimenta los calentadores antes de arrancar."
+        }
+      ],
+      "lecturas": {"ver-bateria": {"lee": [[12.5, "Motor apagado"], [7.8, "Dando arranque"]], "es": "bajo"}},
+      "significados": {
+        "encender": "Empieza con fuerza y se va quedando: la batería entrega un poquito y se cae.",
+        "ver-bateria": "En reposo mide bien, pero se cae cuando le piden fuerza. Eso pasa cuando las placas de adentro ya se gastaron. Cargarla no la arregla."
+      },
+      "textos": {"encender": "Gira cada vez más lento hasta que se queda quieta."}
+    },
+    {
+      "id": "alternador",
+      "titulo": "La baterita que no se apaga",
+      "dificultad": 2,
+      "xp": 170,
+      "causa": "alternador",
+      "piezaFinal": "alternador",
+      "elevadorFinal": "abajo",
+      "falla": {"luces": {"bateria": "prendida"}, "texto": "Prende, pero el bombillo de batería se queda encendido."},
+      "viaje": {"texto": "El bombillo de la batería no se apaga, ni acelerando."},
+      "cliente": {
+        "nombre": "Don Misael",
+        "figura": "don",
+        "texto": "Se me quedó prendida la baterita del tablero. De noche las luces se van poniendo amarillas. Ya le puse batería nueva y sigue igual.",
+        "gracias": "¡Se apagó la baterita! Hasta las luces alumbran más."
+      },
+      "sintomas": ["Bombillo de batería prendido andando", "Las luces se debilitan de noche", "Batería nueva y sigue igual"],
+      "hallazgos": {
+        "ver-alternador": "¡Aquí está! Con el motor prendido el voltaje no sube, va bajando. El alternador no carga, y la correa está bien.",
+        "ver-bateria": "La batería es nueva, pero está a medio cargar."
+      },
+      "explicaHipotesis": {
+        "bornes": "Los bornes están limpios.",
+        "bateria": "Es nueva. Se descarga porque nadie la carga.",
+        "arranque": "Arranca bien.",
+        "calentadores": "No tienen que ver con el bombillo de batería."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "El alternador sale por el costado. Muchas veces se repara: escobillas, regulador o rodamientos. En algunas versiones trae atrás la bomba de vacío del freno.",
+        "seRetira": ["Borne negativo", "Correa", "Cable del alternador", "Alternador"]
+      },
+      "seguridad": ["Borne negativo suelto: el cable grueso del alternador siempre tiene corriente.", "Nunca quites la batería con el motor prendido.", "Si lleva bomba de vacío, prueba los frenos antes de salir."],
+      "pasos": [
+        "epp",
+        "borne-fuera",
+        "aflojar-alternador",
+        "correa-fuera",
+        {
+          "id": "cable-alt-fuera",
+          "titulo": "Suelta los cables del alternador",
+          "objetivo": "cable-alternador",
+          "tipo": "quitar",
+          "accion": "Soltar tuerca y conector",
+          "herramienta": "llave-mixta",
+          "elevador": "abajo",
+          "requiere": ["borne-fuera"],
+          "errorOrden": "¡Peligro! Ese cable va directo a la batería. Suelta el negativo primero.",
+          "porque": "Tómale una foto antes: así no los cruzas al montar."
+        },
+        {
+          "id": "alternador-fuera",
+          "titulo": "Saca el alternador",
+          "objetivo": "alternador",
+          "tipo": "quitar",
+          "accion": "Soltar sus pernos",
+          "herramienta": "ratchet",
+          "elevador": "abajo",
+          "requiere": ["correa-fuera", "cable-alt-fuera"],
+          "desecha": true,
+          "errorOrden": "Todavía lo sujetan la correa o los cables.",
+          "porque": "Sostenlo con una mano mientras sacas el último perno: pesa."
+        },
+        {
+          "id": "alternador-nuevo",
+          "titulo": "Monta el alternador",
+          "objetivo": "alternador",
+          "tipo": "poner",
+          "accion": "Presentar con pernos a mano",
+          "herramienta": "ratchet",
+          "repuesto": "alternador",
+          "elevador": "abajo",
+          "requiere": ["alternador-fuera"],
+          "errorOrden": "Primero saca el dañado.",
+          "porque": "Compara polea y conector con el viejo. Los pernos quedan flojos para poder templar."
+        },
+        {
+          "id": "cable-alt-puesto",
+          "titulo": "Conecta los cables",
+          "objetivo": "cable-alternador",
+          "tipo": "poner",
+          "accion": "Conectar y apretar",
+          "herramienta": "llave-mixta",
+          "elevador": "abajo",
+          "requiere": ["alternador-nuevo"],
+          "errorOrden": "Primero monta el alternador.",
+          "porque": "Un cable flojo aquí se calienta y se quema."
+        },
+        {"usar": "correa-puesta", "requiere": ["alternador-nuevo"]},
+        "tensar",
+        {"usar": "borne-puesto", "requiere": ["tensar", "cable-alt-puesto"]}
+      ],
+      "quiz": [
+        {
+          "p": "El bombillo de batería prendido andando significa que…",
+          "o": ["no se está cargando", "la batería está llena", "falta agua en el radiador"],
+          "c": 0,
+          "e": "Avisa de la carga. La batería puede estar buena todavía."
+        },
+        {
+          "p": "¿Qué se revisa antes de culpar al alternador?",
+          "o": ["Las llantas", "La correa y los cables", "El filtro de aire"],
+          "c": 1,
+          "e": "Una correa floja o un cable suelto dan el mismo síntoma."
+        },
+        {
+          "p": "¿Se puede probar quitando un borne con el motor prendido?",
+          "o": ["Sí, es lo mejor", "Solo el positivo", "No: el golpe de voltaje quema el alternador"],
+          "c": 2,
+          "e": "Se mide con multímetro."
+        }
+      ],
+      "lecturas": {
+        "ver-bateria": {"lee": [[12.1, "Motor apagado"], [10.1, "Dando arranque"]], "es": "bajo"},
+        "ver-alternador": {"lee": [[12.1, "Motor apagado"], [11.9, "Motor prendido"]], "es": "bajo"}
+      },
+      "significados": {
+        "encender": "El aviso de la batería no dice que la batería esté mala. Dice que no la están cargando.",
+        "ver-alternador": "El carro está viviendo solo de la batería. Cuando se acabe, se apaga. Una batería nueva también se descarga.",
+        "ver-bateria": "La batería está buena, pero nadie la está llenando."
+      },
+      "textos": {"encender": "Prende bien, pero el aviso de la batería se queda encendido."}
+    },
+    {
+      "id": "arranque",
+      "titulo": "Solo hace clic",
+      "dificultad": 2,
+      "xp": 180,
+      "causa": "arranque",
+      "inicio": {"sucias": ["arranque"]},
+      "piezaFinal": "arranque",
+      "elevadorFinal": "arriba",
+      "falla": {"arranque": "clic", "texto": "¡Clic! y nada más. Las luces no bajan."},
+      "cliente": {
+        "nombre": "Don Teófilo",
+        "figura": "don",
+        "texto": "Le doy llave y hace «clic». Las luces alumbran duro y el pito suena. La he prendido empujada toda la semana.",
+        "gracias": "¡Se acabaron las empujadas! Mi espalda le agradece."
+      },
+      "sintomas": ["Un solo clic", "Luces y pito con fuerza", "Prende empujada"],
+      "hallazgos": {
+        "ver-arranque": "¡Aquí está! Le llega corriente plena, suena el clic y no gira. Está quemado por dentro.",
+        "ver-bateria": "La batería está llena y las luces no bajan al dar arranque."
+      },
+      "explicaHipotesis": {
+        "bornes": "Los bornes están limpios y la corriente llega.",
+        "bateria": "La batería está llena.",
+        "alternador": "Prendida empujada, sí carga.",
+        "calentadores": "El motor ni gira."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "El arranque va atornillado a la campana y sale por debajo. Se cambia o se manda a reparar.",
+        "seRetira": ["Borne negativo", "Motor de arranque"]
+      },
+      "seguridad": ["Borne negativo suelto antes de meterte debajo.", "Seguros del elevador puestos.", "Pesa: sostenlo antes de sacar el último perno."],
+      "pasos": [
+        "epp",
+        "borne-fuera",
+        {
+          "id": "arranque-fuera",
+          "titulo": "Saca el motor de arranque",
+          "objetivo": "arranque",
+          "tipo": "quitar",
+          "accion": "Soltar cable y pernos",
+          "herramienta": "ratchet",
+          "elevador": "arriba",
+          "requiere": ["borne-fuera"],
+          "desecha": true,
+          "errorOrden": "¡Peligro! Ese cable siempre tiene corriente. Suelta el borne negativo primero.",
+          "porque": "El cable grueso viene directo de la batería."
+        },
+        {
+          "id": "mirar-corona",
+          "titulo": "Mira los dientes del volante",
+          "objetivo": "caja",
+          "tipo": "accion",
+          "accion": "Revisar los dientes",
+          "gesto": {
+            "tipo": "buscar",
+            "en": [-0.268, 0.598, 0.176],
+            "cara": [1, -0.3, 0.4],
+            "puntos": [[-0.268, 0.598, 0.176]],
+            "radio": 0.6,
+            "titulo": "Alumbra los dientes de la corona"
+          },
+          "herramienta": "linterna",
+          "elevador": "arriba",
+          "requiere": ["arranque-fuera"],
+          "errorOrden": "El arranque tapa el hueco.",
+          "porque": "Dientes gastados se comen el arranque nuevo. Se gira el motor a mano para verlos todos."
+        },
+        {
+          "id": "arranque-nuevo",
+          "titulo": "Monta el arranque nuevo",
+          "objetivo": "arranque",
+          "tipo": "poner",
+          "accion": "Atornillar y conectar",
+          "herramienta": "torquimetro",
+          "repuesto": "arranque",
+          "elevador": "arriba",
+          "requiere": ["mirar-corona"],
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Revisa primero los dientes del volante.",
+          "porque": "Limpia la cara donde apoya: por ahí vuelve la corriente a la batería."
+        },
+        {"usar": "borne-puesto", "requiere": ["arranque-nuevo"]}
+      ],
+      "quiz": [
+        {
+          "p": "Un clic fuerte y las luces no bajan. ¿Qué sospechas?",
+          "o": ["Del motor de arranque", "De la batería descargada", "Del ACPM"],
+          "c": 0,
+          "e": "Si fuera batería baja, las luces se apagarían al dar arranque."
+        },
+        {
+          "p": "¿Por dónde vuelve la corriente del arranque a la batería?",
+          "o": ["Por el agua", "Por el metal del motor y el cable a tierra", "Por el aire"],
+          "c": 1,
+          "e": "Pintura u óxido entre el arranque y la campana dan mala tierra."
+        },
+        {
+          "p": "¿Cuánto se insiste con la llave?",
+          "o": ["Hasta que prenda", "Un minuto seguido", "Pocos segundos y se descansa"],
+          "c": 2,
+          "e": "El arranque se calienta muy rápido y se quema."
+        }
+      ],
+      "lecturas": {
+        "ver-bateria": {"lee": [[12.6, "Motor apagado"], [12.4, "Dando arranque"]], "es": "bien"},
+        "ver-arranque": {"lee": [[12.4, "En la batería"], [12.2, "En el arranque"]], "es": "bien"}
+      },
+      "significados": {
+        "encender": "Si las luces no bajan, la batería tiene fuerza pero nadie la está usando. Hay que mirar el arranque y sus cables.",
+        "ver-arranque": "El clic dice que la orden llega. Si con corriente no gira, el daño está adentro del arranque.",
+        "ver-bateria": "La batería tiene toda la fuerza. Queda descartada."
+      },
+      "textos": {"encender": "Suena un solo clic y no gira. Las luces alumbran igual."}
+    },
+    {
+      "id": "calentadores",
+      "titulo": "En el páramo no prende",
+      "dificultad": 2,
+      "xp": 170,
+      "causa": "calentadores",
+      "inicio": {"sucias": ["calentadores"]},
+      "piezaFinal": "barra-calentadores",
+      "elevadorFinal": "abajo",
+      "falla": {"arranque": "gira", "humo": "blanco", "texto": "Gira y gira, bota humo blanco y no prende. Afuera hace mucho frío."},
+      "cliente": {
+        "nombre": "Don Segundo",
+        "figura": "don",
+        "texto": "Vivo en el páramo. En la mañana le doy y le doy, bota humo blanco y nada. Al mediodía, con sol, prende normal.",
+        "gracias": "¡Prendió con escarcha en el vidrio! Vamos por un caldo."
+      },
+      "sintomas": ["No prende en frío", "Humo blanco al dar arranque", "Con calor prende normal"],
+      "hallazgos": {
+        "ver-calentadores": "¡Aquí está! Tres de los cuatro no dan continuidad: están quemados.",
+        "encender": "Gira con fuerza y bota humo blanco: hay ACPM, pero le falta calor para encender."
+      },
+      "explicaHipotesis": {
+        "bornes": "Los bornes están limpios.",
+        "bateria": "Gira con fuerza: hay batería.",
+        "alternador": "La batería amanece cargada.",
+        "arranque": "Gira rápido y parejo."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "Van roscados en la culata, uno por cilindro. En la Luv real pueden quedar debajo de tubos o de la admisión: verificar en manual de taller.",
+        "seRetira": ["Barra de corriente", "Cuatro calentadores"]
+      },
+      "seguridad": ["Borne negativo suelto.", "Espera a que estén fríos: trabajan al rojo.", "Aflójalos con suavidad: si se parten, toca sacar la culata."],
+      "pasos": [
+        "epp",
+        "borne-fuera",
+        {
+          "id": "barra-fuera",
+          "titulo": "Suelta la barra de corriente",
+          "objetivo": "barra-calentadores",
+          "tipo": "quitar",
+          "accion": "Soltar sus tuercas",
+          "herramienta": "ratchet",
+          "elevador": "abajo",
+          "requiere": ["borne-fuera"],
+          "errorOrden": "La barra tiene corriente. Suelta el borne negativo.",
+          "porque": "Son tuercas muy pequeñas: guárdalas en un tarro."
+        },
+        {
+          "id": "calentadores-fuera",
+          "titulo": "Saca los calentadores",
+          "objetivo": "calentadores",
+          "tipo": "quitar",
+          "accion": "Aflojar con copa larga",
+          "herramienta": "copa-larga",
+          "elevador": "abajo",
+          "requiere": ["barra-fuera"],
+          "desecha": true,
+          "errorOrden": "La barra los tapa.",
+          "porque": "Si uno está duro, se le echa aflojatodo y se espera. Nunca a la fuerza."
+        },
+        {
+          "id": "limpiar-roscas",
+          "titulo": "Limpia las roscas",
+          "objetivo": "bloque",
+          "vista": "calentadores",
+          "tipo": "accion",
+          "accion": "Limpiar roscas y contornos",
+          "gesto": {"tipo": "frotar", "mugre": "hollin", "ancho": 190, "alto": 46, "lejos": 0.26},
+          "herramienta": "cepillo",
+          "elevador": "abajo",
+          "requiere": ["calentadores-fuera"],
+          "errorOrden": "Primero saca los calentadores.",
+          "porque": "Que la mugre no caiga al cilindro."
+        },
+        {
+          "id": "calentadores-nuevos",
+          "titulo": "Pon los calentadores nuevos",
+          "objetivo": "calentadores",
+          "tipo": "poner",
+          "accion": "Enroscar a mano y dar torque",
+          "herramienta": "torquimetro",
+          "repuesto": "calentadores",
+          "elevador": "abajo",
+          "requiere": ["limpiar-roscas"],
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Limpia primero las roscas.",
+          "porque": "Se cambian los cuatro. Verifica el voltaje: hay sistemas distintos."
+        },
+        {
+          "id": "barra-puesta",
+          "titulo": "Monta la barra",
+          "objetivo": "barra-calentadores",
+          "tipo": "poner",
+          "accion": "Apretar sus tuercas",
+          "herramienta": "ratchet",
+          "elevador": "abajo",
+          "requiere": ["calentadores-nuevos"],
+          "errorOrden": "Primero los calentadores.",
+          "porque": "Muy poca fuerza: la punta del calentador se parte fácil."
+        },
+        {"usar": "borne-puesto", "requiere": ["barra-puesta"]}
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué hacen los calentadores?",
+          "o": ["Calientan la cámara antes de arrancar en frío", "Dan chispa", "Calientan la cabina"],
+          "c": 0,
+          "e": "El diésel enciende por calor. En frío necesita esa ayuda."
+        },
+        {
+          "p": "¿Qué significa el resorte amarillo del tablero?",
+          "o": ["Falta aceite", "Espera: los calentadores están trabajando", "Puerta abierta"],
+          "c": 1,
+          "e": "Cuando se apaga, ya puedes dar arranque."
+        },
+        {
+          "p": "Gira bien, humo blanco y no prende en frío. ¿Qué indica el humo?",
+          "o": ["Que se quema aceite", "Que falta ACPM", "ACPM que sale sin quemarse"],
+          "c": 2,
+          "e": "Hay combustible y giro. Lo que falta es calor."
+        }
+      ],
+      "lecturas": {"ver-calentadores": {"lee": [0, 1, 0, 0], "es": "bajo"}},
+      "significados": {
+        "ver-calentadores": "Sin continuidad, el hilo de adentro está cortado y ya no calienta. Con tres fríos, el motor no prende en la mañana.",
+        "encender": "El humo blanco es ACPM sin quemar. Está llegando, pero el aire de los cilindros está muy frío."
+      }
+    }
+  ],
+  "quizGeneral": [
+    {
+      "p": "Las luces se apagan al dar arranque. ¿Qué pasa?",
+      "o": ["Sobra corriente", "Batería baja o bornes malos", "Falta ACPM"],
+      "c": 1,
+      "e": "El arranque pide mucha corriente y la batería no alcanza."
+    },
+    {
+      "p": "¿Quién alimenta las luces con el motor prendido?",
+      "o": ["El turbo", "El motor de arranque", "El alternador"],
+      "c": 2,
+      "e": "También recarga la batería."
+    }
+  ]
+}

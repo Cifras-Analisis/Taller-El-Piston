@@ -1,0 +1,548 @@
+{
+  "id": "aceite",
+  "orden": 2,
+  "titulo": "Problemas de aceite",
+  "subtitulo": "Presión, consumo, sudado y cambio de aceite",
+  "sistema": "aceite",
+  "vehiculo": "Chevrolet Luv 2002 4x2 · Isuzu 4JB1T diésel turbo 2.8 L",
+  "pregunta": "¿Qué pasa con el aceite?",
+  "objetivo": "Averigua qué pasa con el aceite",
+  "hipotesis": {
+    "tapa": {"nombre": "Empaque de la tapa de válvulas", "pista": "Aceite arriba del motor. Huele a quemado porque cae en el escape."},
+    "vencido": {"nombre": "Aceite y filtro vencidos", "pista": "Aceite negro, espeso y con muchos kilómetros."},
+    "colador": {"nombre": "Colador de la bomba tapado", "pista": "Hay nivel, pero no hay presión."},
+    "turbo": {"nombre": "Turbo que bota aceite", "pista": "Humo azul y el nivel baja sin gotear al piso."}
+  },
+  "inspeccion": {
+    "obligatorias": ["varilla", "encender"],
+    "minimo": 5,
+    "puntos": [
+      {
+        "id": "varilla",
+        "pieza": "varilla",
+        "accion": "Medir nivel y mirar el color",
+        "gesto": "varilla",
+        "elevador": "abajo",
+        "herramienta": "trapo",
+        "texto": "El nivel está entre MIN y MAX.",
+        "medida": "aceite",
+        "lee": 0.6,
+        "es": "bien",
+        "significa": "El motor no está perdiendo ni quemando aceite. Falta mirar en qué estado está."
+      },
+      {
+        "id": "encender",
+        "pieza": "tablero",
+        "accion": "Prender y mirar el tablero",
+        "elevador": "abajo",
+        "anim": "encender",
+        "texto": "El bombillo de aceite se apaga normal y no sale humo raro.",
+        "significa": "El aceite llega con presión a todo el motor. La bomba y el colador trabajan bien."
+      },
+      {
+        "id": "ver-tapa",
+        "pieza": "tapa-valvulas",
+        "accion": "Revisar el contorno de la tapa",
+        "gesto": {"tipo": "buscar", "cuantos": 4},
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "texto": "El contorno de la tapa de válvulas está seco.",
+        "significa": "El empaque de la tapa sigue sellando. Por aquí no se sale el aceite."
+      },
+      {
+        "id": "ver-llenado",
+        "pieza": "tapa-aceite",
+        "accion": "Mirar por la boca de llenado",
+        "gesto": {"tipo": "destapar", "titulo": "Destapa la boca de aceite", "adentro": "tapa-valvulas", "puntos": [[0.215, 1.045, 0.055]]},
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "texto": "Por dentro se ve limpio, sin costra.",
+        "significa": "El aceite se ha cambiado a tiempo: no alcanzó a volverse costra."
+      },
+      {
+        "id": "ver-turbo",
+        "pieza": "turbo",
+        "accion": "Revisar el turbo",
+        "elevador": "abajo",
+        "herramienta": "linterna",
+        "texto": "El turbo está seco por fuera y su eje no tiene juego.",
+        "significa": "El eje y los sellos del turbo están sanos. No está botando aceite."
+      },
+      {
+        "id": "ver-escape",
+        "pieza": "escape",
+        "accion": "Pasar el trapo por el escape",
+        "gesto": {"tipo": "frotar", "mugre": "hollin", "titulo": "Pasa el trapo por la punta del escape", "ancho": 70, "alto": 60},
+        "elevador": "abajo",
+        "herramienta": "trapo",
+        "requiere": ["encender"],
+        "sinRequisito": "Prende primero el motor para ver qué bota.",
+        "texto": "El trapo sale con hollín seco. Es normal en un diésel.",
+        "significa": "El hollín seco es ACPM quemado. Si el trapo saliera mojado, se estaría quemando aceite."
+      }
+    ]
+  },
+  "prueba": {
+    "titulo": "Prueba final",
+    "pasos": [
+      {
+        "id": "prueba-encender",
+        "pieza": "tablero",
+        "accion": "Prender el motor",
+        "elevador": "abajo",
+        "anim": "encender-flujo",
+        "texto": "El bombillo de aceite se apagó en pocos segundos: hay presión.",
+        "significa": "El aceite nuevo ya llegó arriba. Los primeros segundos son los que más cuidan el motor."
+      },
+      {
+        "id": "prueba-revisar",
+        "pieza": "*",
+        "accion": "Revisar que quedó seco",
+        "herramienta": "linterna",
+        "requiere": ["prueba-encender"],
+        "sinRequisito": "Primero prende el motor.",
+        "texto": "Todo seco y en su sitio.",
+        "significa": "El empaque y las tuercas aguantan la presión. El arreglo quedó bien."
+      }
+    ]
+  },
+  "trabajos": [
+    {
+      "id": "cambio-aceite",
+      "titulo": "El cambio que nunca se hizo",
+      "dificultad": 1,
+      "xp": 110,
+      "causa": "vencido",
+      "piezaFinal": "filtro-aceite",
+      "elevadorFinal": "arriba",
+      "viaje": {"texto": "Anda, pero el motor se siente áspero."},
+      "cliente": {
+        "nombre": "Don Pacho",
+        "figura": "don",
+        "texto": "Mecánico, compré esta Luv usada y nadie sabe cuándo le cambiaron el aceite. Anda bien, pero suena dura en la mañana. ¿Qué le hacemos?",
+        "gracias": "¡Suena más suavecita! Ya anoté el kilometraje para el próximo cambio."
+      },
+      "sintomas": ["No hay registro del último cambio", "Suena dura en frío", "No gotea"],
+      "hallazgos": {
+        "varilla": "Hay nivel, pero el aceite está negro, espeso y con arenilla entre los dedos.",
+        "ver-llenado": "¡Aquí está! Hay una costra negra pegada por dentro. Ese aceite lleva demasiado tiempo."
+      },
+      "explicaHipotesis": {
+        "tapa": "El contorno de la tapa está seco.",
+        "colador": "El bombillo se apaga normal: sí hay presión.",
+        "turbo": "No hay humo azul y el turbo está seco."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "El aceite sale por el tapón y el filtro va por fuera del bloque.",
+        "seRetira": ["Tapón de drenaje", "Filtro de aceite"]
+      },
+      "seguridad": ["Motor tibio, nunca hirviendo.", "Seguros del elevador puestos.", "El aceite usado va a un punto autorizado."],
+      "pasos": [
+        "epp",
+        "bandeja",
+        "quitar-tapon",
+        "filtro-fuera",
+        "filtro-nuevo",
+        "cambiar-arandela",
+        "poner-tapon",
+        {"usar": "disponer", "requiere": ["poner-tapon", "filtro-nuevo"]},
+        {"usar": "llenar", "requiere": ["disponer"]}
+      ],
+      "quiz": [
+        {
+          "p": "¿Por qué se cambia el filtro junto con el aceite?",
+          "o": ["Porque guarda aceite viejo y mugre", "Porque viene en el mismo empaque", "Solo se cambia si gotea"],
+          "c": 0,
+          "e": "El filtro viejo ensucia el aceite nuevo desde el primer minuto."
+        },
+        {
+          "p": "¿Cómo se aprieta un filtro de aceite roscado?",
+          "o": ["Con llave y toda la fuerza", "Con la mano, con el caucho aceitado", "Se deja flojo"],
+          "c": 1,
+          "e": "Con la mano basta para que el caucho selle. Con llave se daña y luego no sale."
+        },
+        {
+          "p": "¿Dónde se mira cada cuánto cambiar el aceite de esta Luv?",
+          "o": ["En el color del aceite", "En lo que diga el vecino", "En el manual, según el uso"],
+          "c": 2,
+          "e": "El manual da el intervalo. Con carga, polvo o trancones se acorta. En un diésel el aceite se pone negro muy pronto."
+        }
+      ],
+      "lecturas": {"varilla": {"lee": 0.2, "es": "bien", "sucio": true}},
+      "significados": {
+        "varilla": "En un diésel el aceite se pone negro rápido: está recogiendo el hollín, y eso es normal. Espeso y con arenilla no lo es: ya no engrasa, raspa.",
+        "ver-llenado": "La costra es aceite que se cocinó por pasar demasiados kilómetros. Puede tapar los caminos del aceite. Toca cambiar aceite y filtro."
+      }
+    },
+    {
+      "id": "tapa-valvulas",
+      "titulo": "Huele a aceite quemado",
+      "dificultad": 2,
+      "xp": 160,
+      "causa": "tapa",
+      "fuga": "tapa-valvulas",
+      "piezaFinal": "tapa-valvulas",
+      "elevadorFinal": "abajo",
+      "falla": {"texto": "Los bombillos están bien, pero sale un humito del lado del escape."},
+      "viaje": {"texto": "Cuando el motor se calienta entra olor a aceite quemado."},
+      "cliente": {
+        "nombre": "Doña Rubiela",
+        "figura": "dona",
+        "texto": "Cuando paro en un semáforo, entra a la cabina un olor a aceite quemado. Y del capó sale un humito. En el piso no hay nada. ¿Se me va a incendiar?",
+        "gracias": "¡Se acabó el olor! Ya puedo llevar a mi mamá sin que se maree."
+      },
+      "sintomas": ["Olor a aceite quemado al parar", "Humo leve bajo el capó", "No gotea al piso"],
+      "hallazgos": {
+        "ver-tapa": "¡Aquí está! El borde de la tapa está sudado y el aceite baja hacia el múltiple de escape. Por eso huele a quemado.",
+        "ver-turbo": "Le cayó aceite de arriba, pero el turbo no lo está botando."
+      },
+      "explicaHipotesis": {
+        "vencido": "El aceite viejo no moja el motor por fuera.",
+        "colador": "El bombillo se apaga normal: hay presión.",
+        "turbo": "El aceite le cae desde arriba y no hay humo azul por el escape."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "La tapa queda arriba, a la vista. Solo estorba la manguera de presión del turbo.",
+        "seRetira": ["Manguera de presión", "Tapa de válvulas", "Empaque viejo"]
+      },
+      "seguridad": ["Motor frío: el múltiple de escape está al lado.", "Aceite sobre escape caliente puede prender fuego: limpia el que cayó.", "Tapa la boca del turbo mientras esté abierta."],
+      "pasos": [
+        "epp",
+        "presion-fuera",
+        "tapa-valv-fuera",
+        "tapa-valv-limpia",
+        "empaque-tapa-nuevo",
+        "tapa-valv-puesta",
+        {"usar": "presion-puesta", "requiere": ["tapa-valv-puesta"]},
+        {"usar": "llenar", "titulo": "Completa el nivel de aceite", "requiere": ["tapa-valv-puesta"], "desde": 0.1}
+      ],
+      "quiz": [
+        {
+          "p": "¿Por qué huele a quemado si no gotea al piso?",
+          "o": ["El aceite cae en el escape caliente y se quema", "El motor está quemando ACPM", "Es olor del embrague"],
+          "c": 0,
+          "e": "Se evapora antes de llegar al piso. Además es un riesgo de incendio."
+        },
+        {
+          "p": "¿Qué pasa si aprietas demasiado la tapa de válvulas?",
+          "o": ["Sella mejor", "Se dobla y vuelve a sudar", "Sube la presión de aceite"],
+          "c": 1,
+          "e": "Se aprieta parejo, alternando y con el torque del manual."
+        },
+        {
+          "p": "¿Qué hay debajo de la tapa de válvulas?",
+          "o": ["Los pistones", "El cigüeñal", "Los balancines que abren las válvulas"],
+          "c": 2,
+          "e": "Ahí llega aceite para lubricarlos, por eso la tapa lleva empaque."
+        }
+      ],
+      "lecturas": {"varilla": {"lee": 0.1, "es": "bien"}},
+      "significados": {
+        "encender": "Sale humo por fuera del motor, no por el tubo de escape. Algo está cayendo sobre una parte caliente.",
+        "ver-tapa": "El empaque se secó y ya no sella. La fuga es pequeña, pero cae sobre el escape caliente: por eso huele y hace humo.",
+        "ver-turbo": "Que una pieza esté mojada no quiere decir que esté dañada. A esta el aceite le cayó de arriba."
+      },
+      "textos": {"encender": "El aviso de aceite se apaga normal. El humito sale del lado del motor, no del tubo de escape."}
+    },
+    {
+      "id": "colador",
+      "titulo": "Nivel lleno, bombillo prendido",
+      "dificultad": 3,
+      "xp": 230,
+      "causa": "colador",
+      "fuga": "colador",
+      "piezaFinal": "carter",
+      "elevadorFinal": "arriba",
+      "falla": {"luces": {"aceite": "prendida"}, "texto": "El bombillo de aceite no se apaga. Apagas el motor de inmediato.", "sonido": "golpeteo"},
+      "cliente": {
+        "nombre": "Don Ismael",
+        "figura": "don",
+        "texto": "Se me prendió el bombillo de la aceitera y apagué ahí mismo, como usted dice. Le medí el aceite y está lleno. El dueño anterior nunca le hizo cambios.",
+        "gracias": "¡El bombillo se apagó! Menos mal la traje en grúa y no andando."
+      },
+      "sintomas": ["Bombillo de aceite prendido", "El nivel está bien", "El motor empezó a golpetear"],
+      "hallazgos": {
+        "encender": "El bombillo no se apaga y se oye golpeteo: no hay presión. No se vuelve a prender hasta arreglarlo.",
+        "varilla": "Hay nivel de sobra. Entonces no falta aceite: el aceite no está llegando.",
+        "ver-llenado": "Hay lodo negro pegado por dentro. Si aquí hay lodo, en el fondo del cárter hay más."
+      },
+      "explicaHipotesis": {
+        "tapa": "La tapa está seca, y una fuga ahí no quita la presión.",
+        "vencido": "Cambiar solo el aceite no destapa el colador. El lodo ya está en el fondo.",
+        "turbo": "No hay humo azul y el nivel no baja."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca. Se baja el cárter.",
+        "detalle": "Si con el colador limpio sigue sin presión, se mide con manómetro. Una bomba o unas bancadas gastadas sí pueden terminar en reparación con motor afuera.",
+        "seRetira": ["Tapón", "Cárter y empaque", "Colador", "Filtro de aceite"]
+      },
+      "seguridad": ["Con el bombillo prendido no se maneja: se apaga y se llama grúa.", "Drena todo antes de soltar el cárter.", "Seguros del elevador puestos."],
+      "pasos": [
+        "epp",
+        "bandeja",
+        "quitar-tapon",
+        "filtro-fuera",
+        "aflojar-carter",
+        "bajar-carter",
+        {
+          "id": "colador-fuera",
+          "titulo": "Saca el colador",
+          "objetivo": "colador",
+          "tipo": "quitar",
+          "accion": "Soltar el tubo y el colador",
+          "herramienta": "ratchet",
+          "elevador": "arriba",
+          "requiere": ["bajar-carter"],
+          "errorOrden": "El cárter lo tapa.",
+          "porque": "Está forrado en lodo. Así la bomba solo chupa aire."
+        },
+        {
+          "id": "colador-limpio",
+          "titulo": "Lava el colador",
+          "objetivo": "colador",
+          "estado": "suelta",
+          "tipo": "accion",
+          "accion": "Lavar la malla",
+          "gesto": {"tipo": "frotar", "mugre": "grasa", "ancho": 100, "alto": 70},
+          "herramienta": "desengrasante",
+          "requiere": ["colador-fuera"],
+          "anim": "lavar",
+          "porque": "La malla queda sin lodo ni hilachas. Si está rota, se cambia."
+        },
+        "limpiar-superficies",
+        {
+          "id": "colador-puesto",
+          "titulo": "Monta el colador",
+          "objetivo": "colador",
+          "tipo": "poner",
+          "accion": "Atornillar con torque",
+          "herramienta": "torquimetro",
+          "elevador": "arriba",
+          "requiere": ["colador-limpio"],
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Lávalo primero: por eso no había presión.",
+          "porque": "Si el sello del tubo queda mal, la bomba chupa aire y sigue sin presión."
+        },
+        {
+          "usar": "empaque-nuevo",
+          "requiere": ["limpiar-superficies", "colador-puesto"],
+          "errorOrden": "Falta limpiar las superficies o montar el colador."
+        },
+        "montar-carter",
+        "torque-carter",
+        "filtro-nuevo",
+        "cambiar-arandela",
+        {"usar": "poner-tapon", "requiere": ["cambiar-arandela", "torque-carter"], "errorOrden": "Primero el cárter apretado y la arandela nueva."},
+        {"usar": "disponer", "requiere": ["poner-tapon", "filtro-nuevo"]},
+        "llenar"
+      ],
+      "quiz": [
+        {
+          "p": "Hay nivel de aceite, pero el bombillo no se apaga. ¿Qué significa?",
+          "o": ["El bombillo está mal pintado", "Puede no haber presión: apaga ya", "Falta gasolina"],
+          "c": 1,
+          "e": "Nivel y presión son cosas distintas. Sin presión, el motor se funde en muy poco tiempo."
+        },
+        {
+          "p": "¿Qué hace el colador?",
+          "o": ["Evita que la bomba chupe mugre gruesa", "Enfría el aceite", "Mide el nivel"],
+          "c": 0,
+          "e": "Es una malla en el fondo del cárter. Si se tapa, la bomba no tiene qué mandar."
+        },
+        {
+          "p": "Lavaste el colador y sigue sin presión. ¿Qué sigue?",
+          "o": ["Echar aceite más espeso y salir", "Quitar el bombillo", "Medir con manómetro y revisar bomba y bancadas"],
+          "c": 2,
+          "e": "El aceite espeso solo esconde el problema."
+        }
+      ],
+      "lecturas": {"varilla": {"lee": 0.7, "es": "bien", "sucio": true}},
+      "significados": {
+        "encender": "Sin presión, los metales se rozan en seco y el motor se puede fundir en minutos. Por eso se apaga de una vez.",
+        "varilla": "Esto confunde a cualquiera: puede haber mucho aceite y nada de presión. La varilla dice cuánto hay. El aviso del tablero dice si está llegando.",
+        "ver-llenado": "El lodo es aceite viejo y espeso. Se va al fondo y tapa la malla por donde chupa la bomba, como un pitillo tapado."
+      }
+    },
+    {
+      "id": "turbo-aceite",
+      "titulo": "La Luv que fuma azul",
+      "dificultad": 3,
+      "xp": 240,
+      "causa": "turbo",
+      "fuga": "turbo",
+      "piezaFinal": "turbo",
+      "elevadorFinal": "abajo",
+      "falla": {"humo": "azul", "sonido": "silbido", "texto": "Los bombillos se apagan, pero el escape bota humo azul."},
+      "viaje": {"texto": "Mira hacia atrás (tecla C): al acelerar sale humo azul."},
+      "ruta": {"siente": "Acelera en la subida y mira hacia atrás (tecla C).", "texto": "Subió con fuerza y sin humo azul."},
+      "cliente": {
+        "nombre": "Don Libardo",
+        "figura": "don",
+        "texto": "Le echo un cuarto de aceite cada semana y no gotea ni una gota. Eso sí, cuando acelero sale un humo azul que da pena. ¿Tocó reparar el motor?",
+        "gracias": "¡Sin humo! Y yo ya estaba vendiendo la vaca para reparar el motor."
+      },
+      "sintomas": ["Humo azul al acelerar", "Consume aceite sin gotear", "Silbido fuerte"],
+      "hallazgos": {
+        "ver-turbo": "¡Aquí está! Hay aceite en la salida del turbo y el eje se mueve de lado a lado. Sus sellos ya no aguantan.",
+        "ver-escape": "El trapo sale mojado de aceite. Eso no es hollín normal.",
+        "varilla": "Está por debajo de MIN y no hay fugas a la vista. Ese aceite se está quemando."
+      },
+      "explicaHipotesis": {
+        "tapa": "La tapa está seca.",
+        "vencido": "El aceite viejo no explica el juego del eje ni el humo azul.",
+        "colador": "El bombillo se apaga: hay presión."
+      },
+      "motorFuera": {
+        "necesario": false,
+        "resumen": "El motor no se saca.",
+        "detalle": "El turbo va atornillado al múltiple de escape. Antes de culparlo se revisa el respiradero del motor y su tubo de retorno: tapados también botan aceite.",
+        "seRetira": ["Mangueras de aire", "Tubo de aceite", "Unión con el escape", "Turbo"]
+      },
+      "seguridad": ["Todo en frío: el turbo trabaja al rojo.", "Tapa cada boca abierta con trapo limpio.", "Nunca metas la mano en la entrada del turbo con el motor prendido."],
+      "pasos": [
+        "epp",
+        "manguera-aire-fuera",
+        "presion-fuera",
+        {
+          "id": "tubo-turbo-fuera",
+          "titulo": "Suelta el tubo de aceite del turbo",
+          "objetivo": "tubo-aceite-turbo",
+          "tipo": "quitar",
+          "accion": "Soltar el tubo de aceite",
+          "herramienta": "llave-mixta",
+          "elevador": "abajo",
+          "requiere": ["epp"],
+          "errorOrden": "Antes de empezar, ponte gafas y guantes.",
+          "porque": "Si está tapado con carbón, el turbo nuevo se daña igual. Se limpia o se cambia."
+        },
+        {
+          "id": "bajante-fuera",
+          "titulo": "Suelta el tubo de escape",
+          "objetivo": "bajante",
+          "tipo": "quitar",
+          "accion": "Soltar la brida del escape",
+          "herramienta": "ratchet",
+          "elevador": "abajo",
+          "requiere": ["epp"],
+          "errorOrden": "Antes de empezar, ponte gafas y guantes.",
+          "porque": "Esas tuercas viven oxidadas: se aflojan con aflojatodo y paciencia."
+        },
+        {
+          "id": "turbo-fuera",
+          "titulo": "Retira el turbo",
+          "objetivo": "turbo",
+          "tipo": "quitar",
+          "accion": "Soltar del múltiple",
+          "herramienta": "ratchet",
+          "elevador": "abajo",
+          "requiere": ["manguera-aire-fuera", "presion-fuera", "tubo-turbo-fuera", "bajante-fuera"],
+          "desecha": true,
+          "errorOrden": "Todavía está amarrado: revisa mangueras, tubo de aceite y escape.",
+          "porque": "Se cambia completo o se manda a un laboratorio de turbos. Su eje se balancea con máquina."
+        },
+        {
+          "id": "limpiar-multiple",
+          "titulo": "Limpia la base del múltiple",
+          "objetivo": "multiple-escape",
+          "tipo": "accion",
+          "accion": "Limpiar la cara del múltiple",
+          "gesto": {"tipo": "frotar", "mugre": "hollin", "en": [-0.05, 0.92, 0.247], "ancho": 74, "alto": 74, "lejos": 0.12, "radio": 0.6},
+          "herramienta": "espatula",
+          "elevador": "abajo",
+          "requiere": ["turbo-fuera"],
+          "anim": "lavar",
+          "errorOrden": "El turbo la tapa.",
+          "porque": "El empaque nuevo necesita una cara lisa. Si queda fuga, se pierde fuerza."
+        },
+        {
+          "id": "turbo-nuevo",
+          "titulo": "Monta el turbo nuevo",
+          "objetivo": "turbo",
+          "tipo": "poner",
+          "accion": "Atornillar con torque",
+          "herramienta": "torquimetro",
+          "repuesto": "turbo",
+          "elevador": "abajo",
+          "requiere": ["limpiar-multiple"],
+          "torque": "verificar en manual de taller Isuzu 4JB1T",
+          "errorOrden": "Limpia primero la base.",
+          "porque": "Con empaques nuevos. Compara la referencia con el viejo antes de montarlo."
+        },
+        {
+          "id": "tubo-turbo-puesto",
+          "titulo": "Echa aceite al turbo y conecta su tubo",
+          "objetivo": "tubo-aceite-turbo",
+          "tipo": "poner",
+          "accion": "Cebar y conectar el tubo",
+          "herramienta": "llave-mixta",
+          "elevador": "abajo",
+          "requiere": ["turbo-nuevo"],
+          "errorOrden": "Primero monta el turbo.",
+          "porque": "Si arranca seco, el eje se raya en segundos. Por eso se le echa aceite antes de conectar."
+        },
+        {
+          "id": "bajante-puesta",
+          "titulo": "Conecta el tubo de escape",
+          "objetivo": "bajante",
+          "tipo": "poner",
+          "accion": "Apretar la brida",
+          "herramienta": "ratchet",
+          "elevador": "abajo",
+          "requiere": ["turbo-nuevo"],
+          "errorOrden": "Primero monta el turbo.",
+          "porque": "Con empaque nuevo, para que no sople."
+        },
+        {"usar": "presion-puesta", "requiere": ["turbo-nuevo"]},
+        {"usar": "manguera-aire-puesta", "requiere": ["turbo-nuevo"]},
+        {"usar": "llenar", "titulo": "Completa el nivel de aceite", "requiere": ["tubo-turbo-puesto"], "desde": -0.4}
+      ],
+      "quiz": [
+        {
+          "p": "¿Qué indica el humo azul?",
+          "o": ["Que se está quemando aceite", "Que sobra aire", "Que hay agua en el ACPM"],
+          "c": 0,
+          "e": "Azul es aceite. Negro es ACPM mal quemado. Blanco puede ser ACPM sin quemar o agua."
+        },
+        {
+          "p": "¿Qué se hace antes del primer arranque con turbo nuevo?",
+          "o": ["Acelerar a fondo", "Echarle aceite al turbo", "Nada especial"],
+          "c": 1,
+          "e": "El eje flota en aceite. Seco se daña en segundos."
+        },
+        {
+          "p": "Después de una subida larga, ¿cómo se apaga un motor turbo?",
+          "o": ["De una vez", "Con un acelerón", "Dejándolo un rato en mínima"],
+          "c": 2,
+          "e": "Así el aceite alcanza a enfriar el turbo antes de dejar de circular."
+        }
+      ],
+      "lecturas": {"varilla": {"lee": -0.4, "es": "bajo"}},
+      "significados": {
+        "encender": "El humo azul es aceite quemándose. Falta saber por dónde se está colando.",
+        "ver-turbo": "El eje debe girar sin bailar. Si se mueve de lado a lado, se gastó donde se apoya, y el aceite se pasa al escape.",
+        "ver-escape": "Por aquí solo debería salir humo. Si sale aceite, se cuela por el turbo o por los cilindros.",
+        "varilla": "El aceite que falta y no mancha el piso se está quemando dentro del motor."
+      },
+      "textos": {"encender": "El aviso de aceite se apaga normal, pero por el escape sale humo azul."}
+    }
+  ],
+  "quizGeneral": [
+    {
+      "p": "¿Cuál es la diferencia entre nivel y presión de aceite?",
+      "o": ["Son lo mismo", "Nivel es cuánto hay; presión es si está llegando", "El nivel lo mide el bombillo"],
+      "c": 1,
+      "e": "La varilla mide el nivel. El bombillo avisa si falta presión."
+    },
+    {
+      "p": "El aceite aparece como café con leche. ¿Qué pasó?",
+      "o": ["Se mezcló con agua o refrigerante", "Es aceite nuevo", "Le echaron ACPM"],
+      "c": 0,
+      "e": "No se prende el motor. Hay que buscar por dónde se mezcla: empaque de culata, culata o enfriador de aceite."
+    }
+  ]
+}
