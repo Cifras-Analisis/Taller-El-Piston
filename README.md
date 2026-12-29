@@ -3,6 +3,8 @@
 Juego educativo 3D de mecánica con una Chevrolet Luv 2002 y motor Isuzu 4JB1T.
 Trae **8 casos con 33 trabajos**: aceite, varadas en carretera, refrigeración, ACPM, turbo, correas y eléctrico. La lista está en [PLAN.md](PLAN.md).
 
+**Página del juego:** https://cifras-analisis.github.io/Taller-El-Piston/
+
 Cada trabajo empieza en la carretera:
 
 1. Hablas con el cliente, que te espera al lado de la camioneta y te saluda.

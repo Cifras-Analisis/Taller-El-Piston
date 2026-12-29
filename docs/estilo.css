@@ -1,0 +1,78 @@
+/* Página de Taller El Pistón: los colores y las letras del juego. Todo se sirve desde esta carpeta. */
+@font-face { font-family: 'Barlow Condensed'; src: url('barlow-condensed-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Barlow; src: url('barlow-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: Barlow; src: url('barlow-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root { --tinta: #12253a; --suave: #44576a; --azul: #1f4e8c; --azul2: #173c6d; --amarillo: #f5b01e; --rojo: #b92d1c; --verde: #1f7a45; --papel: #fbfcfd; --raya: #cfd9e2; --fondo2: #e9eef2; color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 500 1.0625rem/1.55 Barlow, 'Segoe UI', sans-serif; }
+img { display: block; width: 100%; height: auto; }
+h1, h2, h3 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.04; margin: 0; text-wrap: balance; letter-spacing: -.005em; }
+h2 { font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem); }
+h3 { font-size: 1.6rem; }
+p { margin: 0; max-width: 62ch; text-wrap: pretty; }
+a { color: var(--azul); text-underline-offset: .16em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 2px; }
+.w { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.saltar { position: absolute; left: -999px; } .saltar:focus { left: 10px; top: 10px; z-index: 9; background: #fff; padding: 10px 14px; }
+
+/* Portada: el aviso del taller sobre la camioneta */
+.portada { position: relative; background: #aeb9c2; }
+.portada > img { height: min(860px, 100vh); min-height: 620px; object-fit: cover; object-position: 60% 60%; }
+.aviso { position: absolute; left: max(20px, calc(50% - 580px)); bottom: clamp(20px, 6vh, 64px); width: min(500px, 100% - 40px); background: var(--azul); color: #fff; border-bottom: 10px solid var(--rojo); padding: 28px 30px 28px; box-shadow: 0 18px 50px rgb(10 24 40 / .4); }
+.aviso .marca { font: 700 1.25rem/1 'Barlow Condensed', sans-serif; color: #fff; }
+.aviso h1 { font-size: clamp(2.9rem, 2.2rem + 2.6vw, 4.3rem); line-height: .96; color: var(--amarillo); margin: 10px 0 16px; }
+.aviso p + p { margin-top: 14px; font-size: 1rem; color: #dce7f4; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 24px; margin-top: 20px; border: 0; border-radius: 5px; background: var(--amarillo); color: #16202b; font: 700 1.35rem/1.1 'Barlow Condensed', sans-serif; text-decoration: none; }
+.boton:hover { background: #ffc13b; }
+
+section { padding: clamp(56px, 8vw, 104px) 0 0; }
+.entrada { margin-top: 14px; color: var(--suave); font-size: 1.12rem; }
+
+/* El reto: una orden de trabajo */
+.orden { margin-top: 32px; border: 3px solid var(--azul); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: #fff; }
+.queja { background: var(--azul); color: #fff; padding: clamp(22px, 3vw, 38px); display: flex; flex-direction: column; gap: 16px; }
+.queja .quien { font: 700 1.3rem/1.1 'Barlow Condensed', sans-serif; color: var(--amarillo); }
+.queja blockquote { margin: 0; font-size: clamp(1.2rem, 1.05rem + .7vw, 1.5rem); line-height: 1.38; }
+.queja .cuenta { margin-top: auto; color: #cfdef0; font-size: 1rem; }
+.causas { padding: clamp(20px, 3vw, 34px); display: grid; gap: 10px; align-content: start; }
+.causas button { text-align: left; padding: 13px 16px; min-height: 52px; border: 2px solid var(--raya); border-radius: 5px; background: var(--papel); font-weight: 700; }
+.causas button:hover:not(:disabled) { border-color: var(--azul); background: #eef4fb; }
+.causas button:disabled { cursor: default; color: var(--suave); }
+.causas button[data-r='bien'] { background: var(--verde); border-color: var(--verde); color: #fff; } .causas button[data-r='mal'] { background: #fff; border-color: var(--rojo); color: var(--rojo); text-decoration: line-through; }
+.dice { min-height: 6.4em; padding-top: 6px; } .dice b { display: block; }
+.causas .sigue { justify-self: start; background: var(--amarillo); border-color: var(--amarillo); color: #16202b; padding-inline: 24px; } .causas .sigue:hover { background: #ffc13b; border-color: #ffc13b; }
+
+/* Un trabajo, de la carretera al taller */
+.pasos { list-style: none; counter-reset: p; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(22px, 3.4vw, 44px); }
+.pasos li { counter-increment: p; }
+.pasos img { border-radius: 6px; border: 1px solid var(--raya); }
+.pasos h3 { margin: 18px 0 6px; } .pasos h3::before { content: counter(p) '. '; color: var(--rojo); }
+.pasos p { color: var(--suave); }
+
+/* El tablero de los 33 trabajos */
+.tablero { background: var(--azul2); color: #fff; margin-top: clamp(64px, 9vw, 116px); padding: clamp(48px, 7vw, 88px) 0; border-block: 10px solid var(--amarillo); }
+.tablero .entrada { color: #cfdef0; }
+.casos { margin: 36px 0 0; columns: 4 230px; column-gap: 34px; }
+.casos > div { break-inside: avoid; margin-bottom: 30px; }
+.casos h3 { color: var(--amarillo); font-size: 1.45rem; padding-bottom: 8px; border-bottom: 2px solid rgb(255 255 255 / .25); }
+.casos ul { list-style: none; margin: 8px 0 0; padding: 0; } .casos li { padding: 4px 0; line-height: 1.35; }
+
+.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px clamp(24px, 5vw, 70px); margin-top: 30px; }
+.dos h3 { margin-bottom: 8px; } .dos p { color: var(--suave); } .dos p + p { margin-top: 10px; }
+.bajar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: center; margin-top: 28px; padding: clamp(22px, 3vw, 36px); background: var(--fondo2); border-left: 10px solid var(--rojo); }
+.bajar .boton { margin: 0; } .bajar p { color: var(--suave); }
+.preguntas { margin-top: 26px; } details { border-top: 2px solid var(--raya); } details:last-child { border-bottom: 2px solid var(--raya); }
+summary { cursor: pointer; padding: 16px 0; font: 700 1.4rem/1.2 'Barlow Condensed', sans-serif; } details p { padding: 0 0 20px; color: var(--suave); }
+footer { margin-top: clamp(64px, 9vw, 110px); background: var(--fondo2); padding: 36px 0 50px; font-size: 1rem; }
+footer ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 7px; } footer p + p { margin-top: 8px; }
+@media (max-width: 860px) {
+  .orden, .dos, .bajar { grid-template-columns: minmax(0, 1fr); } .dice { min-height: 0; }
+}
+@media (max-width: 620px) {
+  .w { width: calc(100% - 32px); }
+  .portada > img { height: 300px; min-height: 0; object-position: 66% 60%; } .aviso { position: static; width: auto; padding: 24px 16px 26px; box-shadow: none; } .aviso .boton { width: 100%; }
+  .pasos { grid-template-columns: minmax(0, 1fr); gap: 34px; } .bajar .boton { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
