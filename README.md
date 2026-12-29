@@ -57,7 +57,13 @@ Para volver a crear el `.exe` después de un cambio: cierra el juego y corre `np
 | Girar el timón | A / D |
 | Cambiar vista / saltar el viaje | C / N |
 
-Las flechas del piso y la señal amarilla muestran a dónde ir y a cuántos metros. En modo Mecánico no salen mientras trabajas: tú decides.
+Las flechas del piso y la señal amarilla muestran a dónde ir y a cuántos metros.
+
+### Con guía y sin guía
+
+Los 33 trabajos llevan guía: el juego señala cada paso y explica para qué es.
+
+Cuando los terminas todos, en el menú se abre la **Prueba sin guía**. Sale un trabajo al azar, sin decirte cuál es, y nadie te señala los pasos. No se repite ninguno hasta que resuelvas los 33. Si te atascas puedes pedir una pista por 15 XP, pero ese trabajo no cuenta y puede volver a salir. Las reglas están en `src/juego/sinGuia.js`.
 
 ### Movimientos con las manos
 

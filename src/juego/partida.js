@@ -7,8 +7,9 @@ import repuestos from '../datos/repuestos.json';
 // Fases: cliente → viaje (solo si se arregla en el taller) → inspeccion → hipotesis → reparacion → prueba → fin
 
 export class Partida {
-  constructor(caso, trabajo, modo, mundo) {
-    this.caso = caso; this.trabajo = trabajo; this.modo = modo; this.mundo = mundo;
+  // guiada: la guía señala cada paso. Solo va sin guía la prueba con trabajos al azar.
+  constructor(caso, trabajo, guiada, mundo) {
+    this.caso = caso; this.trabajo = trabajo; this.guiada = guiada; this.mundo = mundo;
     this.fase = 'cliente';
     this.puntos = caso.inspeccion.puntos.map((p) => {
       const hallazgo = trabajo.hallazgos[p.id]; // si no hay falla ahí, vale el texto del caso, a menos que el trabajo tenga el suyo
@@ -86,7 +87,7 @@ export class Partida {
       return { tipo: 'aviso', texto: t.elevador === 'arriba' ? 'No alcanzas. Sube la camioneta con el control del elevador.' : 'Esto se hace con la camioneta en el piso. Baja el elevador.' };
     }
     if (t.herramienta && activo !== t.herramienta) {
-      const dilo = this.modo === 'aprendiz' ? ` Necesitas: ${herramientas[t.herramienta].nombre}.` : '';
+      const dilo = this.guiada ? ` Necesitas: ${herramientas[t.herramienta].nombre}.` : '';
       if (!activo || !herramientas[activo]) return { tipo: 'aviso', texto: `Con la mano no se puede. Escoge una herramienta.${dilo}` };
       return { tipo: this.fase === 'reparacion' ? 'precision' : 'aviso', texto: `${herramientas[activo].nombre} no sirve para esto.${dilo}` };
     }
@@ -119,7 +120,7 @@ export class Partida {
   // Pieza cuyo hueco se muestra en azul.
   huecoVisible() {
     if (this.fase !== 'reparacion') return null;
-    const t = this.pendientes().find((x) => x.tipo === 'poner' && !this.falta(x).length && !this.mundo.piezas[x.objetivo].quieto && (x.repuesto || this.modo === 'aprendiz'));
+    const t = this.pendientes().find((x) => x.tipo === 'poner' && !this.falta(x).length && !this.mundo.piezas[x.objetivo].quieto && (x.repuesto || this.guiada));
     return t ? t.objetivo : null;
   }
 

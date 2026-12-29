@@ -117,10 +117,10 @@ async function agarrar(juego, o) {
 }
 
 // parar: id de tarea en la que se detiene, para mirar o tomar una foto.
-export async function jugar(idTrabajo, { modo = 'aprendiz', parar } = {}) {
+export async function jugar(idTrabajo, { guiada = true, parar } = {}) {
   const { juego } = window.__juego;
   const caso = juego.ui.casos.find((c) => c.trabajos.some((t) => t.id === idTrabajo)); juego.manejo.piloto = true;
-  if (juego.partida?.trabajo.id !== idTrabajo) juego.empezar(caso, caso.trabajos.find((t) => t.id === idTrabajo), modo);
+  if (juego.partida?.trabajo.id !== idTrabajo) juego.empezar(caso, caso.trabajos.find((t) => t.id === idTrabajo), guiada);
   const p = juego.partida; const c = juego.cinturon; const diario = [];
   let maximo = 0;
   for (let vuelta = 0; vuelta < 160; vuelta++) {
@@ -259,7 +259,7 @@ export async function tiempos(quien = () => real()) {
   const medir = async (nombre) => { await correr(() => false, 40); R.render = dibujar; r[nombre] = { ...await quien(nombre), dibujos: R.info.render.calls, miles: Math.round(R.info.render.triangles / 1000) }; callado(); };
   j.menu(); await medir('menú');
   const c = j.ui.casos.find((x) => x.trabajos.some((t) => t.id === 'filtro-aire')); g.piloto = true;
-  j.empezar(c, c.trabajos.find((t) => t.id === 'filtro-aire'), 'aprendiz'); await medir('inicio en la vía');
+  j.empezar(c, c.trabajos.find((t) => t.id === 'filtro-aire')); await medir('inicio en la vía');
   j.tocar(j.objetivo); await correr(() => j.ui.modalAbierto()); (texto('Llevarla') || texto('Empezar')).click(); j.tocar(j.objetivo);
   await correr(() => g.modo === 'viaje' && g.s > 60, 2400); await medir('manejando, adentro');
   g.cambiarVista(); await medir('manejando, desde atrás');
@@ -291,7 +291,7 @@ export async function salidas() {
   const telon = () => +j.ui.telon.style.opacity;
   const montar = async (id) => {
     const c = j.ui.casos.find((x) => x.trabajos.some((t) => t.id === id));
-    j.menu(); j.empezar(c, c.trabajos.find((t) => t.id === id), 'aprendiz');
+    j.menu(); j.empezar(c, c.trabajos.find((t) => t.id === id));
     j.tocar(j.objetivo); await correr(() => j.ui.modalAbierto());
     (texto('Llevarla') || texto('Empezar')).click(); j.tocar(j.objetivo);
   };

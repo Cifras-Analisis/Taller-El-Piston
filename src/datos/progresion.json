@@ -10,7 +10,7 @@
     {"xp": 4400, "nombre": "Maestro inyectorista"},
     {"xp": 6000, "nombre": "Leyenda del 4JB1T"}
   ],
-  "xp": {"pista": 15, "quizAcierto": 15, "sinErrores": 40, "repasoAcierto": 5, "factorAprendiz": 0.6},
+  "xp": {"pista": 15, "quizAcierto": 15, "sinErrores": 40, "repasoAcierto": 5, "factorConGuia": 0.6},
   "insignias": [
     {"id": "primera", "nombre": "Primera gota", "texto": "Termina tu primer trabajo."},
     {"id": "ojo", "nombre": "Ojo clínico", "texto": "Acierta el diagnóstico al primer intento."},

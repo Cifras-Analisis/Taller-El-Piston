@@ -1,5 +1,7 @@
 # Casos del juego
 
+Todos llevan guía. Al terminar los 33 se abre la prueba sin guía, que los saca al azar.
+
 Todos se juegan de principio a fin y los movimientos los hace el jugador: girar, jalar, encajar, bombear, frotar, medir y buscar. Los números que salen (voltajes, tensión de la correa, luz de válvulas, presión de aceite) dicen de qué manual o guía vienen. Los que no se pudieron confirmar dicen "verificar en manual de taller Isuzu 4JB1T".
 
 ## 1. Fugas de aceite

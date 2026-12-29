@@ -54,12 +54,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .perfil > div:first-child { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
 .progreso { height: 9px; background: var(--fondo2); border-radius: 5px; overflow: hidden; }
 .progreso i { display: block; height: 100%; background: var(--amarillo); transition: width .4s; }
-.modos { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.modos legend { padding: 0; margin-bottom: 6px; font-weight: 700; }
-.modos label { padding: 10px 12px; border: 2px solid var(--raya); border-radius: 6px; cursor: pointer; display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; }
-.modos label.elegido { border-color: var(--azul); background: #eef4fb; }
-.modos span { grid-column: 1 / -1; font-size: 14px; color: var(--suave); line-height: 1.3; margin-top: 3px; }
-.modos input { accent-color: var(--azul); margin: 0; width: 17px; height: 17px; }
+.sinGuia { padding: 12px 14px 14px; border: 2px solid var(--raya); border-radius: 6px; display: grid; gap: 8px; }
+.sinGuia h3 { font-size: 24px; }
+.sinGuia.abierta { border-color: var(--azul); background: #eef4fb; }
 .trabajos { list-style: none; padding: 0; margin-top: 10px; border-top: 1px solid var(--raya); }
 .trabajos button { width: 100%; text-align: left; background: none; padding: 11px 8px; border-bottom: 1px solid var(--raya); display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; align-items: center; }
 .trabajos button:hover { background: #eef4fb; }
@@ -349,6 +346,7 @@ label.columna { font-size: 15px; }
 .columna .principal { touch-action: none; user-select: none; }
 .columna .principal:active { background: var(--amarillo); color: var(--tinta); }
 .estrellas { display: flex; justify-content: center; gap: 26px; }
+.dialogo:has(.estrellas) > .acciones { position: sticky; bottom: -16px; padding: 10px 0 14px; margin-bottom: -14px; background: var(--papel); box-shadow: 0 -8px 8px var(--papel); } /* con insignias la ventana es larga: los botones siempre se ven */
 .estrella { text-align: center; font-weight: 700; }
 .estrella i { display: block; width: 58px; height: 58px; color: var(--amarillo); margin: 0 auto; }
 .estrella.apagada { color: var(--suave); }

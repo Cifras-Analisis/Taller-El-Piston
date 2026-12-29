@@ -16,6 +16,7 @@ import { ejecutar } from './acciones.js';
 import { Manejo } from './manejo.js';
 import { razonGrua } from './grua.js';
 import { cerrarTrabajo } from './cierre.js';
+import { sortear } from './sinGuia.js';
 import { surtido } from './pasos.js';
 import { Gestos } from './gestos.js';
 import { Alcance } from './alcance.js';
@@ -78,7 +79,7 @@ export class Juego {
   #soltarTodo() { this.personaje.cancelar(); this.gestos.cancelar(); cancelarAnimaciones(); this.manejo.cancelar(); this.manos.terminar(); this.llenado = null; }
 
   // Todos los trabajos empiezan en la berma: la camioneta varada y el cliente al lado.
-  empezar(caso, trabajo, modo) {
+  empezar(caso, trabajo, guiada = true) {
     this.turno++;
     this.#soltarTodo();
     this.ocupado = false; this.circuito = null; this.alcance.marcada = null;
@@ -89,7 +90,7 @@ export class Juego {
     this.mundo.abrirCapo(0);
     const ropa = [trabajo.cliente.figura, caso.orden + caso.trabajos.indexOf(trabajo)];
     this.mundo.cliente.vestir(...ropa); this.mundo.ocupantes.subir(...ropa);
-    this.partida = new Partida(caso, trabajo, modo, this.mundo);
+    this.partida = new Partida(caso, trabajo, guiada, this.mundo);
     this.#nivelar();
     if (caso.mugre) this.mundo.efectos.mugre.visible = true; // la fuga se ve después de lavar y prender
     else this.mundo.efectos.mostrarFuga(trabajo.fuga);
@@ -99,6 +100,9 @@ export class Juego {
     this.ui.irATaller();
     this.refrescar();
   }
+
+  // Prueba sin guía: un trabajo cualquiera
+  empezarAlAzar() { const { caso, trabajo } = sortear(this.ui.casos); this.empezar(caso, trabajo, false); }
 
   // El depósito de refrigerante y el separador muestran lo mismo que vas a leer en la revisión
   #nivelar() { this.mundo.piezas.deposito.malla.userData.nivel(this.partida.puntos.find((p) => p.medida === 'refrigerante')?.lee ?? 0.6); this.mundo.piezas.separador.malla.userData.nivel(this.partida.puntos.find((p) => p.medida === 'agua')?.lee ?? 0.12); }
@@ -261,7 +265,9 @@ export class Juego {
     }
     const { clase, id, lugar } = obj.userData;
     son.clic();
-    if (this.partida.fase !== 'viaje' && this.alcance.suelto(obj) && !this.alcance.llega(obj)) { // lo que se agarra: toca acercarse
+    const lejos = this.partida.fase !== 'viaje' && this.alcance.suelto(obj) && !this.alcance.llega(obj);
+    if (!lejos && this.alcance.marcada) { this.alcance.marcada = null; this.refrescar(); } // ya llegaste, o te fuiste a otra cosa: la señal vuelve a lo que sigue
+    if (lejos) { // lo que se agarra: toca acercarse
       this.alejar(); this.alcance.marcar(obj);
     } else if (clase === 'herramienta' || clase === 'repuesto') {
       this.alcance.tomar(obj);
@@ -370,10 +376,10 @@ export class Juego {
     if (this.partida !== p) return; // salió al menú sin terminar de leer
     if (despues) { const { turno } = this; this.ocupado = true; await despues(); if (turno !== this.turno) return; this.ocupado = false; this.refrescar(); }
     if (p.fase === 'fin') { cerrarTrabajo(this); return; }
-    // Deja la tarjeta abierta si la pieza todavía tiene algo por hacer, o si lo que sigue es volver a ponerla.
+    // Deja la tarjeta abierta si a la pieza ya se le puede hacer algo más, o si lo que sigue es volver a ponerla.
     const id = t.objetivo || t.pieza; const pieza = this.mundo.piezas[id];
     const { id: otra, clase } = this.objetivo?.userData || {}; const sigueAqui = otra === id && clase !== 'repuesto';
-    if (this.foco === id && (sigueAqui || (pieza.malla.parent === pieza.padre && p.accionesDe(id).length))) this.ui.tarjeta(id, p);
+    if (this.foco === id && (sigueAqui || (pieza.malla.parent === pieza.padre && p.accionesDe(id).some((x) => !p.falta(x).length)))) this.ui.tarjeta(id, p);
   }
 
   diagnosticar() {
@@ -440,7 +446,7 @@ export class Juego {
     if (!p) return;
     this.mundo.mostrarFantasma(p.huecoVisible());
     const g = this.guia = p.guia(this.cinturon); const marcada = this.alcance.pendiente;
-    const guiado = p.modo === 'aprendiz' || ['cliente', 'viaje', 'prueba'].includes(p.fase) || this.pistaVigente;
+    const guiado = p.guiada || ['cliente', 'viaje', 'prueba'].includes(p.fase) || this.pistaVigente;
     this.objetivo = marcada || (guiado && g.objeto) || null; this.rutaVista = null;
     this.desde = this.objetivo && this.#vistaDe(this.objetivo.userData.id); // desde dónde se hace lo que sigue
     this.mundo.senalar(this.objetivo);
@@ -462,7 +468,7 @@ export class Juego {
   irAlObjetivo() {
     if (this.ocupado || !this.partida) return;
     const { tarea, diagnostico } = this.guia; const o = this.objetivo; const p = this.partida;
-    if (diagnostico && p.modo === 'aprendiz') this.diagnosticar();
+    if (diagnostico && p.guiada) this.diagnosticar();
     else if (tarea && this.ui.fichaDe(o?.userData.id) && p.lista(tarea, this.cinturon)) this.seguir(tarea);
     else if (o && this.alcance.suelto(o) && !this.alcance.llega(o)) { this.alejar(); this.ui.insistir(); } // si mirabas una pieza de cerca, vuelve a verse el camino
     else if (o) this.tocar(o);

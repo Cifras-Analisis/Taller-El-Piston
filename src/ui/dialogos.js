@@ -121,17 +121,21 @@ export class Dialogos {
     });
   }
 
+  // prueba: fue un trabajo al azar, sin guía. seAbre: con este se abrió esa prueba
   resultado(r) {
+    const cierra = (fn) => () => { this.cerrar(); fn(); };
     const e = (si, texto) => h('div', { class: si ? 'estrella' : 'estrella apagada' }, h('i', { html: iconos.estrella }), h('span', {}, texto));
     this.abrir(
-      h('p.sobre', {}, 'Trabajo entregado'), h('h2', {}, r.trabajo.titulo),
+      h('p.sobre', {}, r.prueba ? 'Prueba sin guía' : 'Trabajo entregado'), h('h2', {}, r.trabajo.titulo),
       h('p.voz', {}, r.trabajo.cliente.gracias),
       h('div.estrellas', {}, e(true, 'Terminado'), e(r.estrellas.precision, 'Precisión'), e(r.estrellas.orden, 'Orden')),
+      r.aviso && h('p.logro', {}, h('strong', {}, `${r.aviso[0]} `), r.aviso[1]),
       h('table', {}, h('tbody', {}, r.filas.map(([a, b]) => h('tr', {}, h('td', {}, a), h('td', {}, b))), h('tr.total', {}, h('td', {}, 'Total'), h('td', {}, `${r.xp} XP`)))),
       r.subio && h('p.logro', {}, `¡Subiste de nivel! Ahora eres ${nivel().nombre}.`),
       r.nuevas.length > 0 && h('h3', {}, 'Insignias nuevas'),
       r.nuevas.length > 0 && h('div.insignias', {}, r.nuevas.map((i) => h('div.insignia', {}, h('strong', {}, i.nombre), h('span', {}, i.texto)))),
-      h('div.acciones', {}, this.boton('Repetir', () => { this.cerrar(); r.repetir(); }, 'secundario'), seguir('Volver al taller', () => { this.cerrar(); r.salir(); })),
+      r.prueba ? h('div.acciones', {}, this.boton('Volver al taller', cierra(r.salir), 'secundario'), seguir('Otro al azar', cierra(r.otro)))
+        : h('div.acciones', {}, this.boton('Repetir', cierra(r.repetir), 'secundario'), r.seAbre && this.boton('Empezar la prueba', cierra(r.otro), 'secundario'), seguir('Volver al taller', cierra(r.salir))),
     );
   }
 }

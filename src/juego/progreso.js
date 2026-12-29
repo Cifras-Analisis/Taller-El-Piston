@@ -21,6 +21,9 @@ export function sumarXp(n) {
   return nivel().n > antes;
 }
 
+// Con guía se gana menos: lo completo se gana en la prueba sin guía.
+export const xpDe = (trabajo, guiada) => Math.round(trabajo.xp * (guiada ? reglas.factorConGuia : 1));
+
 // La racha cuenta días en los que terminas un trabajo o un repaso.
 export function marcarDia() {
   const hoy = dia();

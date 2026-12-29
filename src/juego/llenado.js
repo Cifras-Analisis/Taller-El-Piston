@@ -122,7 +122,7 @@ class Llenado {
   #mostrar() { if (this.s.pieza === 'deposito') this.j.mundo.piezas.deposito.malla.userData.nivel(this.n); }
 
   #pintar() {
-    const guiado = this.j.partida.modo === 'aprendiz'; const p = (this.salio - this.inicio) / this.largo;
+    const guiado = this.j.partida.guiada; const p = (this.salio - this.inicio) / this.largo;
     this.barra.pintar(this.s.galon ? this.salio / this.s.galon : p, guiado && !this.s.galon ? 0.7 : null, guiado && !this.s.galon && this.s.cabe === undefined && this.total > MAX); this.barra.regla.hidden = Boolean(this.s.vivo);
     if (this.s.vivo && this.n > MAX) this.barra.ver('sacar', true);
     this.barra.sigue(this.k < 0.05 && this.basta() && (this.topado || this.embudo + this.camino < 0.05) ? this.toca() : null); // mientras baja, no apura a medir
@@ -143,7 +143,7 @@ class Llenado {
     if (medido === 'alto') return 'Tiene de más. Oprime "Sacar un poco".';
     if (medido === 'bien') return s.cabe === 0 ? 'Está lleno hasta la boca.' : 'Está entre los dos puntos. Ya la puedes tapar.';
     if (!this.salio) return this.n >= 0 && !s.vivo ? 'Mide primero: de pronto ya está bien.' : s.empieza;
-    if (s.falta && this.j.partida.modo === 'aprendiz' && !this.basta()) return s.falta;
+    if (s.falta && this.j.partida.guiada && !this.basta()) return s.falta;
     return s.listo || s.empieza;
   }
 

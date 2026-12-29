@@ -76,7 +76,7 @@ export class Ui {
 
   salir() {
     const d = this.dialogos;
-    d.abrir(h('h2', {}, '¿Salir del trabajo?'), h('p', {}, 'Este trabajo empieza de cero la próxima vez. Tu XP y tus estrellas se conservan.'),
+    d.abrir(h('h2', {}, '¿Salir del trabajo?'), h('p', {}, `${this.juego.partida.guiada ? 'Este trabajo empieza de cero la próxima vez.' : 'La próxima vez sale otro trabajo al azar.'} Tu XP y tus estrellas se conservan.`),
       h('div.acciones', {}, d.boton('Seguir aquí', () => d.cerrar(), 'secundario'), d.boton('Salir', () => { d.cerrar(); this.juego.menu(); })));
   }
 
@@ -111,19 +111,21 @@ export class Ui {
     const i = ETAPAS.findIndex(([f]) => f === p.fase);
     const a = p.avance();
     const meta = g.tarea && (g.tarea.titulo || g.tarea.accion);
+    const toca = p.guiada && g.diagnostico; // sin guía el botón dice que ya se puede, pero no que ya viste la falla
+    const puede = toca || (!p.guiada && ['inspeccion', 'hipotesis'].includes(p.fase) && p.puedeDiagnosticar());
     let detalle = '';
     if (guiado && meta && g.texto !== meta) detalle = `Para: ${meta.toLowerCase()}`;
     else if (guiado && g.tarea?.herramienta) detalle = `Con: ${herramientas[g.tarea.herramienta].nombre}`;
     vaciar(this.orden,
-      h('h2', {}, p.trabajo.titulo),
+      h('h2', {}, p.guiada ? p.trabajo.titulo : 'Prueba sin guía'),
       h('ol.etapas', {}, ETAPAS.map(([, t], k) => h('li', { class: p.fase === 'fin' || k < i ? 'hecha' : k === i ? 'actual' : '' }, t))),
       h('p.objetivo', {}, p.fase === 'fin' ? 'Trabajo terminado' : guiado ? g.texto : (p.fase === 'inspeccion' ? p.caso.objetivo : LIBRE[p.fase]) || g.texto),
       detalle && h('p.tenue', {}, detalle),
       a.total > 0 && h('div.progreso', { role: 'progressbar', 'aria-valuenow': a.hechos, 'aria-valuemax': a.total }, h('i', { style: `width:${(a.hechos / a.total) * 100}%` })),
       !['cliente', 'viaje', 'fin'].includes(p.fase) && h('div.acciones', {},
-        h(g.diagnostico ? 'button.principal.late' : 'button.secundario', { type: 'button', onclick: () => { son.clic(); this.juego.diagnosticar(); } }, g.diagnostico ? 'Diagnosticar' : 'Libreta'),
+        h(toca ? 'button.principal.late' : 'button.secundario', { type: 'button', onclick: () => { son.clic(); this.juego.diagnosticar(); } }, puede ? 'Diagnosticar' : 'Libreta'),
         h('button.secundario', { type: 'button', title: 'Todas las medidas del carro y qué pasa si quedan mal', onclick: () => { son.clic(); verMedidas(this.dialogos); } }, 'Medidas'),
-        p.modo !== 'aprendiz' && h('button.secundario', { type: 'button', onclick: () => this.juego.pista() }, 'Pista (−15 XP)')));
+        !p.guiada && h('button.secundario', { type: 'button', onclick: () => this.juego.pista() }, 'Pista (−15 XP)')));
     this.#cinturon(cinturon, guiado && g.tarea?.herramienta);
   }
 
@@ -154,7 +156,7 @@ export class Ui {
     vaciar(this.ficha,
       h('button.cerrar', { type: 'button', 'aria-label': 'Cerrar', html: iconos.cerrar, onclick: () => this.tarjeta(null) }),
       h('h2', {}, d.nombre), h('div.quees', {}, h('p', {}, d.funcion), miniatura(this.dialogos, d.fotos)),
-      acciones.length > 0 && h('div.usarAqui', {}, h('p.tenue', {}, `En la mano: ${mano}`), acciones.map((t) => { const toca = p.modo === 'aprendiz' && t.id === sigue && p.lista(t, c); return h('button.principal', { type: 'button', onclick: () => (toca ? this.juego.seguir(t) : this.juego.intentar(t)) }, t.accion, toca && h('kbd', {}, 'Espacio')); })),
+      acciones.length > 0 && h('div.usarAqui', {}, h('p.tenue', {}, `En la mano: ${mano}`), acciones.map((t) => { const toca = p.guiada && t.id === sigue && p.lista(t, c); return h('button.principal', { type: 'button', onclick: () => (toca ? this.juego.seguir(t) : this.juego.intentar(t)) }, t.accion, toca && h('kbd', {}, 'Espacio')); })),
       !acciones.length && p.fase === 'reparacion' && h('p.tenue', {}, 'En este trabajo no hay nada más que hacerle a esta pieza.'),
       notas.map((n) => h('p.hallado', {}, n)),
       this.#saber('Cómo funciona', !acciones.length, d.explica && h('p', {}, d.explica), parrafo('Si falla', d.falla), DEL_ACEITE.includes(id) && h('button.enlace', { type: 'button', onclick: () => { son.clic(); verGrados(this.dialogos); } }, '¿Qué significa 15W-40?')),
@@ -179,7 +181,7 @@ export class Ui {
 
   // Lo que encontraste al revisar una pieza. Si es de medir, primero dices cómo está; después se explica.
   async hallazgo(t, p) {
-    const { partida } = this.juego; const ya = p.yaVisteLaFalla() && !p.avisado; p.avisado ||= ya;
+    const { partida } = this.juego; const ya = p.guiada && p.yaVisteLaFalla() && !p.avisado; p.avisado ||= ya;
     if (t.medida) await preguntarMedida(this.mensajes, t);
     if (this.juego.partida !== partida) return;
     await this.contar(t.accion, t.texto, {

@@ -7,7 +7,8 @@ const inicial = () => ({
   insignias: [],
   racha: { dias: 0, ultima: '' },
   preguntas: {},  // "caso/trabajo/n": { bien, mal }
-  ajustes: { calidad: 'media', fps: false, musica: 0.35, efectos: 0.7, silencio: false, modo: 'aprendiz', manos: true, color: true },
+  prueba: { resueltos: [], ultimo: '' }, // trabajos al azar sin guía: ver juego/sinGuia.js
+  ajustes: { calidad: 'media', fps: false, musica: 0.35, efectos: 0.7, silencio: false, manos: true, color: true },
 });
 
 export const datos = cargar();
